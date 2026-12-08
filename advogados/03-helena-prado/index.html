@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Helena Prado — Advocacia de Família e Sucessões</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,300..700;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-linen: #F7F1EA;
+  --color-sand:  #EADFD2;
+  --color-clay:  #B5654A;
+  --color-dclay: #8E4A34;
+  --color-sage:  #7D8F7A;
+  --color-lsage: #DCE3D6;
+  --color-cocoa: #2E2A26;
+  --color-taupe: #6E655C;
+
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-sans:  Figtree, system-ui, sans-serif;
+  --font-hand:  Caveat, cursive;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#F7F1EA}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.4rem 1rem;font-size:13px;font-weight:500}
+  .soft{opacity:0;transform:translateY(30px) scale(.98);transition:all 1s cubic-bezier(.2,.7,.2,1)}
+  .soft.in{opacity:1;transform:none}
+  .float{animation:float 6s ease-in-out infinite}
+  .float-2{animation:float 7s ease-in-out -2s infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .inp{width:100%;border-radius:16px;border:1.5px solid #EADFD2;background:#fff;padding:.95rem 1.1rem;font-size:15px;outline:none;transition:border-color .3s}
+  .inp:focus{border-color:#B5654A}
+}
+@media (prefers-reduced-motion: reduce){ .float,.float-2{animation:none} }
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans text-cocoa antialiased selection:bg-clay selection:text-white">
+
+<!-- ========= HEADER ========= -->
+<header x-data="{ open:false, s:false }" x-init="addEventListener('scroll',()=>s=scrollY>20)" :class="s ? 'bg-linen/90 shadow-[0_10px_30px_-20px_rgba(46,42,38,.35)] backdrop-blur-lg' : ''" class="fixed inset-x-0 top-0 z-50 transition duration-500">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-clay font-serif text-lg text-white">H</span>
+      <span class="leading-tight">
+        <span class="block font-serif text-lg">Helena Prado</span>
+        <span class="block text-[12px] text-taupe">Advocacia de Família</span>
+      </span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[15px] text-taupe md:flex">
+      <a href="#situacoes" class="transition hover:text-clay">Como posso ajudar</a>
+      <a href="#sobre" class="transition hover:text-clay">Sobre mim</a>
+      <a href="#processo" class="transition hover:text-clay">Como funciona</a>
+      <a href="#agendar" class="rounded-full bg-cocoa px-5 py-2.5 text-white transition hover:bg-clay">Agendar conversa</a>
+    </nav>
+    <button @click="open=!open" class="grid h-11 w-11 place-items-center rounded-full bg-sand md:hidden" aria-label="Menu">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path x-show="!open" d="M4 8h16M4 16h10"/><path x-cloak x-show="open" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div x-cloak x-show="open" x-collapse class="md:hidden">
+    <div class="mx-5 mb-4 rounded-3xl bg-white p-3 shadow-xl">
+      <a @click="open=false" href="#situacoes" class="block rounded-2xl px-4 py-3 hover:bg-linen">Como posso ajudar</a>
+      <a @click="open=false" href="#sobre" class="block rounded-2xl px-4 py-3 hover:bg-linen">Sobre mim</a>
+      <a @click="open=false" href="#processo" class="block rounded-2xl px-4 py-3 hover:bg-linen">Como funciona</a>
+      <a @click="open=false" href="#agendar" class="mt-1 block rounded-2xl bg-clay px-4 py-3 text-center text-white">Agendar conversa</a>
+    </div>
+  </div>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+  <svg class="absolute -left-40 top-10 h-[520px] w-[520px] text-sand" viewBox="0 0 200 200"><path fill="currentColor" d="M43.8,-58.5C56.4,-50.8,66.1,-37.7,70.9,-22.9C75.7,-8.1,75.6,8.4,69.6,22.1C63.6,35.8,51.7,46.7,38.4,55.2C25.1,63.7,10.4,69.8,-5.4,72.5C-21.2,75.2,-38.1,74.5,-49.6,65.9C-61.1,57.3,-67.2,40.8,-70.8,24.5C-74.4,8.2,-75.5,-7.9,-69.8,-21C-64.1,-34.1,-51.6,-44.2,-38.5,-51.8C-25.4,-59.4,-12.7,-64.5,1.4,-66.4C15.5,-68.3,31.2,-66.2,43.8,-58.5Z" transform="translate(100 100)"/></svg>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2">
+    <div>
+      <span class="pill bg-lsage text-sage"><span class="h-2 w-2 rounded-full bg-sage"></span>Atendimento online para todo o Brasil</span>
+      <h1 class="mt-7 font-serif text-[2.9rem] leading-[1.08] sm:text-6xl lg:text-[4.1rem]">
+        Cuidar da família também é cuidar dos seus <span class="relative inline-block text-clay">direitos<svg class="absolute -bottom-2 left-0 w-full text-clay/40" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9c40-6 120-8 196-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>.
+      </h1>
+      <p class="mt-7 max-w-lg text-[17px] leading-[1.8] text-taupe">
+        Divórcio, guarda, pensão, inventário. Momentos delicados pedem uma advogada que escute
+        com atenção, explique cada passo com clareza e busque soluções que preservem quem você ama.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#agendar" class="group inline-flex items-center gap-3 rounded-full bg-clay py-2 pl-7 pr-2 text-[15px] font-medium text-white transition hover:bg-dclay">
+          Agendar uma conversa
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-white/20 transition group-hover:translate-x-1"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="#situacoes" class="px-4 py-3 text-[15px] font-medium underline decoration-clay/40 decoration-2 underline-offset-8 transition hover:decoration-clay">Como posso ajudar</a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md">
+      <div class="absolute -right-6 -top-6 h-full w-full rounded-t-full rounded-b-[3rem] border-2 border-clay/30"></div>
+      <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=1000&q=80" alt="Dra. Helena Prado" class="relative aspect-[4/5] w-full rounded-t-full rounded-b-[3rem] object-cover">
+      <div class="float absolute -left-6 bottom-20 rounded-2xl bg-white p-4 shadow-[0_20px_50px_-20px_rgba(46,42,38,.4)] sm:-left-12">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-lsage text-sage"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span>
+          <div><p class="text-[14px] font-semibold">Escuta sem julgamentos</p><p class="text-[12px] text-taupe">Primeira conversa acolhedora</p></div>
+        </div>
+      </div>
+      <div class="float-2 absolute -right-4 top-16 rounded-2xl bg-cocoa px-5 py-4 text-white shadow-xl sm:-right-10">
+        <p class="font-serif text-3xl">15</p>
+        <p class="text-[12px] text-white/70">anos dedicados<br>ao Direito de Família</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SITUAÇÕES ========= -->
+<section id="situacoes" class="bg-white py-24 lg:py-28"
+  x-data="{ s:0, itens:[
+    {e:'💔', t:'Divórcio', d:'Consensual ou litigioso, judicial ou em cartório. Explico as diferenças, os custos envolvidos e qual caminho faz mais sentido para o seu caso.', k:['Divórcio em cartório quando há acordo','Partilha de bens','Divórcio com filhos menores']},
+    {e:'🧸', t:'Guarda e convivência', d:'O bem-estar das crianças vem primeiro. Atuo para construir acordos de guarda compartilhada e planos de convivência equilibrados.', k:['Guarda compartilhada ou unilateral','Regulamentação de visitas','Mudança de cidade com os filhos']},
+    {e:'🤝', t:'Pensão alimentícia', d:'Pedido, revisão ou exoneração de alimentos, sempre considerando a necessidade de quem recebe e a possibilidade de quem paga.', k:['Fixação de pensão','Revisão de valor','Execução de pensão atrasada']},
+    {e:'🏡', t:'Inventário e herança', d:'Conduzo inventários judiciais e extrajudiciais com sensibilidade para o luto e agilidade para regularizar o patrimônio.', k:['Inventário em cartório','Testamento','Planejamento sucessório']},
+    {e:'💍', t:'União estável', d:'Reconhecimento, dissolução e contratos de convivência para proteger o casal desde o início.', k:['Contrato de união estável','Reconhecimento post mortem','Escolha de regime de bens']},
+    {e:'🌱', t:'Adoção', d:'Acompanho todo o processo de habilitação e adoção, inclusive adoção unilateral e socioafetiva.', k:['Habilitação para adoção','Adoção unilateral','Paternidade socioafetiva']}
+  ] }">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="soft mx-auto max-w-2xl text-center">
+      <span class="font-hand text-2xl text-clay">como posso ajudar</span>
+      <h2 class="mt-2 font-serif text-4xl leading-tight lg:text-5xl">O que você está vivendo agora?</h2>
+      <p class="mt-5 text-[16px] leading-relaxed text-taupe">Toque em uma situação para entender como funciona e quais são os primeiros passos.</p>
+    </div>
+
+    <div class="soft mt-14 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <template x-for="(it,k) in itens" :key="k">
+        <button @click="s=k" :class="s===k ? 'bg-clay text-white shadow-[0_20px_40px_-20px_rgba(181,101,74,.8)] -translate-y-1' : 'bg-linen hover:bg-sand'" class="rounded-3xl px-4 py-6 text-center transition duration-300">
+          <span class="block text-3xl" x-text="it.e"></span>
+          <span class="mt-3 block text-[14px] font-semibold" x-text="it.t"></span>
+        </button>
+      </template>
+    </div>
+
+    <div class="soft mt-6 overflow-hidden rounded-[2rem] bg-linen">
+      <template x-for="(it,k) in itens" :key="k">
+        <div x-show="s===k" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-2" class="grid gap-10 p-8 sm:p-12 lg:grid-cols-5">
+          <div class="lg:col-span-3">
+            <h3 class="font-serif text-3xl" x-text="it.t"></h3>
+            <p class="mt-5 text-[16px] leading-[1.85] text-taupe" x-text="it.d"></p>
+            <a href="#agendar" @click="$dispatch('tema', it.t)" class="mt-8 inline-flex items-center gap-2 rounded-full bg-cocoa px-6 py-3 text-[14px] font-medium text-white transition hover:bg-clay">Conversar sobre <span x-text="it.t.toLowerCase()"></span> →</a>
+          </div>
+          <div class="lg:col-span-2">
+            <p class="text-[13px] font-semibold uppercase tracking-widest text-sage">Também atendo</p>
+            <ul class="mt-4 space-y-3">
+              <template x-for="x in it.k" :key="x">
+                <li class="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-[15px]"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lsage text-[12px] text-sage">✓</span><span x-text="x"></span></li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= SOBRE ========= -->
+<section id="sobre" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-5 lg:grid-cols-12">
+    <div class="soft relative lg:col-span-5">
+      <div class="grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=700&q=80" alt="Família" class="aspect-[3/4] w-full rounded-[2rem] object-cover">
+        <div class="space-y-4 pt-12">
+          <div class="rounded-[2rem] bg-sage p-6 text-white">
+            <p class="font-serif text-4xl">+1.200</p>
+            <p class="mt-1 text-[13px] text-white/80">famílias orientadas</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80" alt="Família na praia" class="aspect-square w-full rounded-[2rem] object-cover">
+        </div>
+      </div>
+    </div>
+    <div class="soft lg:col-span-6 lg:col-start-7">
+      <span class="font-hand text-2xl text-clay">muito prazer</span>
+      <h2 class="mt-2 font-serif text-4xl leading-tight lg:text-5xl">Sou Helena, e acredito que nenhum processo precisa ser uma guerra.</h2>
+      <p class="mt-7 text-[16px] leading-[1.9] text-taupe">
+        Escolhi o Direito de Família porque vi de perto como uma separação mal conduzida pode marcar
+        uma família por anos. Desde então, trabalho para que cada cliente entenda exatamente o que
+        está acontecendo e participe das decisões.
+      </p>
+      <p class="mt-5 text-[16px] leading-[1.9] text-taupe">
+        Sempre que possível, priorizo o diálogo, a mediação e os acordos. Quando o caminho precisa
+        ser judicial, atuo com firmeza, sem perder de vista o que realmente importa.
+      </p>
+      <ul class="mt-9 grid gap-3 sm:grid-cols-2">
+        <li class="rounded-2xl bg-white px-5 py-4 text-[14px]"><span class="block font-semibold">Formação</span><span class="text-taupe">Direito pela UFMG</span></li>
+        <li class="rounded-2xl bg-white px-5 py-4 text-[14px]"><span class="block font-semibold">Especialização</span><span class="text-taupe">Família e Sucessões</span></li>
+        <li class="rounded-2xl bg-white px-5 py-4 text-[14px]"><span class="block font-semibold">Mediação</span><span class="text-taupe">Mediadora certificada</span></li>
+        <li class="rounded-2xl bg-white px-5 py-4 text-[14px]"><span class="block font-semibold">Registro</span><span class="text-taupe">OAB/MG 000.000</span></li>
+      </ul>
+      <p class="mt-9 font-hand text-4xl text-cocoa">Helena Prado</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PROCESSO ========= -->
+<section id="processo" class="bg-cocoa py-24 text-linen lg:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="soft max-w-xl">
+      <span class="font-hand text-2xl text-clay">passo a passo</span>
+      <h2 class="mt-2 font-serif text-4xl leading-tight lg:text-5xl">Como funciona o atendimento</h2>
+    </div>
+    <div class="relative mt-16 grid gap-10 md:grid-cols-4">
+      <div class="absolute left-0 right-0 top-7 hidden h-px border-t border-dashed border-linen/25 md:block"></div>
+      <div class="soft relative">
+        <span class="relative grid h-14 w-14 place-items-center rounded-full bg-clay font-serif text-xl">1</span>
+        <h3 class="mt-6 font-serif text-xl">Primeiro contato</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-linen/65">Você me conta brevemente sua situação pelo formulário ou WhatsApp.</p>
+      </div>
+      <div class="soft relative">
+        <span class="relative grid h-14 w-14 place-items-center rounded-full bg-sage font-serif text-xl">2</span>
+        <h3 class="mt-6 font-serif text-xl">Conversa inicial</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-linen/65">Uma reunião, online ou presencial, para ouvir com calma e tirar dúvidas.</p>
+      </div>
+      <div class="soft relative">
+        <span class="relative grid h-14 w-14 place-items-center rounded-full bg-sand font-serif text-xl text-cocoa">3</span>
+        <h3 class="mt-6 font-serif text-xl">Plano de ação</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-linen/65">Apresento os caminhos possíveis, prazos estimados e honorários, por escrito.</p>
+      </div>
+      <div class="soft relative">
+        <span class="relative grid h-14 w-14 place-items-center rounded-full bg-linen font-serif text-xl text-cocoa">4</span>
+        <h3 class="mt-6 font-serif text-xl">Caminhamos juntas</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-linen/65">Atualizações frequentes e um canal direto comigo até a conclusão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= GUIA GRATUITO ========= -->
+<section class="py-24 lg:py-28">
+  <div class="soft mx-auto max-w-6xl px-5">
+    <div class="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-lsage p-8 sm:p-14 lg:grid-cols-2" x-data="{ ok:false }">
+      <div>
+        <span class="pill bg-white text-sage">Material gratuito</span>
+        <h2 class="mt-5 font-serif text-4xl leading-tight">Guia: divórcio passo a passo</h2>
+        <p class="mt-5 text-[16px] leading-relaxed text-taupe">Um material simples, em linguagem clara, com as etapas, os documentos necessários e as dúvidas mais comuns.</p>
+        <form @submit.prevent="ok=true" class="mt-8">
+          <div x-show="!ok" class="flex flex-col gap-3 sm:flex-row">
+            <input required type="email" placeholder="Seu melhor e-mail" class="inp flex-1 !border-white">
+            <button class="rounded-2xl bg-sage px-6 py-4 text-[15px] font-medium text-white transition hover:bg-cocoa">Receber guia</button>
+          </div>
+          <p x-cloak x-show="ok" x-transition class="rounded-2xl bg-white px-5 py-4 text-[15px]">📬 Pronto! O guia chegará no seu e-mail em alguns minutos.</p>
+        </form>
+      </div>
+      <div class="relative mx-auto h-72 w-56">
+        <div class="absolute inset-0 translate-x-6 rotate-6 rounded-2xl bg-sage/40"></div>
+        <div class="absolute inset-0 flex flex-col justify-between rounded-2xl bg-white p-6 shadow-2xl">
+          <span class="font-hand text-xl text-clay">guia prático</span>
+          <p class="font-serif text-3xl leading-tight">Divórcio<br>passo a<br>passo</p>
+          <p class="text-[12px] text-taupe">Dra. Helena Prado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section class="pb-24 lg:pb-28" x-data="{ q:0 }">
+  <div class="mx-auto max-w-3xl px-5">
+    <div class="soft text-center">
+      <span class="font-hand text-2xl text-clay">dúvidas</span>
+      <h2 class="mt-2 font-serif text-4xl">Perguntas que mais recebo</h2>
+    </div>
+    <div class="soft mt-12 space-y-3">
+      <template x-for="(f,k) in [
+        {p:'A primeira conversa já é uma consulta?', r:'Sim. Na primeira reunião eu escuto sua situação, explico seus direitos e apresento os caminhos possíveis. Você sai com clareza para decidir.'},
+        {p:'Dá para fazer tudo online?', r:'Na maioria dos casos, sim. Reuniões por vídeo, documentos assinados digitalmente e audiências virtuais tornam o atendimento possível em qualquer cidade.'},
+        {p:'Divórcio em cartório é mais rápido?', r:'Quando há acordo entre o casal, ele pode ser feito em cartório, geralmente de forma mais ágil. Existem requisitos específicos, que avaliamos juntos.'},
+        {p:'Minhas informações ficam em sigilo?', r:'Totalmente. O sigilo profissional é um dever da advocacia, e todas as conversas e documentos são tratados com confidencialidade.'},
+        {p:'Como são cobrados os honorários?', r:'Os honorários são apresentados por escrito após a primeira conversa, de acordo com a complexidade do caso e a tabela da OAB.'}
+      ]" :key="k">
+        <div :class="q===k ? 'bg-white shadow-[0_20px_40px_-30px_rgba(46,42,38,.5)]' : 'bg-sand/50'" class="rounded-3xl transition duration-300">
+          <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-5 px-7 py-5 text-left">
+            <span class="text-[16px] font-semibold" x-text="f.p"></span>
+            <span :class="q===k ? 'rotate-180 bg-clay text-white' : 'bg-white'" class="grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+          <div x-show="q===k" x-collapse><p class="px-7 pb-6 text-[15px] leading-relaxed text-taupe" x-text="f.r"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= AGENDAR (multi-step) ========= -->
+<section id="agendar" class="bg-sand/60 py-24 lg:py-28"
+  x-data="{ step:1, tema:'', modo:'Online', periodo:'Manhã', nome:'', tel:'' }"
+  @tema.window="tema=$event.detail; step=2">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-12">
+    <div class="soft lg:col-span-5">
+      <span class="font-hand text-2xl text-clay">vamos conversar</span>
+      <h2 class="mt-2 font-serif text-4xl leading-tight lg:text-5xl">Agende sua primeira conversa</h2>
+      <p class="mt-6 text-[16px] leading-relaxed text-taupe">Leva menos de um minuto. Retorno pessoalmente para confirmar o melhor dia e horário.</p>
+      <div class="mt-10 space-y-4 text-[15px]">
+        <p class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-white">📍</span>Rua da Bahia, 0000 — Lourdes, Belo Horizonte</p>
+        <p class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-white">📞</span>(31) 90000-0000</p>
+        <p class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-full bg-white">🕐</span>Segunda a sexta, 9h às 19h</p>
+      </div>
+    </div>
+
+    <div class="soft lg:col-span-7">
+      <div class="rounded-[2rem] bg-white p-7 shadow-[0_40px_80px_-40px_rgba(46,42,38,.35)] sm:p-10">
+        <div class="mb-9 flex items-center gap-2">
+          <template x-for="n in [1,2,3]" :key="n">
+            <div class="flex flex-1 items-center gap-2">
+              <span :class="step>=n ? 'bg-clay text-white' : 'bg-linen text-taupe'" class="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[13px] font-semibold transition" x-text="step>n ? '✓' : n"></span>
+              <span x-show="n<3" :class="step>n ? 'bg-clay' : 'bg-linen'" class="h-0.5 flex-1 rounded transition"></span>
+            </div>
+          </template>
+        </div>
+
+        <div x-show="step===1" x-transition:enter="transition duration-400" x-transition:enter-start="opacity-0 translate-x-4">
+          <h3 class="font-serif text-2xl">Sobre qual assunto você quer conversar?</h3>
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <template x-for="t in ['Divórcio','Guarda e convivência','Pensão alimentícia','Inventário e herança','União estável','Outro assunto']" :key="t">
+              <button type="button" @click="tema=t; step=2" :class="tema===t ? 'border-clay bg-clay/5' : 'border-linen hover:border-sand'" class="rounded-2xl border-2 px-4 py-4 text-left text-[14px] font-medium transition" x-text="t"></button>
+            </template>
+          </div>
+        </div>
+
+        <div x-cloak x-show="step===2" x-transition:enter="transition duration-400" x-transition:enter-start="opacity-0 translate-x-4">
+          <h3 class="font-serif text-2xl">Como prefere ser atendida(o)?</h3>
+          <div class="mt-7 grid grid-cols-2 gap-3">
+            <template x-for="m in ['Online','Presencial']" :key="m">
+              <button type="button" @click="modo=m" :class="modo===m ? 'border-clay bg-clay/5' : 'border-linen'" class="rounded-2xl border-2 px-5 py-5 text-left transition">
+                <span class="block text-xl" x-text="m==='Online' ? '💻' : '🏢'"></span>
+                <span class="mt-2 block font-semibold" x-text="m"></span>
+                <span class="text-[13px] text-taupe" x-text="m==='Online' ? 'Por videochamada' : 'No escritório em BH'"></span>
+              </button>
+            </template>
+          </div>
+          <p class="mt-7 text-[14px] font-semibold">Melhor período</p>
+          <div class="mt-3 flex gap-2">
+            <template x-for="p in ['Manhã','Tarde','Noite']" :key="p">
+              <button type="button" @click="periodo=p" :class="periodo===p ? 'bg-cocoa text-white' : 'bg-linen'" class="rounded-full px-5 py-2.5 text-[14px] transition" x-text="p"></button>
+            </template>
+          </div>
+          <div class="mt-9 flex justify-between">
+            <button type="button" @click="step=1" class="text-[14px] text-taupe hover:text-cocoa">← Voltar</button>
+            <button type="button" @click="step=3" class="rounded-full bg-clay px-7 py-3 text-[15px] font-medium text-white hover:bg-dclay">Continuar</button>
+          </div>
+        </div>
+
+        <form x-cloak x-show="step===3" @submit.prevent="step=4" x-transition:enter="transition duration-400" x-transition:enter-start="opacity-0 translate-x-4">
+          <h3 class="font-serif text-2xl">Para eu entrar em contato</h3>
+          <div class="mt-7 space-y-4">
+            <input required x-model="nome" class="inp" placeholder="Seu nome">
+            <input required x-model="tel" type="tel" class="inp" placeholder="WhatsApp com DDD">
+            <textarea rows="3" class="inp resize-none" placeholder="Se quiser, conte um pouco sobre a situação (opcional)"></textarea>
+          </div>
+          <div class="mt-5 rounded-2xl bg-linen px-5 py-4 text-[14px] text-taupe">
+            <span class="font-semibold text-cocoa" x-text="tema || 'Assunto'"></span> · <span x-text="modo"></span> · <span x-text="periodo"></span>
+          </div>
+          <div class="mt-8 flex justify-between">
+            <button type="button" @click="step=2" class="text-[14px] text-taupe hover:text-cocoa">← Voltar</button>
+            <button class="rounded-full bg-clay px-7 py-3 text-[15px] font-medium text-white hover:bg-dclay">Solicitar agendamento</button>
+          </div>
+        </form>
+
+        <div x-cloak x-show="step===4" x-transition class="py-10 text-center">
+          <span class="text-5xl">🌿</span>
+          <h3 class="mt-5 font-serif text-3xl">Obrigada, <span x-text="nome.split(' ')[0]"></span>!</h3>
+          <p class="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-taupe">Recebi sua solicitação e vou entrar em contato pelo WhatsApp ainda hoje para combinarmos o horário.</p>
+          <button @click="step=1; tema=''; nome=''; tel=''" class="mt-8 text-[14px] text-clay underline underline-offset-4">Fazer nova solicitação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="bg-cocoa text-linen/60">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 md:flex-row md:items-center md:justify-between">
+    <div class="flex items-center gap-3">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-clay font-serif text-lg text-white">H</span>
+      <div><p class="font-serif text-lg text-linen">Helena Prado</p><p class="text-[12px]">Advocacia de Família · OAB/MG 000.000</p></div>
+    </div>
+    <div class="flex gap-6 text-[14px]"><a href="#" class="hover:text-linen">Instagram</a><a href="#" class="hover:text-linen">LinkedIn</a><a href="#" class="hover:text-linen">Privacidade</a></div>
+  </div>
+  <div class="border-t border-linen/10 py-6 text-center text-[12px]">© 2026 Helena Prado Advocacia · Conteúdo informativo, conforme o Provimento 205/2021 do CFOAB.</div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5531900000000" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-3 pr-5 text-[14px] font-semibold text-white shadow-[0_15px_35px_-10px_rgba(37,211,102,.7)] transition hover:scale-105" aria-label="WhatsApp">
+  <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8M20.5 3.5A11.8 11.8 0 002.1 17.7L.4 24l6.4-1.7A11.8 11.8 0 0024 12c0-3.2-1.2-6.1-3.5-8.5"/></svg>
+  <span class="hidden sm:inline">Conversar no WhatsApp</span>
+</a>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.12});
+  document.querySelectorAll('.soft').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

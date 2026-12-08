@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponte — Terapia online para brasileiros no exterior</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-night:  #14143A;
+  --color-night2: #1F1F52;
+  --color-indigo: #4B4BF0;
+  --color-coral:  #FF7A59;
+  --color-mist:   #F4F4FF;
+  --color-sun:    #FFD166;
+  --color-mint:   #6EE7B7;
+  --color-gray2:  #6B6B8A;
+
+  --font-sans: Sora, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#fff;color:#14143A}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  [x-cloak]{display:none!important}
+}
+
+@layer components {
+  .reveal{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .tag{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;background:#F4F4FF;color:#4B4BF0;padding:.4rem .9rem;font-size:.78rem;font-weight:600}
+  .inp{width:100%;border-radius:.9rem;border:1.5px solid #E2E2F3;background:#fff;padding:.85rem 1rem;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#4B4BF0}
+  .rng{-webkit-appearance:none;appearance:none;height:10px;border-radius:999px;background:linear-gradient(90deg,#8B8BFF,#FFD166 50%,#6EE7B7);outline:none}
+  .rng::-webkit-slider-thumb{-webkit-appearance:none;height:30px;width:30px;border-radius:50%;background:#fff;border:4px solid #14143A;box-shadow:0 4px 14px rgba(20,20,58,.25);cursor:grab}
+  .rng::-moz-range-thumb{height:24px;width:24px;border-radius:50%;background:#fff;border:4px solid #14143A;cursor:grab}
+}
+
+@keyframes marq{to{transform:translateX(-50%)}}
+.marq{animation:marq 40s linear infinite}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.35}}
+.pulse2{animation:pulse2 1.6s ease-in-out infinite}
+</style>
+<script>
+function ponte(){
+  const cidades=[
+    ['Lisboa / Porto','Europe/Lisbon'],['Londres','Europe/London'],['Dublin','Europe/Dublin'],['Madri / Barcelona','Europe/Madrid'],
+    ['Berlim / Paris / Roma','Europe/Berlin'],['Nova York / Boston / Miami','America/New_York'],['Toronto','America/Toronto'],
+    ['Los Angeles','America/Los_Angeles'],['Dubai','Asia/Dubai'],['Tóquio','Asia/Tokyo'],['Sydney','Australia/Sydney'],['Brasília (Brasil)','America/Sao_Paulo']
+  ];
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const achou=cidades.find(c=>c[1]===tz&&tz!=='America/Sao_Paulo');
+  // próximos 5 dias úteis
+  const dias=[]; const d=new Date(); d.setHours(12,0,0,0);
+  while(dias.length<5){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6) dias.push(new Date(d)) }
+  return {
+    menu:false, scrolled:false,
+    cidades, zona: achou?achou[1]:'Europe/Lisbon', detectado:!!achou,
+    dias, di:0,
+    team:[
+      {nome:'Juliana Prates',abord:'TCC',crp:'CRP 06/000000',idiomas:'Português · Inglês',foto:'1531746020798-e6953c6e8e04',slots:[6,7,8,12,19,20],temas:'Ansiedade, adaptação e carreira'},
+      {nome:'Rodrigo Mendes',abord:'Psicanálise',crp:'CRP 04/000000',idiomas:'Português · Espanhol',foto:'1472099645785-5658abf4ff4e',slots:[7,9,10,14,15,21],temas:'Luto, identidade e saudade'},
+      {nome:'Camila Torres',abord:'ACT',crp:'CRP 08/000000',idiomas:'Português · Inglês',foto:'1534528741775-53994a69daeb',slots:[5,6,11,13,17,22],temas:'Esgotamento e maternidade longe de casa'},
+      {nome:'Fernanda Lima',abord:'Sistêmica',crp:'CRP 12/000000',idiomas:'Português · Italiano',foto:'1499952127939-9bbf5af6c51c',slots:[8,9,16,18,19,20],temas:'Casais interculturais e família'}
+    ],
+    nomeCidade(){ return (this.cidades.find(c=>c[1]===this.zona)||['—'])[0] },
+    conv(h){
+      const base=this.dias[this.di];
+      const inst=new Date(Date.UTC(base.getFullYear(),base.getMonth(),base.getDate(),h+3,0));
+      const parts=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:this.zona,hour:'2-digit',minute:'2-digit',day:'2-digit',hourCycle:'h23'}).formatToParts(inst).map(p=>[p.type,p.value]));
+      const hl=+parts.hour, shift=(+parts.day)-base.getDate();
+      const s=shift>1?-1:shift<-1?1:shift; // virada de mês
+      return {txt:parts.hour+':'+parts.minute, ok:hl>=7&&hl<=21, shift:s}
+    },
+    fmtDia(d){ return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).replace('.','') },
+    escolhido:null,
+    escolher(t,h){ const c=this.conv(h); this.escolhido={nome:t.nome,local:c.txt,brt:String(h).padStart(2,'0')+':00',dia:this.fmtDia(this.dias[this.di])}; this.form.psi=t.nome; document.getElementById('agendar').scrollIntoView() },
+    // check-in
+    humor:2, sent:[],
+    niveis:['Muito pesado','Difícil','Mais ou menos','Bem','Muito bem'],
+    msgs:[
+      'Obrigado por ser honesto sobre isso. Dias assim pedem gentileza e, se possível, alguém por perto para conversar.',
+      'Parece que as coisas estão pesadas. Falar sobre isso com alguém de confiança, ou com um psicólogo, pode aliviar.',
+      'Dias mornos também contam. Reparar em como você está já é um jeito de se cuidar.',
+      'Que bom! Vale notar o que tem ajudado você a se sentir assim.',
+      'Que ótimo! Guarde esse momento: lembrar dele ajuda nos dias difíceis.'
+    ],
+    toggle(s){ this.sent.includes(s)?this.sent=this.sent.filter(x=>x!==s):this.sent.push(s) },
+    get boca(){ const c=(this.humor-2)*7; return 'M34 66 Q50 '+(66+c)+' 66 66' },
+    get cor(){ return ['#A5A5FF','#C3B7FF','#FFE29A','#B7F0D4','#6EE7B7'][this.humor] },
+    // form
+    form:{nome:'',email:'',psi:'Tanto faz',msg:''}, ok:false,
+    init(){ this.$watch('zona',()=>this.escolhido=null) }
+  }
+}
+</script>
+</head>
+<body x-data="ponte()" @scroll.window="scrolled=scrollY>20" class="font-sans antialiased">
+
+<!-- NAV -->
+<header class="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+  <div class="mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 lg:px-6" :class="scrolled?'bg-white/85 shadow-lg shadow-night/5 backdrop-blur-md':''">
+    <a href="#" class="flex items-center gap-2.5 font-bold tracking-tight transition-colors" :class="scrolled?'text-night':'text-white'">
+      <svg viewBox="0 0 36 36" class="h-8 w-8"><rect width="36" height="36" rx="10" fill="#4B4BF0"/><path d="M7 24c3-8 7-11 11-11s8 3 11 11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M7 24h22" stroke="#FF7A59" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span class="text-lg">ponte</span>
+    </a>
+    <nav class="hidden items-center gap-7 text-sm font-medium transition-colors lg:flex" :class="scrolled?'text-night/70':'text-white/75'">
+      <a href="#horarios" class="hover:text-indigo">Horários no seu fuso</a>
+      <a href="#checkin" class="hover:text-indigo">Check-in</a>
+      <a href="#equipe" class="hover:text-indigo">Psicólogos</a>
+      <a href="#como" class="hover:text-indigo">Como funciona</a>
+      <a href="#faq" class="hover:text-indigo">Dúvidas</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#agendar" class="rounded-xl px-4 py-2.5 text-sm font-semibold transition hover:bg-indigo hover:text-white" :class="scrolled?'bg-night text-white':'bg-white text-night'">Agendar</a>
+      <button @click="menu=!menu" class="grid h-10 w-10 place-items-center rounded-xl bg-mist lg:hidden" aria-label="Menu"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+  <div x-cloak x-show="menu" x-transition class="mx-auto mt-2 max-w-7xl rounded-2xl bg-white p-4 shadow-xl lg:hidden">
+    <nav class="flex flex-col text-base font-medium" @click="menu=false">
+      <a href="#horarios" class="rounded-lg px-3 py-3 hover:bg-mist">Horários no seu fuso</a><a href="#checkin" class="rounded-lg px-3 py-3 hover:bg-mist">Check-in</a><a href="#equipe" class="rounded-lg px-3 py-3 hover:bg-mist">Psicólogos</a><a href="#como" class="rounded-lg px-3 py-3 hover:bg-mist">Como funciona</a><a href="#faq" class="rounded-lg px-3 py-3 hover:bg-mist">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-night pt-32 pb-20 text-white lg:pt-40 lg:pb-28">
+  <div class="absolute -top-40 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-indigo/40 blur-[120px]"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <span class="tag !bg-white/10 !text-white"><span class="pulse2 h-2 w-2 rounded-full bg-mint"></span>Psicólogos brasileiros com CRP e cadastro e-Psi</span>
+      <h1 class="mt-7 text-[clamp(2.5rem,6vw,4.6rem)] leading-[1.02] font-bold tracking-tight">Terapia em português, <span class="bg-gradient-to-r from-coral to-sun bg-clip-text text-transparent">onde você estiver.</span></h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/70">Morar fora traz descobertas e também saudade, solidão e cansaço de se explicar o tempo todo. Aqui você fala na sua língua, com quem entende de onde você vem.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#horarios" class="inline-flex items-center gap-2 rounded-xl bg-coral px-6 py-4 font-semibold text-night transition hover:bg-sun">Ver horários no meu fuso <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#como" class="inline-flex items-center rounded-xl border border-white/20 px-6 py-4 font-semibold transition hover:bg-white/10">Como funciona</a>
+      </div>
+    </div>
+
+    <div class="reveal relative" style="transition-delay:.12s">
+      <div class="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-night2 p-3 shadow-2xl shadow-black/40">
+        <div class="flex items-center justify-between px-2 pb-3 text-xs text-white/60">
+          <span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-mint" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sessão criptografada</span>
+          <span class="tabular-nums">50:00</span>
+        </div>
+        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1000&q=80&auto=format&fit=crop" alt="Psicóloga em videochamada" class="h-full w-full object-cover">
+          <div class="absolute bottom-3 left-3 rounded-lg bg-night/70 px-3 py-1.5 text-xs backdrop-blur">Sua psicóloga · São Paulo, 07:00</div>
+          <div class="absolute top-3 right-3 h-24 w-20 overflow-hidden rounded-xl border-2 border-white/30 sm:h-32 sm:w-24">
+            <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=300&q=70&auto=format&fit=crop" alt="" class="h-full w-full object-cover">
+          </div>
+        </div>
+        <div class="flex justify-center gap-3 pt-3">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-white/10"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-white/10"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+          <span class="grid h-11 w-14 place-items-center rounded-full bg-coral"><svg class="h-5 w-5 rotate-[135deg] text-night" fill="currentColor" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+        </div>
+      </div>
+      <div class="absolute -left-3 top-1/3 hidden rounded-2xl bg-white px-4 py-3 text-night shadow-xl sm:block">
+        <p class="text-xs text-gray2">Você, em <b class="text-night">Lisboa</b></p><p class="text-xl font-bold tabular-nums">10:00</p>
+      </div>
+    </div>
+  </div>
+  <div class="relative mt-20 overflow-hidden border-y border-white/10 py-5">
+    <div class="marq flex w-max gap-12 text-sm font-medium whitespace-nowrap text-white/45">
+      <template x-for="k in 2"><div class="flex gap-12"><template x-for="c in ['Lisboa','Boston','Dublin','Toronto','Londres','Tóquio','Barcelona','Miami','Sydney','Berlim','Orlando','Milão','Dubai','Paris','Vancouver']"><span class="flex items-center gap-12"><span x-text="c"></span><span class="text-coral">✦</span></span></template></div></template>
+    </div>
+  </div>
+</section>
+
+<!-- FUSO HORÁRIO -->
+<section id="horarios" class="bg-mist py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div class="max-w-2xl">
+        <span class="tag">Horários no seu fuso</span>
+        <h2 class="mt-5 text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Chega de fazer conta de fuso horário.</h2>
+        <p class="mt-4 text-gray2">Escolha onde você mora e veja os horários livres de cada psicólogo já convertidos para a sua hora local, com horário de verão incluído.</p>
+      </div>
+      <label class="block w-full lg:w-80">
+        <span class="mb-2 flex items-center justify-between text-sm font-semibold">Onde você está? <span x-show="detectado" class="text-xs font-medium text-indigo">detectado automaticamente</span></span>
+        <select x-model="zona" class="inp !bg-white font-semibold">
+          <template x-for="c in cidades"><option :value="c[1]" :selected="c[1]===zona" x-text="c[0]"></option></template>
+        </select>
+      </label>
+    </div>
+
+    <div class="reveal mt-10 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_80px_-40px_rgba(20,20,58,.3)]">
+      <div class="flex gap-2 overflow-x-auto border-b border-night/5 p-4">
+        <template x-for="(d,i) in dias">
+          <button @click="di=i;escolhido=null" class="shrink-0 rounded-xl px-4 py-2.5 text-sm font-semibold capitalize transition" :class="di===i?'bg-night text-white':'bg-mist text-night/70 hover:bg-indigo/10'" x-text="fmtDia(d)"></button>
+        </template>
+      </div>
+      <div class="divide-y divide-night/5">
+        <template x-for="t in team" :key="t.nome">
+          <div class="grid gap-4 p-5 md:grid-cols-[16rem_1fr] md:items-center">
+            <div class="flex items-center gap-3">
+              <img :src="'https://images.unsplash.com/photo-'+t.foto+'?w=160&q=70&auto=format&fit=crop'" :alt="t.nome" class="h-12 w-12 rounded-full object-cover">
+              <div><p class="font-semibold" x-text="t.nome"></p><p class="text-xs text-gray2" x-text="t.abord+' · '+t.idiomas"></p></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="h in t.slots">
+                <button @click="escolher(t,h)" class="group relative rounded-xl border px-3.5 py-2 text-sm font-semibold tabular-nums transition hover:-translate-y-0.5" :class="conv(h).ok?'border-indigo/20 bg-indigo/5 text-indigo hover:bg-indigo hover:text-white':'border-night/10 text-night/35 hover:border-night/30 hover:text-night/70'">
+                  <span x-text="conv(h).txt"></span><sup x-show="conv(h).shift" class="ml-0.5 text-[.6rem]" x-text="conv(h).shift>0?'+1d':'−1d'"></sup>
+                </button>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-mist/60 px-5 py-4 text-xs text-gray2">
+        <span class="flex items-center gap-2"><span class="h-3 w-3 rounded bg-indigo/15 ring-1 ring-indigo/30"></span>Entre 7h e 21h no seu fuso</span>
+        <span class="flex items-center gap-2"><span class="h-3 w-3 rounded ring-1 ring-night/15"></span>Fora do horário comercial</span>
+        <span>+1d / −1d: dia seguinte ou anterior ao do Brasil</span>
+      </div>
+    </div>
+    <div x-cloak x-show="escolhido" x-transition class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-night px-5 py-4 text-white">
+      <p class="text-sm">Horário selecionado: <b x-text="escolhido?.nome"></b> · <span class="capitalize" x-text="escolhido?.dia"></span> · <b class="text-sun" x-text="escolhido?.local"></b> em <span x-text="nomeCidade()"></span> <span class="text-white/50" x-text="'('+escolhido?.brt+' em Brasília)'"></span></p>
+      <a href="#agendar" class="rounded-lg bg-coral px-4 py-2 text-sm font-semibold text-night">Continuar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="checkin" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <span class="tag">Check-in emocional</span>
+      <h2 class="mt-5 text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Como você está hoje, de verdade?</h2>
+      <p class="mt-4 max-w-md text-gray2">Um minuto para olhar para dentro. Não é teste nem diagnóstico, só um convite para dar nome ao que você está sentindo.</p>
+      <div class="mt-8 flex flex-wrap gap-2">
+        <template x-for="s in ['Saudade','Solidão','Cansaço','Ansiedade','Culpa','Esperança','Alívio','Irritação','Orgulho','Insegurança']">
+          <button @click="toggle(s)" class="rounded-full border px-4 py-2 text-sm font-medium transition" :class="sent.includes(s)?'border-night bg-night text-white':'border-night/15 hover:border-night/40'" x-text="s"></button>
+        </template>
+      </div>
+    </div>
+    <div class="reveal rounded-[2rem] bg-mist p-7 sm:p-10">
+      <div class="flex flex-col items-center">
+        <svg viewBox="0 0 100 100" class="h-40 w-40 transition-all duration-500 sm:h-48 sm:w-48">
+          <circle cx="50" cy="50" r="44" :fill="cor" class="transition-colors duration-500"/>
+          <circle cx="37" cy="44" r="4.5" fill="#14143A"/><circle cx="63" cy="44" r="4.5" fill="#14143A"/>
+          <path :d="'M29 '+(34-(2-humor)*1.5)+' L43 '+(34+(2-humor)*1)" stroke="#14143A" stroke-width="2.6" stroke-linecap="round" :opacity="humor<2?1:0"/>
+          <path :d="'M71 '+(34-(2-humor)*1.5)+' L57 '+(34+(2-humor)*1)" stroke="#14143A" stroke-width="2.6" stroke-linecap="round" :opacity="humor<2?1:0"/>
+          <path :d="boca" fill="none" stroke="#14143A" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="28" cy="58" r="5" fill="#FF7A59" :opacity="humor>2?.35:0"/><circle cx="72" cy="58" r="5" fill="#FF7A59" :opacity="humor>2?.35:0"/>
+        </svg>
+        <p class="mt-4 text-2xl font-bold" x-text="niveis[humor]"></p>
+        <input type="range" min="0" max="4" step="1" x-model.number="humor" class="rng mt-6 w-full" aria-label="Como você está">
+        <div class="mt-2 flex w-full justify-between text-xs text-gray2"><span>Muito pesado</span><span>Muito bem</span></div>
+      </div>
+      <div class="mt-8 rounded-2xl bg-white p-5">
+        <p class="leading-relaxed" x-text="msgs[humor]"></p>
+        <p x-show="sent.length" class="mt-3 text-sm text-gray2">Você marcou: <span class="font-semibold text-night" x-text="sent.join(', ').toLowerCase()"></span>. Dar nome ao que se sente já é um primeiro passo.</p>
+      </div>
+      <div x-cloak x-show="humor===0" x-transition class="mt-4 rounded-2xl border border-coral/40 bg-coral/10 p-5 text-sm leading-relaxed">
+        <b>Se você estiver em perigo ou pensando em se machucar,</b> procure ajuda agora: ligue para o serviço de emergência local (112 na Europa, 911 nos EUA e Canadá). Do Brasil, o CVV atende 24 horas pelo 188.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<section class="bg-night py-24 text-white lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <span class="tag !bg-white/10 !text-sun">Quem mora fora sabe</span>
+      <h2 class="mt-5 text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Questões que aparecem longe de casa.</h2>
+    </div>
+    <div class="mt-14 grid gap-4 md:grid-cols-6">
+      <div class="reveal rounded-3xl bg-indigo p-7 md:col-span-3 lg:col-span-2"><p class="text-4xl">🧳</p><h3 class="mt-6 text-xl font-bold">Choque cultural</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Regras não ditas, outro idioma o dia todo, a sensação de nunca estar totalmente à vontade.</p></div>
+      <div class="reveal rounded-3xl bg-night2 p-7 md:col-span-3 lg:col-span-2"><p class="text-4xl">💬</p><h3 class="mt-6 text-xl font-bold">Saudade e solidão</h3><p class="mt-2 text-sm leading-relaxed text-white/70">Datas importantes à distância, amizades que ainda estão se formando, família do outro lado do oceano.</p></div>
+      <div class="reveal rounded-3xl bg-coral p-7 text-night md:col-span-2"><p class="text-4xl">💼</p><h3 class="mt-6 text-xl font-bold">Carreira e visto</h3><p class="mt-2 text-sm leading-relaxed text-night/75">Recomeçar do zero, síndrome do impostor e a pressão de dar certo.</p></div>
+      <div class="reveal rounded-3xl bg-night2 p-7 md:col-span-2"><p class="text-4xl">❤️</p><h3 class="mt-6 text-xl font-bold">Relações interculturais</h3><p class="mt-2 text-sm leading-relaxed text-white/70">Amar em outra língua, famílias com costumes diferentes, decidir onde viver.</p></div>
+      <div class="reveal rounded-3xl bg-sun p-7 text-night md:col-span-2"><p class="text-4xl">👶</p><h3 class="mt-6 text-xl font-bold">Maternidade e paternidade</h3><p class="mt-2 text-sm leading-relaxed text-night/75">Criar filhos sem rede de apoio por perto e entre duas culturas.</p></div>
+      <div class="reveal rounded-3xl border border-white/15 p-7 md:col-span-2"><p class="text-4xl">🏠</p><h3 class="mt-6 text-xl font-bold">Voltar ao Brasil</h3><p class="mt-2 text-sm leading-relaxed text-white/70">O choque do retorno, que muita gente não espera.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal text-center">
+      <span class="tag">Como funciona</span>
+      <h2 class="mx-auto mt-5 max-w-2xl text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Do primeiro clique à primeira sessão.</h2>
+    </div>
+    <div class="relative mt-16 grid gap-8 md:grid-cols-4">
+      <div class="absolute top-7 right-[12%] left-[12%] hidden h-0.5 bg-gradient-to-r from-indigo via-coral to-sun md:block"></div>
+      <template x-for="(s,i) in [['Escolha o horário','No seu fuso, com o psicólogo que fizer mais sentido para você.'],['Confirmação','Você recebe o link da sala segura e um lembrete no e-mail.'],['Primeira sessão','50 minutos para se conhecerem e entender o que você busca.'],['Continuidade','Horário fixo semanal, ajustável quando você viajar.']]">
+        <div class="relative text-center">
+          <span class="relative mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-night text-lg font-bold text-white" x-text="i+1"></span>
+          <h3 class="mt-6 text-lg font-bold" x-text="s[0]"></h3>
+          <p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-gray2" x-text="s[1]"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="bg-mist py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div><span class="tag">Psicólogos</span><h2 class="mt-5 text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Gente que também já morou fora.</h2></div>
+      <p class="max-w-sm text-sm text-gray2">Todos com registro ativo no Conselho Regional de Psicologia e cadastro no e-Psi, exigido pelo CFP para atendimento on-line.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <template x-for="t in team" :key="t.nome">
+        <div class="group overflow-hidden rounded-3xl bg-white">
+          <div class="aspect-square overflow-hidden"><img :src="'https://images.unsplash.com/photo-'+t.foto+'?w=600&q=80&auto=format&fit=crop'" :alt="t.nome" class="h-full w-full object-cover transition duration-700 group-hover:scale-105"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2"><p class="font-bold" x-text="t.nome"></p><span class="rounded-md bg-mist px-2 py-0.5 text-xs font-semibold text-indigo" x-text="t.abord"></span></div>
+            <p class="mt-1 text-xs text-gray2" x-text="t.crp+' · e-Psi ativo'"></p>
+            <p class="mt-4 text-sm text-night/75" x-text="t.temas"></p>
+            <p class="mt-3 text-xs font-medium text-gray2" x-text="'🗣 '+t.idiomas"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA + FAQ -->
+<section id="faq" class="py-24 lg:py-32" x-data="{f:0}">
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
+    <div class="reveal">
+      <span class="tag">Segurança e sigilo</span>
+      <h2 class="mt-5 text-[clamp(2rem,4.5vw,3.3rem)] leading-tight font-bold tracking-tight">Sua conversa fica entre você e seu psicólogo.</h2>
+      <ul class="mt-8 space-y-4">
+        <li class="flex gap-4 rounded-2xl bg-mist p-5"><span class="text-2xl">🔒</span><div><p class="font-semibold">Videochamada criptografada</p><p class="text-sm text-gray2">Nada é gravado. A sala é aberta só no horário da sessão.</p></div></li>
+        <li class="flex gap-4 rounded-2xl bg-mist p-5"><span class="text-2xl">📋</span><div><p class="font-semibold">Registro documental protegido</p><p class="text-sm text-gray2">Prontuário guardado com sigilo, como exige o Código de Ética.</p></div></li>
+        <li class="flex gap-4 rounded-2xl bg-mist p-5"><span class="text-2xl">✅</span><div><p class="font-semibold">Profissionais verificáveis</p><p class="text-sm text-gray2">Você pode consultar o CRP de cada psicólogo no Cadastro Nacional do CFP.</p></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <template x-for="(q,i) in [
+        ['Psicólogo brasileiro pode atender quem mora fora?','Sim. Psicólogos com CRP ativo e cadastro no e-Psi podem atender brasileiros on-line, onde quer que estejam. Recomendamos verificar também se o país onde você vive tem alguma regra específica.'],
+        ['E se eu mudar de país ou de fuso?','É só avisar. Reorganizamos seu horário fixo para o novo fuso, mantendo o mesmo psicólogo.'],
+        ['Preciso de uma internet muito boa?','Uma conexão comum de casa já é suficiente. Fones de ouvido e um lugar reservado ajudam na privacidade.'],
+        ['Vocês emitem recibo?','Sim, emitimos recibo para cada sessão, em português e, se precisar, com tradução para o inglês.'],
+        ['Atendem casais e famílias?','Sim, inclusive casais interculturais, com sessões em português ou bilíngues quando o psicólogo fala o idioma do parceiro.']
+      ]">
+        <div class="mb-3 overflow-hidden rounded-2xl border border-night/10">
+          <button @click="f=f===i?-1:i" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-semibold"><span x-text="q[0]"></span><span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-mist transition" :class="f===i&&'rotate-45 bg-night text-white'">+</span></button>
+          <div x-show="f===i" x-collapse><p class="px-5 pb-5 text-sm leading-relaxed text-gray2" x-text="q[1]"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAR -->
+<section id="agendar" class="relative overflow-hidden bg-night py-24 text-white lg:py-32">
+  <div class="absolute -right-40 -bottom-40 h-[30rem] w-[30rem] rounded-full bg-coral/25 blur-[100px]"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <span class="tag !bg-white/10 !text-sun">Agendar</span>
+      <h2 class="mt-5 text-[clamp(2.2rem,5vw,3.8rem)] leading-tight font-bold tracking-tight">A distância é geográfica. O cuidado, não.</h2>
+      <p class="mt-5 max-w-md text-white/70">Preencha os dados e confirmamos por e-mail em até 24 horas, sempre no seu fuso horário.</p>
+      <div x-show="escolhido" class="mt-8 inline-flex flex-col rounded-2xl bg-white/10 p-5">
+        <span class="text-xs text-white/60">Horário escolhido</span>
+        <span class="mt-1 text-lg font-bold"><span class="capitalize" x-text="escolhido?.dia"></span> · <span class="text-sun" x-text="escolhido?.local"></span> (<span x-text="nomeCidade()"></span>)</span>
+        <span class="text-sm text-white/60" x-text="'com '+escolhido?.nome"></span>
+      </div>
+    </div>
+    <form @submit.prevent="ok=true" class="reveal rounded-[2rem] bg-white p-7 text-night sm:p-10">
+      <div x-show="!ok" class="space-y-4">
+        <input required x-model="form.nome" class="inp" placeholder="Seu nome">
+        <input required type="email" x-model="form.email" class="inp" placeholder="E-mail">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <select x-model="zona" class="inp"><template x-for="c in cidades"><option :value="c[1]" :selected="c[1]===zona" x-text="c[0]"></option></template></select>
+          <select x-model="form.psi" class="inp"><option>Tanto faz</option><template x-for="t in team"><option :selected="form.psi===t.nome" x-text="t.nome"></option></template></select>
+        </div>
+        <textarea x-model="form.msg" rows="3" class="inp resize-none" placeholder="Algo que gostaria de nos contar? (opcional)"></textarea>
+        <label class="flex items-start gap-3 text-sm text-gray2"><input required type="checkbox" class="mt-1 accent-[#4B4BF0]">Concordo com o tratamento dos meus dados para agendamento, conforme a LGPD.</label>
+        <button class="w-full rounded-xl bg-indigo py-4 font-semibold text-white transition hover:bg-night">Solicitar agendamento</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-12 text-center">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mint/30 text-3xl">✓</span>
+        <h3 class="mt-6 text-2xl font-bold">Tudo certo, <span x-text="form.nome.split(' ')[0]"></span>!</h3>
+        <p class="mx-auto mt-3 max-w-sm text-gray2">Enviaremos a confirmação para <b x-text="form.email"></b> com o horário em <span x-text="nomeCidade()"></span>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-night text-white/50">
+  <div class="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <p class="text-lg font-bold text-white">ponte</p>
+      <p class="text-sm">© 2026 Ponte Terapia Online · Responsável técnica: Juliana Prates — CRP 06/000000 · e-Psi ativo</p>
+    </div>
+    <p class="mt-6 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/40">Este site não é um serviço de emergência. Em crise, procure o serviço de emergência do país onde você está (112 na Europa, 911 nos EUA e Canadá) ou, no Brasil, ligue 188 (CVV) ou 192 (SAMU).</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

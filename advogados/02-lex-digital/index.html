@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lex Digital — Direito Digital, LGPD e Startups</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-void:  #07090D;
+  --color-panel: #0E131B;
+  --color-line:  #1C2430;
+  --color-mute:  #8B96A8;
+  --color-mint:  #5EF2C4;
+  --color-iris:  #8A93FF;
+  --color-warn:  #FF6B5E;
+
+  --font-sans: Geist, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:6rem}
+  body{background:#07090D}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .gridbg{
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  }
+  .tile{position:relative;border:1px solid #1C2430;background:linear-gradient(180deg,#0E131B,#0A0E14);border-radius:20px;overflow:hidden;transition:border-color .4s, transform .5s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover,.tile.in:hover{border-color:rgb(94 242 196 / .35);transform:translateY(-3px)}
+  .tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(420px circle at var(--x,50%) var(--y,0%), rgb(94 242 196 / .10), transparent 60%)}
+  .tile:hover::after{opacity:1}
+  .chip{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #1C2430;border-radius:999px;padding:.35rem .75rem;color:#8B96A8}
+  .reveal{opacity:0;transform:translateY(24px);filter:blur(6px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .caret::after{content:"▍";color:#5EF2C4;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .marquee{animation:mq 38s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .ping{animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes ping{75%,100%{transform:scale(2.2);opacity:0}}
+}
+@media (prefers-reduced-motion: reduce){ .marquee,.ping{animation:none} }
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans text-white antialiased selection:bg-mint selection:text-void">
+
+<!-- ========= NAV ========= -->
+<div x-data="{ open:false }" class="fixed inset-x-0 top-4 z-50 px-4">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-line bg-void/70 py-2.5 pl-5 pr-2.5 backdrop-blur-xl">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-mint font-mono text-[13px] font-medium text-void">§</span>
+      <span class="text-[15px] font-semibold tracking-tight">lex<span class="text-mint">.</span>digital</span>
+    </a>
+    <div class="hidden items-center gap-8 text-[14px] text-mute md:flex">
+      <a href="#servicos" class="transition hover:text-white">Serviços</a>
+      <a href="#diagnostico" class="transition hover:text-white">Diagnóstico LGPD</a>
+      <a href="#modelos" class="transition hover:text-white">Como atendemos</a>
+      <a href="#faq" class="transition hover:text-white">FAQ</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="#contato" class="hidden rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-void transition hover:bg-mint sm:inline-block">Falar com a equipe</a>
+      <button @click="open=!open" class="grid h-10 w-10 place-items-center rounded-full border border-line md:hidden" aria-label="Menu">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path x-show="!open" d="M4 8h16M4 16h16"/><path x-cloak x-show="open" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-cloak x-show="open" x-transition class="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-panel/95 p-3 backdrop-blur-xl md:hidden">
+    <a @click="open=false" href="#servicos" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Serviços</a>
+    <a @click="open=false" href="#diagnostico" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Diagnóstico LGPD</a>
+    <a @click="open=false" href="#modelos" class="block rounded-2xl px-4 py-3 hover:bg-white/5">Como atendemos</a>
+    <a @click="open=false" href="#contato" class="mt-1 block rounded-2xl bg-mint px-4 py-3 text-center font-medium text-void">Falar com a equipe</a>
+  </div>
+</div>
+
+<!-- ========= HERO ========= -->
+<section class="relative overflow-hidden pt-40 pb-24 lg:pt-48 lg:pb-32">
+  <div class="gridbg absolute inset-0"></div>
+  <div class="absolute left-1/2 top-24 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-iris/20 blur-[140px]"></div>
+  <div class="absolute right-0 top-64 h-[300px] w-[400px] rounded-full bg-mint/10 blur-[120px]"></div>
+
+  <div class="relative mx-auto max-w-6xl px-5">
+    <div class="flex justify-center">
+      <span class="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel/80 px-4 py-1.5 text-[13px] text-mute">
+        <span class="relative flex h-2 w-2"><span class="ping absolute inline-flex h-full w-full rounded-full bg-mint"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-mint"></span></span>
+        Plantão para incidentes de dados · 24/7
+      </span>
+    </div>
+    <h1 class="mx-auto mt-8 max-w-4xl text-center text-5xl font-semibold leading-[1.02] tracking-[-.035em] sm:text-6xl lg:text-[5.2rem]">
+      Direito para quem<br>
+      <span class="bg-linear-to-r from-mint via-white to-iris bg-clip-text text-transparent">constrói o digital.</span>
+    </h1>
+    <p class="mx-auto mt-7 max-w-2xl text-center text-[17px] leading-relaxed text-mute">
+      Assessoria jurídica para startups, empresas de tecnologia e negócios online.
+      LGPD, contratos SaaS, investimentos, propriedade intelectual e resposta a incidentes.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <a href="#diagnostico" class="group inline-flex items-center gap-2 rounded-full bg-mint px-7 py-3.5 text-[15px] font-medium text-void transition hover:shadow-[0_0_40px_-6px_rgba(94,242,196,.7)]">
+        Fazer diagnóstico LGPD
+        <svg class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#servicos" class="inline-flex items-center rounded-full border border-line px-7 py-3.5 text-[15px] text-white/85 transition hover:border-white/30">Ver serviços</a>
+    </div>
+
+    <!-- terminal -->
+    <div class="mx-auto mt-16 max-w-3xl rounded-2xl border border-line bg-panel/90 shadow-[0_40px_120px_-30px_rgba(138,147,255,.35)] backdrop-blur"
+         x-data="{ lines:[], all:[
+           {t:'$ lex review contrato_saas_v3.pdf', c:'text-white'},
+           {t:'→ 42 cláusulas analisadas', c:'text-mute'},
+           {t:'⚠ limitação de responsabilidade ausente (cl. 11)', c:'text-warn'},
+           {t:'⚠ transferência internacional sem base legal (cl. 17)', c:'text-warn'},
+           {t:'✓ SLA e penalidades adequados', c:'text-mint'},
+           {t:'✓ propriedade intelectual protegida', c:'text-mint'},
+           {t:'→ parecer enviado ao advogado responsável', c:'text-iris'}
+         ] }"
+         x-init="let i=0; const run=()=>{ if(i<all.length){ lines.push(all[i++]); setTimeout(run, 650) } else { setTimeout(()=>{ lines=[]; i=0; run() }, 3800) } }; setTimeout(run,600)">
+      <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+        <span class="h-3 w-3 rounded-full bg-white/10"></span><span class="h-3 w-3 rounded-full bg-white/10"></span><span class="h-3 w-3 rounded-full bg-white/10"></span>
+        <span class="ml-3 font-mono text-[12px] text-mute">revisão-contratual — exemplo ilustrativo</span>
+      </div>
+      <div class="min-h-[244px] space-y-2 p-6 font-mono text-[13px] leading-relaxed sm:text-[14px]">
+        <template x-for="(l,k) in lines" :key="k">
+          <p :class="l.c" x-text="l.t" x-transition></p>
+        </template>
+        <p class="caret text-mute"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MARQUEE ========= -->
+<section class="border-y border-line py-6">
+  <p class="mb-5 text-center font-mono text-[11px] uppercase tracking-[.2em] text-mute">Setores que atendemos</p>
+  <div class="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+    <div class="marquee flex w-max gap-12 whitespace-nowrap text-[22px] font-medium tracking-tight text-white/35">
+      <span>Fintechs</span><span class="text-mint/60">✦</span><span>Healthtechs</span><span class="text-mint/60">✦</span><span>SaaS B2B</span><span class="text-mint/60">✦</span><span>E-commerce</span><span class="text-mint/60">✦</span><span>Edtechs</span><span class="text-mint/60">✦</span><span>Marketplaces</span><span class="text-mint/60">✦</span><span>Games</span><span class="text-mint/60">✦</span><span>Agências digitais</span><span class="text-mint/60">✦</span><span>Criadores de conteúdo</span><span class="text-mint/60">✦</span>
+      <span>Fintechs</span><span class="text-mint/60">✦</span><span>Healthtechs</span><span class="text-mint/60">✦</span><span>SaaS B2B</span><span class="text-mint/60">✦</span><span>E-commerce</span><span class="text-mint/60">✦</span><span>Edtechs</span><span class="text-mint/60">✦</span><span>Marketplaces</span><span class="text-mint/60">✦</span><span>Games</span><span class="text-mint/60">✦</span><span>Agências digitais</span><span class="text-mint/60">✦</span><span>Criadores de conteúdo</span><span class="text-mint/60">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========= BENTO SERVIÇOS ========= -->
+<section id="servicos" class="mx-auto max-w-6xl px-5 py-24 lg:py-32">
+  <div class="reveal max-w-2xl">
+    <span class="chip">01 — Serviços</span>
+    <h2 class="mt-6 text-4xl font-semibold leading-tight tracking-[-.03em] lg:text-5xl">Uma equipe jurídica que fala a língua do seu produto.</h2>
+  </div>
+
+  <div class="mt-14 grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-6">
+    <!-- LGPD grande -->
+    <div class="tile reveal p-8 md:col-span-4 md:row-span-2">
+      <div class="flex items-start justify-between">
+        <span class="chip !border-mint/30 !text-mint">Mais procurado</span>
+        <svg class="h-10 w-10 text-mint" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3 class="mt-10 text-3xl font-semibold tracking-tight">LGPD e Privacidade</h3>
+      <p class="mt-4 max-w-lg text-[15px] leading-relaxed text-mute">Programa de adequação completo: mapeamento de dados, bases legais, políticas, DPO como serviço, relatórios de impacto e treinamento das equipes.</p>
+      <div class="mt-10 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-line bg-void/60 p-4"><p class="font-mono text-[12px] text-mint">01</p><p class="mt-2 text-[14px]">Data mapping e inventário</p></div>
+        <div class="rounded-xl border border-line bg-void/60 p-4"><p class="font-mono text-[12px] text-mint">02</p><p class="mt-2 text-[14px]">Políticas e termos de uso</p></div>
+        <div class="rounded-xl border border-line bg-void/60 p-4"><p class="font-mono text-[12px] text-mint">03</p><p class="mt-2 text-[14px]">DPO as a Service</p></div>
+        <div class="rounded-xl border border-line bg-void/60 p-4"><p class="font-mono text-[12px] text-mint">04</p><p class="mt-2 text-[14px]">Relatório de impacto (RIPD)</p></div>
+      </div>
+    </div>
+
+    <div class="tile reveal p-7 md:col-span-2">
+      <svg class="h-8 w-8 text-iris" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+      <h3 class="mt-8 text-xl font-semibold">Contratos de tecnologia</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">SaaS, licenciamento, desenvolvimento de software, SLA e DPA.</p>
+    </div>
+    <div class="tile reveal p-7 md:col-span-2">
+      <svg class="h-8 w-8 text-iris" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>
+      <h3 class="mt-8 text-xl font-semibold">Startups e venture</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Acordo de sócios, vesting, stock options, rodadas e contratos de mútuo conversível.</p>
+    </div>
+
+    <div class="tile reveal p-7 md:col-span-2">
+      <svg class="h-8 w-8 text-iris" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5a3 3 0 100 5"/></svg>
+      <h3 class="mt-8 text-xl font-semibold">Propriedade intelectual</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Registro de marcas no INPI, software, direitos autorais e takedown.</p>
+    </div>
+    <div class="tile reveal p-7 md:col-span-2">
+      <svg class="h-8 w-8 text-warn" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+      <h3 class="mt-8 text-xl font-semibold">Incidentes e crimes digitais</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Vazamentos, comunicação à ANPD, fraudes, perfis falsos e remoção de conteúdo.</p>
+    </div>
+    <div class="tile reveal p-7 md:col-span-2">
+      <svg class="h-8 w-8 text-iris" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M3 5h2l2.5 11h11L21 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+      <h3 class="mt-8 text-xl font-semibold">E-commerce e consumidor</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Termos de marketplace, políticas de troca, Procon e Código de Defesa do Consumidor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= DIAGNÓSTICO LGPD ========= -->
+<section id="diagnostico" class="relative border-y border-line bg-panel/40 py-24 lg:py-32">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-12">
+    <div class="reveal lg:col-span-5">
+      <span class="chip">02 — Diagnóstico</span>
+      <h2 class="mt-6 text-4xl font-semibold leading-tight tracking-[-.03em] lg:text-5xl">Sua empresa está adequada à LGPD?</h2>
+      <p class="mt-6 text-[16px] leading-relaxed text-mute">Responda seis perguntas rápidas e veja um panorama inicial do nível de maturidade da sua operação em privacidade de dados.</p>
+      <p class="mt-6 rounded-xl border border-line bg-void/50 p-4 text-[13px] leading-relaxed text-mute">Ferramenta informativa. O resultado não substitui a análise jurídica individualizada.</p>
+    </div>
+
+    <div class="reveal lg:col-span-7"
+      x-data="{
+        step:0, ans:[],
+        qs:[
+          'Vocês sabem quais dados pessoais coletam e onde eles ficam armazenados?',
+          'O site ou app tem política de privacidade atualizada e acessível?',
+          'Existe um encarregado (DPO) nomeado e com canal de contato público?',
+          'Os contratos com fornecedores possuem cláusulas de proteção de dados?',
+          'Há um plano documentado para responder a incidentes de segurança?',
+          'A equipe recebeu treinamento sobre privacidade nos últimos 12 meses?'
+        ],
+        answer(v){ this.ans[this.step]=v; this.step++ },
+        get score(){ return this.ans.filter(a=>a===2).length*2 + this.ans.filter(a=>a===1).length },
+        get pct(){ return Math.round(this.score/12*100) },
+        get nivel(){ return this.pct>=75 ? {t:'Avançado', c:'text-mint', d:'Boa base. O foco agora é manter a governança viva: revisões periódicas, auditorias e atualização de contratos.'}
+                     : this.pct>=40 ? {t:'Intermediário', c:'text-iris', d:'Há iniciativas importantes, mas lacunas que podem gerar exposição. Recomendamos priorizar os pontos marcados como não.'}
+                     : {t:'Inicial', c:'text-warn', d:'A operação ainda está exposta a riscos relevantes. Um programa de adequação estruturado é o próximo passo.'} },
+        reset(){ this.step=0; this.ans=[] }
+      }">
+      <div class="rounded-3xl border border-line bg-void p-7 sm:p-10">
+        <div class="flex items-center justify-between font-mono text-[12px] text-mute">
+          <span x-text="step<qs.length ? 'pergunta '+(step+1)+' / '+qs.length : 'resultado'"></span>
+          <span x-text="Math.round(Math.min(step,qs.length)/qs.length*100)+'%'"></span>
+        </div>
+        <div class="mt-3 h-1 overflow-hidden rounded-full bg-line">
+          <div class="h-full rounded-full bg-linear-to-r from-iris to-mint transition-all duration-500" :style="'width:'+(Math.min(step,qs.length)/qs.length*100)+'%'"></div>
+        </div>
+
+        <template x-if="step<qs.length">
+          <div class="mt-10 min-h-[220px]">
+            <p class="text-2xl font-medium leading-snug tracking-tight" x-text="qs[step]"></p>
+            <div class="mt-10 grid gap-3 sm:grid-cols-3">
+              <button @click="answer(2)" class="rounded-2xl border border-line px-5 py-4 text-left transition hover:border-mint hover:bg-mint/5"><span class="block font-mono text-[11px] text-mint">A</span><span class="mt-1 block">Sim</span></button>
+              <button @click="answer(1)" class="rounded-2xl border border-line px-5 py-4 text-left transition hover:border-iris hover:bg-iris/5"><span class="block font-mono text-[11px] text-iris">B</span><span class="mt-1 block">Parcialmente</span></button>
+              <button @click="answer(0)" class="rounded-2xl border border-line px-5 py-4 text-left transition hover:border-warn hover:bg-warn/5"><span class="block font-mono text-[11px] text-warn">C</span><span class="mt-1 block">Não / não sei</span></button>
+            </div>
+            <button x-show="step>0" @click="step--" class="mt-6 font-mono text-[12px] text-mute hover:text-white">← voltar</button>
+          </div>
+        </template>
+
+        <template x-if="step>=qs.length">
+          <div class="mt-10">
+            <div class="flex items-end gap-6">
+              <div class="relative h-28 w-28 shrink-0">
+                <svg class="h-full w-full -rotate-90" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1C2430" stroke-width="3"/>
+                  <circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" :stroke-dasharray="pct+' 100'" style="transition:stroke-dasharray 1s"/>
+                  <defs><linearGradient id="g"><stop offset="0" stop-color="#8A93FF"/><stop offset="1" stop-color="#5EF2C4"/></linearGradient></defs>
+                </svg>
+                <span class="absolute inset-0 grid place-items-center text-2xl font-semibold" x-text="pct+'%'"></span>
+              </div>
+              <div>
+                <p class="font-mono text-[12px] uppercase tracking-widest text-mute">Nível de maturidade</p>
+                <p class="mt-1 text-3xl font-semibold" :class="nivel.c" x-text="nivel.t"></p>
+              </div>
+            </div>
+            <p class="mt-7 text-[15px] leading-relaxed text-mute" x-text="nivel.d"></p>
+            <ul class="mt-6 space-y-2 text-[14px]">
+              <template x-for="(q,k) in qs" :key="k">
+                <li class="flex gap-3"><span :class="ans[k]===2 ? 'text-mint' : ans[k]===1 ? 'text-iris' : 'text-warn'" x-text="ans[k]===2 ? '✓' : ans[k]===1 ? '◐' : '✕'"></span><span class="text-white/75" x-text="q"></span></li>
+              </template>
+            </ul>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href="#contato" class="rounded-full bg-mint px-6 py-3 text-[14px] font-medium text-void">Conversar sobre o resultado</a>
+              <button @click="reset()" class="rounded-full border border-line px-6 py-3 text-[14px] text-white/80 hover:border-white/30">Refazer</button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MODELOS ========= -->
+<section id="modelos" class="mx-auto max-w-6xl px-5 py-24 lg:py-32">
+  <div class="reveal max-w-2xl">
+    <span class="chip">03 — Como atendemos</span>
+    <h2 class="mt-6 text-4xl font-semibold leading-tight tracking-[-.03em] lg:text-5xl">Três formatos, conforme o momento da empresa.</h2>
+  </div>
+  <div class="mt-14 grid gap-4 lg:grid-cols-3">
+    <div class="tile reveal flex flex-col p-8">
+      <p class="font-mono text-[12px] text-mute">// pontual</p>
+      <h3 class="mt-4 text-2xl font-semibold">Projeto</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Escopo fechado para uma entrega específica: adequação LGPD, rodada de investimento, revisão de contratos.</p>
+      <ul class="mt-8 space-y-3 text-[14px] text-white/80">
+        <li class="flex gap-3"><span class="text-mint">→</span>Cronograma com entregas</li>
+        <li class="flex gap-3"><span class="text-mint">→</span>Proposta com escopo definido</li>
+        <li class="flex gap-3"><span class="text-mint">→</span>Reuniões de acompanhamento</li>
+      </ul>
+    </div>
+    <div class="tile reveal relative flex flex-col !border-mint/40 p-8 shadow-[0_0_80px_-30px_rgba(94,242,196,.45)]">
+      <span class="absolute right-6 top-6 chip !border-mint/40 !text-mint">Recorrente</span>
+      <p class="font-mono text-[12px] text-mute">// contínuo</p>
+      <h3 class="mt-4 text-2xl font-semibold">Jurídico on-demand</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Um departamento jurídico externo para o dia a dia da operação, com canal direto via Slack ou WhatsApp.</p>
+      <ul class="mt-8 space-y-3 text-[14px] text-white/80">
+        <li class="flex gap-3"><span class="text-mint">→</span>Advogado dedicado ao seu time</li>
+        <li class="flex gap-3"><span class="text-mint">→</span>Revisão contínua de contratos</li>
+        <li class="flex gap-3"><span class="text-mint">→</span>DPO como serviço incluso</li>
+        <li class="flex gap-3"><span class="text-mint">→</span>Relatório mensal de demandas</li>
+      </ul>
+    </div>
+    <div class="tile reveal flex flex-col p-8">
+      <p class="font-mono text-[12px] text-mute">// urgente</p>
+      <h3 class="mt-4 text-2xl font-semibold">Resposta a incidentes</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-mute">Atuação imediata em vazamentos, ataques e exposição indevida de dados pessoais.</p>
+      <ul class="mt-8 space-y-3 text-[14px] text-white/80">
+        <li class="flex gap-3"><span class="text-warn">→</span>Plantão 24 horas por dia</li>
+        <li class="flex gap-3"><span class="text-warn">→</span>Comunicação à ANPD e titulares</li>
+        <li class="flex gap-3"><span class="text-warn">→</span>Atuação com peritos forenses</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========= INCIDENTE BAND ========= -->
+<section class="mx-auto max-w-6xl px-5">
+  <div class="reveal relative overflow-hidden rounded-3xl border border-warn/30 bg-linear-to-br from-warn/15 via-panel to-panel p-8 sm:p-12">
+    <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-warn/20 blur-3xl"></div>
+    <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-widest text-warn">
+          <span class="relative flex h-2 w-2"><span class="ping absolute inline-flex h-full w-full rounded-full bg-warn"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-warn"></span></span>
+          Plantão de incidentes
+        </p>
+        <h3 class="mt-4 max-w-xl text-3xl font-semibold tracking-tight">Sofreu um vazamento de dados? As primeiras horas são decisivas.</h3>
+      </div>
+      <a href="tel:+5511900000000" class="shrink-0 rounded-full bg-warn px-7 py-4 text-[15px] font-medium text-void transition hover:brightness-110">(11) 90000-0000</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section id="faq" class="mx-auto max-w-3xl px-5 py-24 lg:py-32" x-data="{ q:null }">
+  <div class="reveal text-center">
+    <span class="chip">04 — FAQ</span>
+    <h2 class="mt-6 text-4xl font-semibold tracking-[-.03em]">Perguntas frequentes</h2>
+  </div>
+  <div class="reveal mt-12 space-y-3">
+    <template x-for="(f,k) in [
+      {p:'Minha startup ainda é pequena. Preciso me adequar à LGPD?', r:'Sim. A LGPD se aplica a qualquer empresa que trate dados pessoais, independentemente do porte. Há regras simplificadas para agentes de pequeno porte, que ajudamos a aplicar.'},
+      {p:'Vocês atendem empresas fora de São Paulo?', r:'Atendemos clientes de todo o Brasil de forma 100% remota, com reuniões por vídeo e assinatura eletrônica de documentos.'},
+      {p:'Quanto tempo leva um projeto de adequação?', r:'Depende do volume de dados e da complexidade da operação. Projetos típicos levam entre 8 e 16 semanas, com cronograma apresentado na proposta.'},
+      {p:'Como funciona o atendimento recorrente?', r:'Você tem um advogado dedicado e um canal direto para demandas do dia a dia, com relatório mensal do que foi feito.'},
+      {p:'O que fazer logo após um incidente de dados?', r:'Preserve evidências, não apague registros e entre em contato com o plantão. A lei prevê prazo para comunicação à ANPD e aos titulares afetados.'}
+    ]" :key="k">
+      <div class="rounded-2xl border border-line bg-panel/60 transition" :class="q===k && '!border-mint/30'">
+        <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left">
+          <span class="text-[16px] font-medium" x-text="f.p"></span>
+          <svg :class="q===k && 'rotate-45 text-mint'" class="h-5 w-5 shrink-0 text-mute transition duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div x-show="q===k" x-collapse><p class="px-6 pb-6 text-[15px] leading-relaxed text-mute" x-text="f.r"></p></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ========= CONTATO ========= -->
+<section id="contato" class="relative border-t border-line py-24 lg:py-32">
+  <div class="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-linear-to-r from-transparent via-mint/60 to-transparent"></div>
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-2">
+    <div class="reveal">
+      <span class="chip">05 — Contato</span>
+      <h2 class="mt-6 text-4xl font-semibold leading-tight tracking-[-.03em] lg:text-5xl">Vamos conversar sobre o seu projeto.</h2>
+      <p class="mt-6 text-[16px] leading-relaxed text-mute">Respondemos em até 24 horas úteis. Para incidentes, use o plantão.</p>
+      <div class="mt-10 space-y-4 font-mono text-[14px]">
+        <p class="flex gap-4"><span class="w-20 text-mute">email</span>ola@lexdigital.adv.br</p>
+        <p class="flex gap-4"><span class="w-20 text-mute">fone</span>(11) 3000-0000</p>
+        <p class="flex gap-4"><span class="w-20 text-mute">local</span>Av. Paulista, 0000 — São Paulo/SP</p>
+        <p class="flex gap-4"><span class="w-20 text-mute">oab</span>Lex Digital Sociedade de Advogados · OAB/SP 00.000</p>
+      </div>
+    </div>
+
+    <form x-data="{ ok:false, tipo:'LGPD' }" @submit.prevent="ok=true" class="reveal rounded-3xl border border-line bg-panel p-7 sm:p-9">
+      <div x-show="!ok" class="space-y-5">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <input required placeholder="Nome" class="rounded-xl border border-line bg-void px-4 py-3.5 text-[15px] outline-none transition placeholder:text-mute/70 focus:border-mint">
+          <input required placeholder="Empresa" class="rounded-xl border border-line bg-void px-4 py-3.5 text-[15px] outline-none transition placeholder:text-mute/70 focus:border-mint">
+        </div>
+        <input required type="email" placeholder="E-mail corporativo" class="w-full rounded-xl border border-line bg-void px-4 py-3.5 text-[15px] outline-none transition placeholder:text-mute/70 focus:border-mint">
+        <div>
+          <p class="mb-3 font-mono text-[12px] text-mute">assunto</p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="t in ['LGPD','Contratos','Investimento','Marca / PI','Incidente','Outro']" :key="t">
+              <button type="button" @click="tipo=t" :class="tipo===t ? 'border-mint bg-mint/10 text-mint' : 'border-line text-mute hover:text-white'" class="rounded-full border px-4 py-2 text-[13px] transition" x-text="t"></button>
+            </template>
+          </div>
+        </div>
+        <textarea rows="4" placeholder="Conte um pouco sobre a empresa e a demanda" class="w-full resize-none rounded-xl border border-line bg-void px-4 py-3.5 text-[15px] outline-none transition placeholder:text-mute/70 focus:border-mint"></textarea>
+        <label class="flex items-start gap-3 text-[13px] text-mute"><input required type="checkbox" class="mt-0.5 accent-[#5EF2C4]">Li e aceito a política de privacidade.</label>
+        <button class="w-full rounded-xl bg-white py-4 text-[15px] font-medium text-void transition hover:bg-mint">Enviar mensagem</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-14 text-center">
+        <p class="font-mono text-[13px] text-mint">status: 200 OK</p>
+        <h3 class="mt-4 text-3xl font-semibold">Mensagem recebida.</h3>
+        <p class="mt-3 text-mute">Retornamos em até 24 horas úteis sobre <span class="text-white" x-text="tipo"></span>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-[13px] text-mute md:flex-row md:items-center md:justify-between">
+    <a href="#" class="flex items-center gap-2.5 text-white">
+      <span class="grid h-7 w-7 place-items-center rounded-md bg-mint font-mono text-[12px] text-void">§</span>
+      <span class="font-semibold">lex<span class="text-mint">.</span>digital</span>
+    </a>
+    <p>© 2026 Lex Digital Sociedade de Advogados · Conteúdo informativo (Provimento 205/2021 CFOAB)</p>
+    <div class="flex gap-6"><a href="#" class="hover:text-white">LinkedIn</a><a href="#" class="hover:text-white">Instagram</a><a href="#" class="hover:text-white">Privacidade</a></div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('.tile').forEach(el=>el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(); el.style.setProperty('--x',(e.clientX-r.left)+'px'); el.style.setProperty('--y',(e.clientY-r.top)+'px');
+  }));
+</script>
+</body>
+</html>

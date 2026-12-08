@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Sereno — Psicologia Integrada</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-sage:   #6B8F71;
+  --color-sage2:  #A9C2A4;
+  --color-forest: #1F3A2E;
+  --color-sand:   #F4EFE6;
+  --color-sand2:  #E9E1D3;
+  --color-clay:   #C9825B;
+  --color-moss:   #4E6B55;
+  --color-ink:    #24302A;
+
+  --font-serif: Fraunces, Georgia, serif;
+  --font-sans:  Outfit, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+  body{background:#F4EFE6;color:#24302A}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  [x-cloak]{display:none!important}
+}
+
+@layer components {
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;border:1px solid rgb(31 58 46 / .15);padding:.45rem 1rem;font-size:.85rem}
+  .opt{border:1.5px solid rgb(31 58 46 / .14);border-radius:1.1rem;padding:1rem 1.1rem;text-align:left;background:#fff;transition:all .25s}
+  .opt:hover{border-color:#6B8F71;transform:translateY(-2px)}
+  .opt.on{border-color:#1F3A2E;background:#1F3A2E;color:#F4EFE6}
+  .inp{width:100%;border-radius:.9rem;border:1.5px solid rgb(31 58 46 / .15);background:#fff;padding:.85rem 1rem;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#6B8F71}
+  .leaf{border-radius:60% 40% 55% 45% / 50% 55% 45% 50%}
+}
+
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+</style>
+<script>
+function sereno(){
+  return {
+    menu:false, scrolled:false,
+    team:[
+      {id:1,nome:'Beatriz Lemos',crp:'CRP 06/000001',abord:'TCC',foto:'1573497019940-1c28c88b4f3e',pub:['adulto','adolescente'],dem:['ansiedade','autoestima','trabalho'],mod:['presencial','online'],bio:'Trabalha com Terapia Cognitivo-Comportamental há 11 anos, com foco em ansiedade, perfeccionismo e momentos de transição profissional. Pós-graduada em TCC e em Psicologia da Saúde.'},
+      {id:2,nome:'Caio Nogueira',crp:'CRP 06/000002',abord:'Psicanálise',foto:'1507003211169-0a1dd7228f2d',pub:['adulto'],dem:['luto','relacionamentos','autoestima'],mod:['presencial','online'],bio:'Psicólogo e psicanalista, atende adultos em escuta analítica. Interessa-se por luto, repetição nos vínculos amorosos e questões de identidade.'},
+      {id:3,nome:'Lívia Andrade',crp:'CRP 06/000003',abord:'Ludoterapia',foto:'1544005313-94ddf0286df2',pub:['crianca'],dem:['desenvolvimento','ansiedade'],mod:['presencial'],bio:'Atende crianças de 3 a 12 anos com recursos lúdicos e orientação de pais. Experiência com ansiedade infantil, adaptação escolar e regulação emocional.'},
+      {id:4,nome:'Renata Okada',crp:'CRP 06/000004',abord:'Sistêmica',foto:'1580489944761-15a19d654956',pub:['casal','adulto'],dem:['relacionamentos','luto'],mod:['presencial','online'],bio:'Terapeuta de casal e família de base sistêmica. Ajuda casais e famílias a reorganizar a comunicação em momentos de crise, separação ou mudança.'},
+      {id:5,nome:'Thiago Ramos',crp:'CRP 06/000005',abord:'ACT',foto:'1500648767791-00dcc994a43e',pub:['adulto','adolescente'],dem:['trabalho','ansiedade'],mod:['online'],bio:'Atua com Terapia de Aceitação e Compromisso e práticas de atenção plena. Atende profissionais em esgotamento, jovens adultos e universitários.'},
+      {id:6,nome:'Helena Duarte',crp:'CRP 06/000006',abord:'Gestalt',foto:'1438761681033-6461ffad8d80',pub:['adolescente','adulto'],dem:['autoestima','luto','relacionamentos'],mod:['presencial','online'],bio:'Gestalt-terapeuta, acompanha adolescentes e adultos em questões de autoestima, luto e escolhas de vida, com uma escuta próxima e presente.'}
+    ],
+    filtro:'Todas',
+    get abords(){ return ['Todas',...new Set(this.team.map(t=>t.abord))] },
+    get lista(){ return this.filtro==='Todas'?this.team:this.team.filter(t=>t.abord===this.filtro) },
+    // quiz
+    passo:0, q:{pub:'',dem:'',mod:''},
+    pubs:[['adulto','Para mim (adulto)','🌿'],['adolescente','Adolescente','🎧'],['crianca','Criança','🪁'],['casal','Casal','🤝']],
+    dems:[['ansiedade','Ansiedade e preocupação'],['autoestima','Autoestima'],['relacionamentos','Relacionamentos'],['luto','Luto e perdas'],['trabalho','Trabalho e esgotamento'],['desenvolvimento','Desenvolvimento infantil']],
+    mods:[['presencial','Presencial, em Pinheiros'],['online','Online, por vídeo'],['tanto','Tanto faz']],
+    escolhe(k,v){ this.q[k]=v; setTimeout(()=>this.passo++,260) },
+    get matches(){
+      return this.team.filter(t=>t.pub.includes(this.q.pub))
+        .map(t=>({...t,score:(t.dem.includes(this.q.dem)?2:0)+((this.q.mod==='tanto'||t.mod.includes(this.q.mod))?1:0)}))
+        .sort((a,b)=>b.score-a.score).slice(0,3)
+    },
+    refaz(){ this.q={pub:'',dem:'',mod:''}; this.passo=0 },
+    // modal + form
+    perfil:null,
+    form:{nome:'',tel:'',psi:'Sem preferência',mod:'Presencial',msg:''}, enviado:false,
+    agendar(t){ this.form.psi=t.nome; this.perfil=null; document.getElementById('contato').scrollIntoView() },
+    // abordagens
+    ab:0,
+    img(id,w=900){ return 'https://images.unsplash.com/photo-'+id+'?w='+w+'&q=80&auto=format&fit=crop' }
+  }
+}
+</script>
+</head>
+<body x-data="sereno()" @scroll.window="scrolled=scrollY>30" class="font-sans antialiased">
+
+<!-- NAV -->
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="scrolled?'bg-sand/90 backdrop-blur-md shadow-[0_1px_0_rgb(31_58_46/.08)]':''">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="#" class="flex items-center gap-2.5">
+      <svg viewBox="0 0 40 40" class="h-9 w-9"><circle cx="20" cy="20" r="19" fill="#1F3A2E"/><path d="M20 30c0-8 4-13 10-15-1 7-5 12-10 15Zm0 0c0-6-3-10-8-12 0 6 3 10 8 12Z" fill="#A9C2A4"/></svg>
+      <span class="font-serif text-xl font-semibold tracking-tight text-forest">Sereno<span class="text-sage">.</span></span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[.95rem] text-ink/75 lg:flex">
+      <a href="#encontrar" class="hover:text-forest">Encontrar psicólogo</a>
+      <a href="#equipe" class="hover:text-forest">Equipe</a>
+      <a href="#abordagens" class="hover:text-forest">Abordagens</a>
+      <a href="#como" class="hover:text-forest">Como funciona</a>
+      <a href="#faq" class="hover:text-forest">Dúvidas</a>
+    </nav>
+    <a href="#contato" class="hidden rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-sand transition hover:bg-moss lg:inline-flex">Agendar acolhimento</a>
+    <button @click="menu=!menu" class="lg:hidden" aria-label="Menu">
+      <svg class="h-7 w-7 text-forest" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path x-show="!menu" d="M4 8h16M4 16h16"/><path x-cloak x-show="menu" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div x-cloak x-show="menu" x-collapse class="border-t border-forest/10 bg-sand lg:hidden">
+    <nav class="flex flex-col gap-1 px-5 py-4 text-lg" @click="menu=false">
+      <a href="#encontrar" class="py-2">Encontrar psicólogo</a><a href="#equipe" class="py-2">Equipe</a><a href="#abordagens" class="py-2">Abordagens</a><a href="#como" class="py-2">Como funciona</a><a href="#faq" class="py-2">Dúvidas</a>
+      <a href="#contato" class="mt-2 rounded-full bg-forest py-3 text-center text-sand">Agendar acolhimento</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
+  <div class="leaf absolute -left-32 top-40 h-80 w-80 bg-sage2/30 blur-3xl"></div>
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+    <div class="reveal">
+      <span class="pill bg-white/60 text-moss"><span class="h-2 w-2 rounded-full bg-sage"></span>Presencial em Pinheiros · Online para todo o Brasil</span>
+      <h1 class="mt-7 font-serif text-[clamp(2.6rem,6vw,5rem)] font-light leading-[1.02] tracking-tight text-forest">Um lugar seguro para falar do que <em class="font-normal text-sage">pesa</em>.</h1>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">Somos uma clínica com seis psicólogos de abordagens diferentes. Conte um pouco sobre o que você está vivendo e ajudamos você a encontrar o profissional com quem faz sentido começar.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#encontrar" class="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-4 font-medium text-sand transition hover:bg-moss">Encontrar meu psicólogo <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#equipe" class="inline-flex items-center rounded-full border border-forest/20 px-7 py-4 font-medium text-forest transition hover:bg-white">Conhecer a equipe</a>
+      </div>
+      <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-ink/60">
+        <span class="flex items-center gap-2"><svg class="h-5 w-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Sigilo profissional</span>
+        <span class="flex items-center gap-2"><svg class="h-5 w-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sessões de 50 minutos</span>
+        <span class="flex items-center gap-2"><svg class="h-5 w-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg>Todos com CRP ativo</span>
+      </div>
+    </div>
+    <div class="reveal relative" style="transition-delay:.15s">
+      <div class="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[48%_52%_44%_56%/38%_40%_60%_62%] lg:max-w-none">
+        <img :src="img('1586023492125-27b2c045efd7',1100)" alt="Poltrona amarela em uma sala clara" class="h-full w-full object-cover">
+      </div>
+      <div class="floaty absolute -left-2 bottom-12 rounded-2xl bg-white/90 p-4 shadow-xl shadow-forest/10 backdrop-blur sm:left-0">
+        <p class="text-xs uppercase tracking-widest text-ink/50">Primeiro passo</p>
+        <p class="mt-1 font-serif text-lg text-forest">Conversa de acolhimento</p>
+        <p class="text-sm text-ink/60">para entender o que você procura</p>
+      </div>
+      <div class="floaty absolute -right-1 top-10 flex items-center gap-3 rounded-2xl bg-forest p-3 pr-5 text-sand shadow-xl sm:right-2" style="animation-delay:-3s">
+        <div class="flex -space-x-3">
+          <img :src="img('1573497019940-1c28c88b4f3e',120)" alt="" class="h-10 w-10 rounded-full border-2 border-forest object-cover">
+          <img :src="img('1507003211169-0a1dd7228f2d',120)" alt="" class="h-10 w-10 rounded-full border-2 border-forest object-cover">
+          <img :src="img('1580489944761-15a19d654956',120)" alt="" class="h-10 w-10 rounded-full border-2 border-forest object-cover">
+        </div>
+        <p class="text-sm leading-tight"><b class="font-semibold">6 psicólogos</b><br><span class="text-sand/70">5 abordagens</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<section class="border-y border-forest/10 bg-white/50">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-5 py-8 lg:px-8">
+    <span class="mr-2 text-sm text-ink/50">Acompanhamos pessoas com</span>
+    <template x-for="t in ['Ansiedade','Luto','Autoestima','Relacionamentos','Esgotamento','Transições de vida','Adaptação escolar','Conflitos familiares']">
+      <span class="pill bg-sand text-forest" x-text="t"></span>
+    </template>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="encontrar" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-5xl px-5 lg:px-8">
+    <div class="reveal text-center">
+      <p class="text-sm font-medium uppercase tracking-[.2em] text-sage">Encontre seu psicólogo</p>
+      <h2 class="mt-4 font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight text-forest">Três perguntas e a gente indica <em class="text-sage">por onde começar</em>.</h2>
+    </div>
+
+    <div class="reveal mt-12 rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgb(31_58_46/.35)] sm:p-10">
+      <div class="mb-8 flex items-center gap-3">
+        <template x-for="i in 3"><span class="h-1.5 flex-1 rounded-full transition-colors duration-500" :class="passo>=i-1?'bg-sage':'bg-sand2'"></span></template>
+        <span class="ml-2 text-sm tabular-nums text-ink/50" x-text="Math.min(passo+1,3)+'/3'"></span>
+      </div>
+
+      <div x-show="passo===0" x-transition.opacity>
+        <h3 class="font-serif text-2xl text-forest">Para quem é o atendimento?</h3>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <template x-for="p in pubs">
+            <button class="opt" :class="q.pub===p[0]&&'on'" @click="escolhe('pub',p[0])"><span class="text-2xl" x-text="p[2]"></span><span class="mt-2 block font-medium" x-text="p[1]"></span></button>
+          </template>
+        </div>
+      </div>
+
+      <div x-cloak x-show="passo===1" x-transition.opacity>
+        <h3 class="font-serif text-2xl text-forest">O que trouxe você até aqui?</h3>
+        <p class="mt-1 text-sm text-ink/55">Escolha o que mais se aproxima. Não precisa ter certeza.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <template x-for="d in dems">
+            <button class="opt font-medium" :class="q.dem===d[0]&&'on'" @click="escolhe('dem',d[0])" x-text="d[1]"></button>
+          </template>
+        </div>
+        <button @click="passo--" class="mt-6 text-sm text-ink/55 hover:text-forest">← Voltar</button>
+      </div>
+
+      <div x-cloak x-show="passo===2" x-transition.opacity>
+        <h3 class="font-serif text-2xl text-forest">Como prefere ser atendido?</h3>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <template x-for="m in mods">
+            <button class="opt font-medium" :class="q.mod===m[0]&&'on'" @click="escolhe('mod',m[0])" x-text="m[1]"></button>
+          </template>
+        </div>
+        <button @click="passo--" class="mt-6 text-sm text-ink/55 hover:text-forest">← Voltar</button>
+      </div>
+
+      <div x-cloak x-show="passo>=3" x-transition.opacity>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h3 class="font-serif text-2xl text-forest">Profissionais que combinam com o que você contou</h3>
+            <p class="mt-1 text-sm text-ink/55">Uma sugestão para começar. No acolhimento você pode mudar de ideia.</p>
+          </div>
+          <button @click="refaz()" class="text-sm font-medium text-sage hover:text-forest">Refazer ↺</button>
+        </div>
+        <div class="mt-7 grid gap-4 md:grid-cols-3">
+          <template x-for="(t,i) in matches" :key="t.id">
+            <div class="flex flex-col rounded-2xl border border-forest/10 bg-sand/60 p-5">
+              <div class="flex items-center gap-3">
+                <img :src="img(t.foto,200)" :alt="t.nome" class="h-14 w-14 rounded-full object-cover">
+                <div>
+                  <p class="font-medium text-forest" x-text="t.nome"></p>
+                  <p class="text-xs text-ink/55" x-text="t.abord+' · '+t.crp"></p>
+                </div>
+              </div>
+              <span x-show="i===0" class="mt-4 self-start rounded-full bg-sage/15 px-3 py-1 text-xs font-medium text-moss">Mais indicada para você</span>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/65" x-text="t.bio.split('.')[0]+'.'"></p>
+              <button @click="agendar(t)" class="mt-5 rounded-full bg-forest py-2.5 text-sm font-medium text-sand hover:bg-moss" x-text="'Agendar com '+t.nome.split(' ')[0]"></button>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="bg-forest py-24 text-sand lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-8">
+      <div class="max-w-xl">
+        <p class="text-sm font-medium uppercase tracking-[.2em] text-sage2">Equipe</p>
+        <h2 class="mt-4 font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight">Seis formas de escutar, um mesmo cuidado.</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <template x-for="a in abords">
+          <button @click="filtro=a" class="rounded-full border px-4 py-2 text-sm transition" :class="filtro===a?'border-sand bg-sand text-forest':'border-sand/25 text-sand/80 hover:border-sand/60'" x-text="a"></button>
+        </template>
+      </div>
+    </div>
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <template x-for="t in lista" :key="t.id">
+        <button @click="perfil=t" class="group text-left" x-transition.opacity>
+          <div class="relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <img :src="img(t.foto,700)" :alt="t.nome" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent"></div>
+            <span class="absolute left-4 top-4 rounded-full bg-sand/90 px-3 py-1 text-xs font-medium text-forest" x-text="t.abord"></span>
+            <div class="absolute inset-x-5 bottom-5 flex items-end justify-between">
+              <div>
+                <p class="font-serif text-2xl" x-text="t.nome"></p>
+                <p class="text-sm text-sand/70" x-text="t.crp"></p>
+              </div>
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-sand text-forest transition group-hover:rotate-45">+</span>
+            </div>
+          </div>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL PERFIL -->
+<div x-cloak x-show="perfil" x-transition.opacity class="fixed inset-0 z-[60] grid place-items-center bg-forest/60 p-4 backdrop-blur-sm" @keydown.escape.window="perfil=null" @click.self="perfil=null">
+  <template x-if="perfil">
+    <div class="grid max-h-[90vh] w-full max-w-3xl overflow-auto rounded-3xl bg-sand md:grid-cols-[.9fr_1.1fr]">
+      <img :src="img(perfil.foto,800)" :alt="perfil.nome" class="h-64 w-full object-cover md:h-full">
+      <div class="p-7 sm:p-9">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-sm text-sage" x-text="perfil.abord"></p>
+            <h3 class="font-serif text-3xl text-forest" x-text="perfil.nome"></h3>
+            <p class="text-sm text-ink/55" x-text="perfil.crp"></p>
+          </div>
+          <button @click="perfil=null" class="text-2xl text-ink/40 hover:text-forest" aria-label="Fechar">×</button>
+        </div>
+        <p class="mt-5 leading-relaxed text-ink/75" x-text="perfil.bio"></p>
+        <div class="mt-6 space-y-3 text-sm">
+          <p><span class="text-ink/50">Atende:</span> <span x-text="perfil.pub.map(p=>({adulto:'adultos',adolescente:'adolescentes',crianca:'crianças',casal:'casais'})[p]).join(', ')"></span></p>
+          <p><span class="text-ink/50">Formato:</span> <span x-text="perfil.mod.join(' e ')"></span></p>
+        </div>
+        <button @click="agendar(perfil)" class="mt-8 w-full rounded-full bg-forest py-3.5 font-medium text-sand hover:bg-moss">Agendar acolhimento</button>
+      </div>
+    </div>
+  </template>
+</div>
+
+<!-- ABORDAGENS -->
+<section id="abordagens" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+    <div class="reveal">
+      <p class="text-sm font-medium uppercase tracking-[.2em] text-sage">Abordagens</p>
+      <h2 class="mt-4 font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight text-forest">Não sabe qual escolher? <em class="text-sage">Tudo bem.</em></h2>
+      <p class="mt-6 leading-relaxed text-ink/70">Cada abordagem tem seu jeito de olhar para o sofrimento. Escolher bem importa, mas o vínculo com o psicólogo importa tanto quanto. Aqui vai um resumo simples de cada uma.</p>
+      <img :src="img('1616046229478-9901c5536a45',900)" alt="Sala com plantas" class="mt-10 hidden aspect-[4/3] w-full rounded-3xl object-cover lg:block">
+    </div>
+    <div class="reveal space-y-3">
+      <template x-for="(a,i) in [
+        ['TCC — Terapia Cognitivo-Comportamental','Foca na relação entre pensamentos, emoções e comportamentos. É estruturada, com objetivos combinados e exercícios entre as sessões.','Ansiedade, pânico, fobias, hábitos'],
+        ['Psicanálise','Parte da fala livre para escutar o que se repete e o que não é dito. Não segue roteiro: o tempo do processo é o tempo de cada um.','Angústias, repetições, luto, sentido de vida'],
+        ['Gestalt-terapia','Valoriza o aqui e agora e a forma como você vive suas experiências. Usa a relação com o terapeuta como espaço de descoberta.','Autoestima, escolhas, autoconhecimento'],
+        ['Terapia Sistêmica','Olha para a pessoa dentro dos seus sistemas: casal, família, trabalho. Muito usada em atendimentos de casal e família.','Conflitos, separações, comunicação'],
+        ['ACT — Aceitação e Compromisso','Ajuda a conviver com emoções difíceis sem ser guiado por elas, aproximando sua vida daquilo que você valoriza.','Esgotamento, ansiedade, dor crônica'],
+        ['Ludoterapia','Com crianças, o brincar é a linguagem. Brinquedos, desenhos e histórias ajudam a expressar o que ainda não vira palavra.','Crianças de 3 a 12 anos e seus pais']
+      ]">
+        <div class="overflow-hidden rounded-2xl border border-forest/10 bg-white transition" :class="ab===i&&'shadow-[0_20px_50px_-30px_rgb(31_58_46/.4)]'">
+          <button @click="ab=ab===i?-1:i" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-serif text-xl text-forest" x-text="a[0]"></span>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sand text-forest transition" :class="ab===i&&'rotate-45 bg-forest text-sand'">+</span>
+          </button>
+          <div x-show="ab===i" x-collapse>
+            <div class="px-6 pb-6">
+              <p class="leading-relaxed text-ink/70" x-text="a[1]"></p>
+              <p class="mt-4 text-sm"><span class="text-sage">Costuma ajudar em:</span> <span class="text-ink/70" x-text="a[2]"></span></p>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como" class="bg-sand2/60 py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-medium uppercase tracking-[.2em] text-sage">Como funciona</p>
+      <h2 class="mt-4 font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight text-forest">Do primeiro contato à primeira sessão.</h2>
+    </div>
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal rounded-3xl bg-white p-7"><span class="font-serif text-5xl font-light text-sage2">01</span><h3 class="mt-6 font-serif text-xl text-forest">Você entra em contato</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Pelo formulário ou WhatsApp. A recepção responde em até um dia útil.</p></div>
+      <div class="reveal rounded-3xl bg-white p-7" style="transition-delay:.08s"><span class="font-serif text-5xl font-light text-sage2">02</span><h3 class="mt-6 font-serif text-xl text-forest">Acolhimento</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Uma conversa breve para entender sua demanda e indicar o psicólogo mais adequado.</p></div>
+      <div class="reveal rounded-3xl bg-white p-7" style="transition-delay:.16s"><span class="font-serif text-5xl font-light text-sage2">03</span><h3 class="mt-6 font-serif text-xl text-forest">Primeiras sessões</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Você e o psicólogo se conhecem, combinam frequência e o que esperar do processo.</p></div>
+      <div class="reveal rounded-3xl bg-white p-7" style="transition-delay:.24s"><span class="font-serif text-5xl font-light text-sage2">04</span><h3 class="mt-6 font-serif text-xl text-forest">Acompanhamento</h3><p class="mt-3 text-sm leading-relaxed text-ink/65">Sessões semanais de 50 minutos, com conversas periódicas sobre como está sendo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇO -->
+<section class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <h2 class="max-w-xl font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight text-forest">Um espaço pensado para você se sentir <em class="text-sage">em casa</em>.</h2>
+      <p class="max-w-sm text-ink/65">Salas com isolamento acústico, luz natural e entrada discreta. A dois quarteirões do metrô Fradique Coutinho.</p>
+    </div>
+    <div class="mt-12 grid gap-4 md:h-[34rem] md:grid-cols-[1.4fr_1fr] md:grid-rows-2">
+      <img :src="img('1618220179428-22790b461013',1200)" alt="Sala de espera" class="reveal h-72 w-full rounded-3xl object-cover md:row-span-2 md:h-full">
+      <img :src="img('1524758631624-e2822e304c36',900)" alt="Sala de atendimento" class="reveal h-56 w-full rounded-3xl object-cover md:h-full">
+      <img :src="img('1493809842364-78817add7ffb',900)" alt="Sala clara" class="reveal h-56 w-full rounded-3xl object-cover md:h-full">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-white/60 py-24 lg:py-32" x-data="{f:0}">
+  <div class="mx-auto max-w-3xl px-5 lg:px-8">
+    <h2 class="reveal text-center font-serif text-[clamp(2rem,4.5vw,3.2rem)] font-light text-forest">Dúvidas frequentes</h2>
+    <div class="mt-12 divide-y divide-forest/10 border-y border-forest/10">
+      <template x-for="(it,i) in [
+        ['O que eu falo fica entre mim e o psicólogo?','Sim. O sigilo é um dever ético previsto no Código de Ética do Psicólogo. Informações só são compartilhadas em situações excepcionais previstas em lei, e sempre com você informado.'],
+        ['Quanto tempo dura a terapia?','Depende da sua demanda e da abordagem. Alguns processos são mais focais, outros mais longos. Isso é conversado com você ao longo do caminho.'],
+        ['Terapia online funciona?','Para a maioria das demandas, sim. Todos os nossos psicólogos que atendem online têm cadastro no e-Psi, a plataforma do Conselho Federal de Psicologia.'],
+        ['Vocês atendem por convênio?','Atendemos de forma particular e emitimos recibo para você solicitar reembolso ao seu plano de saúde, quando ele oferece essa opção.'],
+        ['Posso trocar de psicólogo se não me adaptar?','Pode, sim. O vínculo é parte importante do processo, e a troca é feita com cuidado, sem constrangimento.']
+      ]">
+        <div>
+          <button @click="f=f===i?-1:i" class="flex w-full items-center justify-between gap-6 py-6 text-left">
+            <span class="font-medium text-forest" x-text="it[0]"></span>
+            <svg class="h-5 w-5 shrink-0 text-sage transition" :class="f===i&&'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div x-show="f===i" x-collapse><p class="pb-6 leading-relaxed text-ink/65" x-text="it[1]"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <p class="text-sm font-medium uppercase tracking-[.2em] text-sage">Agendar acolhimento</p>
+      <h2 class="mt-4 font-serif text-[clamp(2rem,4.5vw,3.4rem)] font-light leading-tight text-forest">Dar o primeiro passo já é cuidado.</h2>
+      <p class="mt-6 max-w-md leading-relaxed text-ink/70">Deixe seu contato e a recepção retorna para combinar o melhor horário. Se preferir, chame no WhatsApp.</p>
+      <div class="mt-10 space-y-5 text-ink/75">
+        <p class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Rua dos Pinheiros, 0000 — Pinheiros, São Paulo/SP</p>
+        <p class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>(XX) 3000-0000 · WhatsApp (XX) 90000-0000</p>
+        <p class="flex items-start gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-sage" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Segunda a sexta, das 7h às 21h · Sábado, das 8h às 13h</p>
+      </div>
+    </div>
+    <form @submit.prevent="enviado=true" class="reveal rounded-[2rem] bg-white p-7 shadow-[0_30px_80px_-40px_rgb(31_58_46/.35)] sm:p-10">
+      <div x-show="!enviado" class="space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block"><span class="mb-1.5 block text-sm text-ink/60">Nome</span><input required x-model="form.nome" class="inp" placeholder="Como prefere ser chamado"></label>
+          <label class="block"><span class="mb-1.5 block text-sm text-ink/60">WhatsApp</span><input required x-model="form.tel" class="inp" placeholder="(00) 00000-0000"></label>
+        </div>
+        <label class="block"><span class="mb-1.5 block text-sm text-ink/60">Psicólogo</span>
+          <select x-model="form.psi" class="inp"><option>Sem preferência</option><template x-for="t in team"><option :selected="form.psi===t.nome" x-text="t.nome"></option></template></select>
+        </label>
+        <div>
+          <span class="mb-1.5 block text-sm text-ink/60">Formato</span>
+          <div class="grid grid-cols-2 gap-2">
+            <template x-for="m in ['Presencial','Online']"><button type="button" @click="form.mod=m" class="rounded-xl border py-3 text-sm font-medium transition" :class="form.mod===m?'border-forest bg-forest text-sand':'border-forest/15'" x-text="m"></button></template>
+          </div>
+        </div>
+        <label class="block"><span class="mb-1.5 block text-sm text-ink/60">Se quiser, conte um pouco (opcional)</span><textarea x-model="form.msg" rows="3" class="inp resize-none"></textarea></label>
+        <label class="flex items-start gap-3 text-sm text-ink/60"><input required type="checkbox" class="mt-1 accent-[#1F3A2E]">Autorizo o contato e o tratamento dos meus dados conforme a LGPD.</label>
+        <button class="w-full rounded-full bg-forest py-4 font-medium text-sand transition hover:bg-moss">Solicitar acolhimento</button>
+      </div>
+      <div x-cloak x-show="enviado" x-transition class="py-14 text-center">
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sage/15 text-3xl text-moss">✓</span>
+        <h3 class="mt-6 font-serif text-3xl text-forest">Recebemos, <span x-text="form.nome.split(' ')[0]"></span>.</h3>
+        <p class="mx-auto mt-3 max-w-sm text-ink/65">A recepção vai chamar você no WhatsApp para combinar o acolhimento<span x-show="form.psi!=='Sem preferência'"> com <span x-text="form.psi"></span></span>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-forest text-sand/60">
+  <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p class="font-serif text-2xl text-sand">Sereno<span class="text-sage2">.</span></p>
+      <p class="text-sm">© 2026 Clínica Sereno · Responsável técnica: Renata Okada — CRP 06/000004 · Clínica cadastrada no CRP-SP</p>
+    </div>
+    <p class="mt-8 border-t border-sand/10 pt-6 text-xs leading-relaxed text-sand/45">Este site não é um serviço de emergência. Se você está em crise ou pensando em tirar a própria vida, ligue 188 (CVV, 24 horas, gratuito) ou 192 (SAMU).</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

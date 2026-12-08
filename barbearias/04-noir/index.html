@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR — Atelier de Barbearia</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-chalk: #FAFAF8;
+  --color-onyx:  #0B0B0B;
+  --color-ash:   #8B8B85;
+  --color-mist:  #E4E4DF;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans:    Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  [x-cloak]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{background:#FAFAF8;color:#0B0B0B;font-family:var(--font-sans);font-weight:300}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  ::selection{background:#0B0B0B;color:#FAFAF8}
+}
+
+@layer components {
+  .cap{font-size:10px;letter-spacing:.34em;text-transform:uppercase;font-weight:400}
+  .rule{border-top:1px solid #0B0B0B1a}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .rv-in{opacity:1;transform:none}
+  .rail{scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .imgbw{filter:grayscale(1) contrast(1.06)}
+}
+</style>
+</head>
+
+<body x-data="{ menu:false }" class="antialiased">
+
+<!-- ══════════ CABEÇALHO ══════════ -->
+<header class="fixed inset-x-0 top-0 z-50 mix-blend-difference">
+  <div class="flex items-center justify-between px-6 py-7 text-chalk lg:px-12">
+    <a href="#" class="cap">Noir</a>
+    <nav class="hidden gap-10 md:flex">
+      <template x-for="l in [['001 Manifesto','#manifesto'],['002 Serviços','#servicos'],['003 Atelier','#atelier'],['004 Barbeiros','#barbeiros'],['005 Reserva','#reserva']]">
+        <a :href="l[1]" x-text="l[0]" class="cap opacity-60 transition hover:opacity-100"></a>
+      </template>
+    </nav>
+    <button @click="menu=true" class="cap md:hidden">Menu</button>
+    <a href="#reserva" class="cap hidden md:block">Reservar →</a>
+  </div>
+</header>
+
+<div x-show="menu" x-cloak x-transition.opacity class="fixed inset-0 z-[60] bg-onyx px-6 py-7 text-chalk md:hidden">
+  <div class="flex justify-between">
+    <span class="cap">Noir</span>
+    <button @click="menu=false" class="cap">Fechar</button>
+  </div>
+  <nav class="mt-24 flex flex-col gap-8">
+    <template x-for="l in [['Manifesto','#manifesto'],['Serviços','#servicos'],['Atelier','#atelier'],['Barbeiros','#barbeiros'],['Reserva','#reserva']]">
+      <a :href="l[1]" x-text="l[0]" @click="menu=false" class="font-display text-5xl font-light"></a>
+    </template>
+  </nav>
+</div>
+
+<!-- ══════════ ABERTURA ══════════ -->
+<section class="relative flex min-h-screen flex-col justify-between bg-onyx px-6 pb-10 pt-32 text-chalk lg:px-12">
+  <div class="mx-auto w-full max-w-[1500px]">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <p class="cap text-chalk/40 lg:col-span-2">São Paulo<br>MMXXVI</p>
+      <h1 class="font-display text-[clamp(3.5rem,13vw,12rem)] font-light leading-[0.86] tracking-[-0.02em] lg:col-span-8">
+        O corte<br>como <span class="italic">pausa</span>
+      </h1>
+      <p class="cap self-end text-right text-chalk/40 lg:col-span-2">N° 001<br>Atelier</p>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-16 w-full max-w-[1500px]">
+    <div class="rule border-chalk/15 grid gap-8 pt-8 lg:grid-cols-12">
+      <p class="max-w-xs text-sm leading-relaxed text-chalk/55 lg:col-span-4 lg:col-start-3">
+        Um atendimento por vez. Nenhuma música. Nenhuma conversa que você não tenha começado.
+        Noventa minutos reservados exclusivamente ao seu nome.
+      </p>
+      <p class="max-w-xs text-sm leading-relaxed text-chalk/55 lg:col-span-4">
+        Trabalhamos apenas com hora marcada e recusamos encaixes. É a única forma de garantir
+        que ninguém aqui dentro esteja com pressa — inclusive nós.
+      </p>
+      <a href="#reserva" class="cap self-end border-b border-chalk pb-1 lg:col-span-2 lg:justify-self-end">Reservar horário</a>
+    </div>
+  </div>
+</section>
+
+<!-- imagem de largura total -->
+<figure class="relative">
+  <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=2000" alt="Barbeiro em atendimento" class="imgbw h-[65vh] w-full object-cover lg:h-[88vh]">
+  <figcaption class="cap absolute bottom-6 left-6 text-chalk/70 lg:left-12">Fig. 1 — Navalha reta, fio conferido a cada atendimento</figcaption>
+</figure>
+
+<!-- ══════════ 001 MANIFESTO ══════════ -->
+<section id="manifesto" class="px-6 py-28 lg:px-12 lg:py-44">
+  <div class="mx-auto max-w-[1500px]">
+    <div class="rule grid gap-10 pt-8 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <p class="cap text-ash">001 — Manifesto</p>
+      </div>
+
+      <div x-data="{v:false}" x-intersect.once="v=true" :class="v && 'rv-in'" class="rv lg:col-span-6">
+        <h2 class="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.12] tracking-tight">
+          Não vendemos cortes.<br>Vendemos <span class="italic">noventa minutos</span><br>em que ninguém vai<br>te procurar.
+        </h2>
+
+        <p class="mt-12 text-[17px] leading-[1.85] text-onyx/70">
+          <span class="font-display float-left mr-3 mt-1 text-[4.5rem] font-light leading-[0.72]">A</span>
+          NOIR nasceu de uma recusa. Recusa à pressa, ao atendimento em série, ao ruído que virou
+          padrão em qualquer lugar onde se corta cabelo. Ocupamos uma sala única, com uma cadeira única,
+          e recebemos no máximo cinco pessoas por dia.
+        </p>
+        <p class="mt-6 text-[17px] leading-[1.85] text-onyx/70">
+          O barbeiro não atende ninguém depois de você. Não há próximo cliente esperando, não há
+          telefone tocando, não há televisão. Existe apenas o som da tesoura e, se você quiser,
+          o silêncio completo — basta dizer na chegada.
+        </p>
+
+        <div class="rule mt-14 grid gap-8 pt-8 sm:grid-cols-3">
+          <template x-for="s in [['05','clientes por dia'],['90','minutos por sessão'],['01','cadeira, sempre']]">
+            <div>
+              <p class="font-display text-5xl font-light" x-text="s[0]"></p>
+              <p class="cap mt-2 text-ash" x-text="s[1]"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div x-data="{v:false}" x-intersect.once="v=true" :class="v && 'rv-in'" class="rv lg:col-span-3">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=900" alt="Instrumentos" class="imgbw aspect-3/4 w-full object-cover">
+        <p class="cap mt-4 text-ash">Fig. 2 — Instrumentário</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 002 SERVIÇOS ══════════ -->
+<section id="servicos" class="px-6 pb-28 lg:px-12 lg:pb-44">
+  <div class="mx-auto max-w-[1500px]">
+    <div class="rule grid gap-10 pt-8 lg:grid-cols-12">
+      <p class="cap text-ash lg:col-span-3">002 — Serviços</p>
+      <h2 class="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-light leading-tight lg:col-span-9">
+        Cinco serviços. <span class="italic text-ash">Nenhum a mais.</span>
+      </h2>
+    </div>
+
+    <div class="mt-16">
+      <template x-for="(s,i) in [
+        ['Sessão completa','Consulta, lavagem, corte à tesoura, barba com navalha e finalização.','90 min','R$ 420'],
+        ['Corte à tesoura','Corte integral sem uso de máquina, com estudo prévio de forma.','60 min','R$ 280'],
+        ['Barba de navalha','Preparação com vapor, dois passes de lâmina e compressa fria.','45 min','R$ 210'],
+        ['Consulta de forma','Estudo de rosto, densidade e crescimento. Sem corte.','30 min','R$ 120'],
+        ['Manutenção','Exclusivo para clientes recorrentes, em intervalo de até 21 dias.','30 min','R$ 150']
+      ]">
+        <div x-data="{v:false}" x-intersect.once="v=true" :class="v && 'rv-in'"
+             class="rv rule group grid items-baseline gap-3 py-9 transition-colors hover:bg-onyx hover:text-chalk sm:grid-cols-12 sm:gap-6 sm:px-4">
+          <p class="cap text-ash sm:col-span-1" x-text="'0'+(i+1)"></p>
+          <h3 class="font-display text-3xl font-light sm:col-span-4" x-text="s[0]"></h3>
+          <p class="text-sm leading-relaxed text-onyx/50 transition-colors group-hover:text-chalk/60 sm:col-span-4" x-text="s[1]"></p>
+          <p class="cap text-ash transition-colors group-hover:text-chalk/50 sm:col-span-1" x-text="s[2]"></p>
+          <p class="font-display text-2xl font-light sm:col-span-2 sm:text-right" x-text="s[3]"></p>
+        </div>
+      </template>
+      <div class="rule"></div>
+    </div>
+
+    <p class="cap mt-10 text-ash">Cancelamentos com menos de 24 horas são cobrados integralmente.</p>
+  </div>
+</section>
+
+<!-- ══════════ 003 ATELIER ══════════ -->
+<section id="atelier" class="pb-28 lg:pb-44">
+  <div class="mx-auto max-w-[1500px] px-6 lg:px-12">
+    <div class="rule grid gap-10 pt-8 lg:grid-cols-12">
+      <p class="cap text-ash lg:col-span-3">003 — Atelier</p>
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-light leading-tight">Uma sala no quarto andar<br><span class="italic text-ash">sem placa na porta</span></h2>
+      </div>
+      <p class="cap self-end text-ash lg:col-span-3 lg:text-right">→ arraste</p>
+    </div>
+  </div>
+
+  <div class="rail mt-14 flex gap-6 overflow-x-auto px-6 pb-4 lg:px-12">
+    <template x-for="(f,i) in [
+      ['https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=1200','A sala, vista da porta'],
+      ['https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1200','A cadeira, restaurada em 2019'],
+      ['https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=1200','Luz natural até as 16h'],
+      ['https://images.unsplash.com/photo-1596728325488-58c87691e9af?q=80&w=1200','Detalhe do espelho original'],
+      ['https://images.unsplash.com/photo-1567894340315-735d7c361db0?q=80&w=1200','Estudo de forma, prancheta']
+    ]">
+      <figure class="w-[78vw] shrink-0 sm:w-[46vw] lg:w-[30vw]">
+        <img :src="f[0]" :alt="f[1]" class="imgbw aspect-4/5 w-full object-cover transition duration-700 hover:grayscale-0">
+        <figcaption class="cap mt-4 flex justify-between text-ash">
+          <span x-text="f[1]"></span><span x-text="'0'+(i+1)"></span>
+        </figcaption>
+      </figure>
+    </template>
+  </div>
+</section>
+
+<!-- ══════════ 004 BARBEIROS (hover revela retrato) ══════════ -->
+<section id="barbeiros" x-data="{ h:null, x:0, y:0 }" @mousemove="x=$event.clientX; y=$event.clientY"
+         class="relative bg-onyx px-6 py-28 text-chalk lg:px-12 lg:py-44">
+  <div class="mx-auto max-w-[1500px]">
+    <div class="grid gap-10 border-t border-chalk/15 pt-8 lg:grid-cols-12">
+      <p class="cap text-chalk/40 lg:col-span-3">004 — Barbeiros</p>
+      <h2 class="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-light leading-tight lg:col-span-9">
+        Três pessoas. <span class="italic text-chalk/45">Passe o cursor.</span>
+      </h2>
+    </div>
+
+    <div class="mt-16">
+      <template x-for="(b,i) in [
+        ['Aurélio Sá','fundador · forma e tesoura','men/85','Trinta e um anos de ofício, dez deles em Lisboa.'],
+        ['Ines Vargas','navalha e barboterapia','women/90','Formada em Barcelona. Especialista em pele sensível.'],
+        ['Tomás Régis','estudo de forma','men/40','Desenha cada corte no papel antes de tocar na tesoura.']
+      ]">
+        <a href="#reserva" @mouseenter="h=i" @mouseleave="h=null"
+           class="group grid items-baseline gap-3 border-b border-chalk/15 py-10 transition-opacity sm:grid-cols-12 sm:gap-6"
+           :class="h!==null && h!==i && 'opacity-25'">
+          <p class="cap text-chalk/35 sm:col-span-1" x-text="'0'+(i+1)"></p>
+          <h3 class="font-display text-[clamp(2rem,5vw,3.6rem)] font-light leading-none transition-transform duration-500 group-hover:translate-x-3 sm:col-span-6" x-text="b[0]"></h3>
+          <p class="cap text-chalk/45 sm:col-span-3" x-text="b[1]"></p>
+          <p class="text-sm text-chalk/40 sm:col-span-2 sm:text-right" x-text="b[3]"></p>
+        </a>
+      </template>
+    </div>
+  </div>
+
+  <div x-show="h!==null" x-cloak x-transition.opacity.duration.300ms
+       class="pointer-events-none fixed z-40 hidden lg:block"
+       :style="'left:'+x+'px; top:'+y+'px; transform: translate(-50%,-50%)'">
+    <template x-for="(p,i) in ['men/85','women/90','men/40']">
+      <img x-show="h===i" :src="'https://randomuser.me/api/portraits/'+p+'.jpg'" alt=""
+           class="imgbw h-72 w-56 object-cover shadow-2xl">
+    </template>
+  </div>
+</section>
+
+<!-- ══════════ 005 RESERVA ══════════ -->
+<section id="reserva" class="px-6 py-28 lg:px-12 lg:py-44">
+  <div class="mx-auto max-w-[1500px]">
+    <div class="rule grid gap-10 pt-8 lg:grid-cols-12">
+      <p class="cap text-ash lg:col-span-3">005 — Reserva</p>
+
+      <div x-data="{ ok:false, s:'Sessão completa' }" class="lg:col-span-6">
+        <h2 class="font-display text-[clamp(2rem,4.4vw,3.6rem)] font-light leading-[1.1]">
+          Solicitar uma<br><span class="italic">reserva</span>
+        </h2>
+        <p class="mt-6 max-w-md text-onyx/55">
+          A agenda abre no dia 20 de cada mês para o mês seguinte. Confirmamos por e-mail
+          em até 48 horas, por ordem de solicitação.
+        </p>
+
+        <form @submit.prevent="ok=true" x-show="!ok" class="mt-14 space-y-10">
+          <label class="block">
+            <span class="cap text-ash">Nome completo</span>
+            <input required type="text" class="mt-3 w-full border-b border-onyx/20 bg-transparent pb-3 font-display text-2xl font-light outline-none transition focus:border-onyx">
+          </label>
+          <div class="grid gap-10 sm:grid-cols-2">
+            <label class="block">
+              <span class="cap text-ash">E-mail</span>
+              <input required type="email" class="mt-3 w-full border-b border-onyx/20 bg-transparent pb-3 font-display text-2xl font-light outline-none transition focus:border-onyx">
+            </label>
+            <label class="block">
+              <span class="cap text-ash">Telefone</span>
+              <input required type="tel" class="mt-3 w-full border-b border-onyx/20 bg-transparent pb-3 font-display text-2xl font-light outline-none transition focus:border-onyx">
+            </label>
+          </div>
+
+          <div>
+            <span class="cap text-ash">Serviço pretendido</span>
+            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              <template x-for="o in ['Sessão completa','Corte à tesoura','Barba de navalha','Consulta de forma']">
+                <button type="button" @click="s=o" x-text="o"
+                        :class="s===o ? 'border-onyx text-onyx' : 'border-transparent text-ash hover:text-onyx'"
+                        class="font-display border-b pb-1 text-xl font-light italic transition"></button>
+              </template>
+            </div>
+          </div>
+
+          <label class="block">
+            <span class="cap text-ash">Observações</span>
+            <textarea rows="2" class="mt-3 w-full resize-none border-b border-onyx/20 bg-transparent pb-3 text-lg outline-none transition focus:border-onyx"></textarea>
+          </label>
+
+          <button class="cap w-full border border-onyx py-5 transition hover:bg-onyx hover:text-chalk">Enviar solicitação</button>
+        </form>
+
+        <div x-show="ok" x-cloak x-transition class="mt-14 border-t border-onyx pt-10">
+          <p class="font-display text-4xl font-light italic">Solicitação registrada.</p>
+          <p class="mt-5 max-w-md text-onyx/55">
+            Recebemos seu pedido para <span class="text-onyx" x-text="s"></span>. Você receberá um
+            e-mail de confirmação com as datas disponíveis em até 48 horas.
+          </p>
+          <button @click="ok=false" class="cap mt-10 border-b border-onyx pb-1">Nova solicitação</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=900" alt="Sala do atelier" class="imgbw aspect-3/4 w-full object-cover">
+        <dl class="mt-8 space-y-5 text-sm">
+          <template x-for="d in [['Endereço','Rua Bela Cintra, 340 — 4º andar<br>Consolação, São Paulo'],['Agenda','Quarta a sábado<br>10h · 12h · 15h · 17h · 19h'],['Contato','reservas@noir.studio<br>(11) 3061-0004']]">
+            <div class="rule pt-4">
+              <dt class="cap text-ash" x-text="d[0]"></dt>
+              <dd class="mt-2 leading-relaxed text-onyx/70" x-html="d[1]"></dd>
+            </div>
+          </template>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RODAPÉ ══════════ -->
+<footer class="bg-onyx px-6 pb-10 pt-24 text-chalk lg:px-12">
+  <div class="mx-auto max-w-[1500px]">
+    <p class="font-display text-[clamp(4rem,20vw,17rem)] font-light leading-[0.8] tracking-tight">NOIR</p>
+    <div class="mt-16 grid gap-8 border-t border-chalk/15 pt-8 sm:grid-cols-4">
+      <p class="cap text-chalk/40">© MMXXVI</p>
+      <p class="cap text-chalk/40">São Paulo, Brasil</p>
+      <div class="flex gap-6">
+        <template x-for="s in ['Instagram','Journal']">
+          <a href="#" x-text="s" class="cap text-chalk/40 transition hover:text-chalk"></a>
+        </template>
+      </div>
+      <p class="cap text-chalk/40 sm:text-right">Atelier de barbearia</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el.tagName === 'IMG' && !el.dataset.fb) {
+      el.dataset.fb = '1';
+      el.src = 'https://picsum.photos/seed/noir' + Math.floor(Math.random()*999) + '/900/1200?grayscale';
+    }
+  }, true);
+</script>
+</body>
+</html>

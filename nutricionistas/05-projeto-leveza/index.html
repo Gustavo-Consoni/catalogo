@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Leveza — Método de 90 dias para emagrecer sem dieta maluca</title>
+<meta name="description" content="Programa online de 90 dias com acompanhamento nutricional para emagrecer de forma definitiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --color-flame-50:  #fff5ed;
+    --color-flame-100: #ffe8d5;
+    --color-flame-200: #ffcfaa;
+    --color-flame-400: #ff8a3d;
+    --color-flame-500: #f96a12;
+    --color-flame-600: #e34f08;
+    --color-flame-700: #bc3c0c;
+    --color-slate-950: #101014;
+    --color-mint-500: #16a06a;
+    --color-mint-50: #e8f8f1;
+  }
+</style>
+<style>
+  [x-cloak]{display:none!important}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  .hl{background:linear-gradient(180deg,transparent 58%,var(--color-flame-200) 58%)}
+  .stripe{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 12px,transparent 12px 24px)}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(249,106,18,.5)}70%{box-shadow:0 0 0 18px rgba(249,106,18,0)}100%{box-shadow:0 0 0 0 rgba(249,106,18,0)}}
+  .pulse{animation:pulseRing 2.4s infinite}
+</style>
+</head>
+<body class="bg-white font-sans text-slate-950 antialiased selection:bg-flame-200">
+
+<!-- ============ BARRA TOPO COM TIMER ============ -->
+<div x-data="{ s: 3*3600 + 47*60 + 12,
+      init(){ setInterval(()=>{ if(this.s>0) this.s-- }, 1000) },
+      get h(){ return String(Math.floor(this.s/3600)).padStart(2,'0') },
+      get m(){ return String(Math.floor(this.s%3600/60)).padStart(2,'0') },
+      get sec(){ return String(this.s%60).padStart(2,'0') } }"
+     class="stripe sticky top-0 z-50 bg-slate-950 py-2.5 text-white">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-center text-sm">
+    <span class="font-semibold">🔥 Turma de outubro — últimas 12 vagas</span>
+    <span class="hidden text-white/40 sm:inline">|</span>
+    <span class="flex items-center gap-1.5">
+      <span class="text-white/60">Encerra em</span>
+      <span class="rounded bg-flame-500 px-1.5 py-0.5 font-bold tabular-nums" x-text="h">03</span>:<span class="rounded bg-flame-500 px-1.5 py-0.5 font-bold tabular-nums" x-text="m">47</span>:<span class="rounded bg-flame-500 px-1.5 py-0.5 font-bold tabular-nums" x-text="sec">12</span>
+    </span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden bg-gradient-to-b from-flame-50 to-white pt-14 pb-20 lg:pt-20 lg:pb-28">
+  <div class="pointer-events-none absolute -right-32 -top-20 h-[30rem] w-[30rem] rounded-full bg-flame-200/40 blur-3xl"></div>
+  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-flame-100 px-4 py-2 text-xs font-bold uppercase tracking-wide text-flame-700">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-flame-500"></span> Programa online · 90 dias
+      </span>
+
+      <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.7rem]">
+        Emagreça <span class="hl">de vez</span> sem viver de folha, shake e culpa.
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-950/70">
+        O <strong class="font-bold text-slate-950">Projeto Leveza</strong> é um acompanhamento nutricional de 90 dias que já ajudou <strong class="font-bold text-slate-950">2.847 mulheres</strong> a perderem peso comendo comida de verdade — e, principalmente, a não recuperarem tudo três meses depois.
+      </p>
+
+      <ul class="mt-8 space-y-3">
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-50 text-mint-500"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span class="text-slate-950/80"><strong class="font-semibold text-slate-950">Sem dieta restritiva.</strong> Você come arroz, feijão, pão e sobremesa.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-50 text-mint-500"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span class="text-slate-950/80"><strong class="font-semibold text-slate-950">Plano individual.</strong> Feito por nutricionista, não por aplicativo.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-mint-50 text-mint-500"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span class="text-slate-950/80"><strong class="font-semibold text-slate-950">Suporte diário.</strong> Você não fica sozinha nos dias difíceis.</span></li>
+      </ul>
+
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a href="#oferta" class="pulse inline-flex items-center justify-center gap-2 rounded-2xl bg-flame-500 px-9 py-5 text-base font-extrabold text-white shadow-xl shadow-flame-500/30 transition hover:-translate-y-0.5 hover:bg-flame-600">
+          QUERO GARANTIR MINHA VAGA
+        </a>
+        <div class="text-sm">
+          <div class="flex text-flame-400">★★★★★</div>
+          <p class="mt-1 text-slate-950/60"><strong class="text-slate-950">4,9/5</strong> · 1.203 avaliações</p>
+        </div>
+      </div>
+
+      <p class="mt-5 flex items-center gap-2 text-sm text-slate-950/50">
+        <svg class="h-4 w-4 text-mint-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Garantia incondicional de 30 dias
+      </p>
+    </div>
+
+    <div class="relative">
+      <div class="relative overflow-hidden rounded-[2rem] shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="" class="h-[30rem] w-full object-cover lg:h-[36rem]">
+      </div>
+      <div class="absolute -left-4 bottom-16 w-56 rounded-2xl bg-white p-4 shadow-xl lg:-left-10">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-mint-50 text-mint-500 text-xl font-extrabold">−9</span>
+          <div>
+            <p class="text-sm font-bold">9,4 kg em 90 dias</p>
+            <p class="text-xs text-slate-950/55">Amanda, 34 anos</p>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -right-3 top-10 w-44 rounded-2xl bg-slate-950 p-4 text-white shadow-xl">
+        <p class="text-2xl font-extrabold text-flame-400">2.847</p>
+        <p class="mt-0.5 text-xs text-white/70">alunas já passaram pelo método</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGOS / PROVA ============ -->
+<section class="border-y border-slate-950/8 bg-slate-50 py-8">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-5 text-xs font-bold uppercase tracking-widest text-slate-950/35">
+    <span>Já apareceu em</span>
+    <span class="text-base tracking-tight text-slate-950/45">Revista Saúde</span>
+    <span class="text-base tracking-tight text-slate-950/45">Portal Bem-Estar</span>
+    <span class="text-base tracking-tight text-slate-950/45">Rádio Nova</span>
+    <span class="text-base tracking-tight text-slate-950/45">TV Cidade</span>
+  </div>
+</section>
+
+<!-- ============ DOR ============ -->
+<section class="py-20 lg:py-28">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">Se você chegou até aqui</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-5xl">Provavelmente<br>você já viveu isso</h2>
+    </div>
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2">
+      <div class="reveal rounded-2xl border border-slate-950/8 bg-slate-50 p-6">
+        <p class="text-2xl">😮‍💨</p>
+        <p class="mt-3 leading-relaxed text-slate-950/75">Começa a dieta na segunda com toda a força do mundo — e na quarta já está tudo por água abaixo.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-950/8 bg-slate-50 p-6">
+        <p class="text-2xl">🎢</p>
+        <p class="mt-3 leading-relaxed text-slate-950/75">Já perdeu 8, 10, 15 quilos — e recuperou todos eles, mais um pouco de brinde.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-950/8 bg-slate-50 p-6">
+        <p class="text-2xl">🥗</p>
+        <p class="mt-3 leading-relaxed text-slate-950/75">Cansou de plano alimentar genérico com brócolis no café da manhã e comida que ninguém consegue comer.</p>
+      </div>
+      <div class="reveal rounded-2xl border border-slate-950/8 bg-slate-50 p-6">
+        <p class="text-2xl">👗</p>
+        <p class="mt-3 leading-relaxed text-slate-950/75">Tem um guarda-roupa inteiro que você não usa, esperando um "quando eu emagrecer" que nunca chega.</p>
+      </div>
+    </div>
+
+    <div class="reveal mt-12 rounded-3xl bg-slate-950 p-9 text-center text-white lg:p-12">
+      <p class="text-xl font-medium leading-relaxed lg:text-2xl">
+        O problema nunca foi a sua força de vontade.<br>
+        <span class="text-flame-400">Foi o método.</span>
+      </p>
+      <p class="mx-auto mt-5 max-w-2xl leading-relaxed text-white/65">
+        Dieta que te obriga a viver de contenção sempre falha — porque contenção acaba. O que funciona é um plano construído em cima da sua rotina real, com acompanhamento de alguém que te ajuda a ajustar quando a vida sai do script.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O MÉTODO ============ -->
+<section id="metodo" class="bg-flame-50 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">O método</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-5xl">Os 3 pilares do<br>Projeto Leveza</h2>
+      <p class="mt-5 leading-relaxed text-slate-950/65">Nada de fórmula secreta. É ciência básica bem aplicada, com acompanhamento de gente de verdade.</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <div class="reveal rounded-3xl bg-white p-8 shadow-sm">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-flame-100 text-2xl">🍽️</span>
+        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-flame-500">Pilar 01</p>
+        <h3 class="mt-2 text-2xl font-extrabold">Plano flexível de verdade</h3>
+        <p class="mt-3 leading-relaxed text-slate-950/70">Seu cardápio é montado a partir do que você já come. Tem pizza no sábado? Ela entra no plano. A meta é aderência, não perfeição.</p>
+      </div>
+      <div class="reveal rounded-3xl bg-white p-8 shadow-sm">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-flame-100 text-2xl">🧠</span>
+        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-flame-500">Pilar 02</p>
+        <h3 class="mt-2 text-2xl font-extrabold">Cabeça no lugar</h3>
+        <p class="mt-3 leading-relaxed text-slate-950/70">Encontros quinzenais ao vivo sobre compulsão, fome emocional, autossabotagem e como sobreviver a viagens, festas e TPM sem jogar tudo pro alto.</p>
+      </div>
+      <div class="reveal rounded-3xl bg-white p-8 shadow-sm">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-flame-100 text-2xl">🤝</span>
+        <p class="mt-6 text-xs font-bold uppercase tracking-widest text-flame-500">Pilar 03</p>
+        <h3 class="mt-2 text-2xl font-extrabold">Suporte que responde</h3>
+        <p class="mt-3 leading-relaxed text-slate-950/70">Grupo fechado com a nutri respondendo todos os dias úteis. Dúvida de rótulo, jantar fora, receita — resposta em poucas horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRONOGRAMA ============ -->
+<section class="py-20 lg:py-28" x-data="{w:1}">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">Cronograma</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-5xl">O que acontece<br>em cada mês</h2>
+    </div>
+
+    <div class="reveal mt-12 flex justify-center gap-3">
+      <template x-for="(t, i) in ['Mês 1','Mês 2','Mês 3']" :key="i">
+        <button @click="w = i+1" :class="w === i+1 ? 'bg-flame-500 text-white shadow-lg shadow-flame-500/25' : 'bg-slate-100 text-slate-950/60 hover:bg-slate-200'"
+                class="rounded-full px-7 py-3 text-sm font-bold transition" x-text="t"></button>
+      </template>
+    </div>
+
+    <div class="reveal mt-10 overflow-hidden rounded-3xl border border-slate-950/8">
+      <template x-for="(d, i) in [
+        {t:'Destravar', img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80',
+         p:'As quatro primeiras semanas são sobre organizar o básico e ver o ponteiro se mexer rápido — porque resultado rápido no começo é o que mantém qualquer pessoa motivada.',
+         l:['Anamnese completa e cálculo do seu gasto energético','Primeiro plano alimentar individual com lista de substituições','Reorganização da rotina de refeições e hidratação','Aula ao vivo: por que as dietas anteriores falharam com você']},
+        {t:'Consolidar', img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80',
+         p:'É no mês dois que a maioria dos programas perde a aluna. Aqui é onde a gente aperta o acompanhamento: ajuste de plano, comportamento e estratégia para eventos sociais.',
+         l:['Reavaliação e ajuste do plano com base nos resultados','Aula ao vivo: fome emocional e compulsão','Treino de leitura de rótulo e compras de mercado','Estratégia para restaurantes, festas e viagens']},
+        {t:'Manter sozinha', img:'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80',
+         p:'O mês mais importante e o que quase nenhum programa tem: te ensinar a viver sem o programa. Você sai com autonomia, não com dependência.',
+         l:['Plano de manutenção pós-programa','Aula ao vivo: como não recuperar o peso','Montagem do seu próprio cardápio, do zero','Reavaliação final e comparativo com o dia 1']}
+      ]" :key="i">
+        <div x-show="w === i+1" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100" class="grid lg:grid-cols-2">
+          <img :src="d.img" alt="" class="h-64 w-full object-cover lg:h-full">
+          <div class="p-8 lg:p-12">
+            <p class="text-xs font-bold uppercase tracking-widest text-flame-500" x-text="'Mês ' + (i+1)"></p>
+            <h3 class="mt-2 text-3xl font-extrabold" x-text="d.t"></h3>
+            <p class="mt-4 leading-relaxed text-slate-950/70" x-text="d.p"></p>
+            <ul class="mt-7 space-y-3">
+              <template x-for="(li, j) in d.l" :key="j">
+                <li class="flex items-start gap-3 text-slate-950/80">
+                  <span class="mt-0.5 grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full bg-flame-100 text-[0.6rem] font-extrabold text-flame-600" x-text="j+1"></span>
+                  <span x-text="li"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="bg-slate-950 py-20 text-white lg:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-400">Resultados reais</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-5xl">Elas fizeram.<br>Você também consegue.</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <div class="reveal rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10">
+        <div class="flex text-flame-400">★★★★★</div>
+        <p class="mt-4 leading-relaxed text-white/80">“Eu tinha vergonha de dizer quantas dietas eu já tinha feito. Aqui foi a primeira vez que ninguém me deu bronca — só me ajudaram a ajustar. Perdi 11kg e não recuperei nenhum grama nos últimos 8 meses.”</p>
+        <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="font-bold">Amanda Rocha, 34</p>
+            <p class="text-sm text-flame-400">−11,2 kg em 90 dias</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10">
+        <div class="flex text-flame-400">★★★★★</div>
+        <p class="mt-4 leading-relaxed text-white/80">“Trabalho fora o dia inteiro e tenho dois filhos. Achei que não ia dar conta. O plano foi montado com marmita, comida congelada e o que dava pra fazer no domingo. Coube na minha vida — e por isso funcionou.”</p>
+        <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="font-bold">Priscila Menezes, 41</p>
+            <p class="text-sm text-flame-400">−8,6 kg em 90 dias</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl bg-white/[0.06] p-7 ring-1 ring-white/10">
+        <div class="flex text-flame-400">★★★★★</div>
+        <p class="mt-4 leading-relaxed text-white/80">“O que mais me pegou foram as aulas de comportamento. Eu não tinha problema com comida, tinha problema com ansiedade. Emagreci 14kg, mas o que mudou mesmo foi parar de comer escondida à noite.”</p>
+        <div class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="font-bold">Vanessa Lopes, 29</p>
+            <p class="text-sm text-flame-400">−14,1 kg em 90 dias</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUTRI ============ -->
+<section class="py-20 lg:py-28">
+  <div class="mx-auto grid max-w-5xl items-center gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr]">
+    <div class="reveal relative">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80" alt="Nutricionista Bianca Freitas" class="h-[28rem] w-full rounded-3xl object-cover shadow-xl">
+      <div class="absolute -bottom-5 -right-4 rounded-2xl bg-flame-500 px-5 py-4 text-white shadow-xl">
+        <p class="text-2xl font-extrabold">CRN-3</p>
+        <p class="text-xs">38.402</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">Quem vai te acompanhar</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-4xl">Oi, eu sou a Bianca Freitas</h2>
+      <p class="mt-5 leading-relaxed text-slate-950/70">
+        Sou nutricionista há 11 anos e passei os primeiros seis prescrevendo exatamente aquelas dietas que eu hoje critico. Funcionava por dois meses — e depois voltava tudo. Sempre.
+      </p>
+      <p class="mt-4 leading-relaxed text-slate-950/70">
+        Quando decidi mudar completamente a forma de atender, as minhas pacientes começaram a manter o resultado. O Projeto Leveza é a versão organizada desse método, para que ele caiba em mais gente do que a minha agenda de consultório permite.
+      </p>
+      <div class="mt-8 grid grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-flame-50 p-4 text-center">
+          <p class="text-2xl font-extrabold text-flame-600">11</p>
+          <p class="mt-1 text-xs text-slate-950/60">anos de prática</p>
+        </div>
+        <div class="rounded-2xl bg-flame-50 p-4 text-center">
+          <p class="text-2xl font-extrabold text-flame-600">2.847</p>
+          <p class="mt-1 text-xs text-slate-950/60">alunas</p>
+        </div>
+        <div class="rounded-2xl bg-flame-50 p-4 text-center">
+          <p class="text-2xl font-extrabold text-flame-600">4,9</p>
+          <p class="mt-1 text-xs text-slate-950/60">avaliação</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section id="oferta" class="relative overflow-hidden bg-gradient-to-b from-flame-50 to-white py-20 lg:py-28">
+  <div class="mx-auto max-w-5xl px-5">
+    <div class="reveal text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">A oferta</p>
+      <h2 class="mt-4 text-3xl font-extrabold leading-tight lg:text-5xl">Tudo o que você recebe<br>ao entrar hoje</h2>
+    </div>
+
+    <div class="reveal mt-12 overflow-hidden rounded-[2rem] bg-white shadow-2xl ring-1 ring-slate-950/8">
+      <div class="grid lg:grid-cols-[1.3fr_1fr]">
+        <!-- stack -->
+        <div class="p-8 lg:p-11">
+          <h3 class="text-xl font-extrabold">Projeto Leveza · Turma de Outubro</h3>
+          <ul class="mt-7 divide-y divide-slate-950/8">
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-mint-500">✓</span>
+                <div><p class="font-bold">Plano alimentar individual (3 revisões)</p><p class="mt-0.5 text-sm text-slate-950/60">Montado por nutricionista a partir da sua anamnese</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 890</span>
+            </li>
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-mint-500">✓</span>
+                <div><p class="font-bold">6 encontros ao vivo de comportamento</p><p class="mt-0.5 text-sm text-slate-950/60">Quinzenais, com gravação liberada</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 690</span>
+            </li>
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-mint-500">✓</span>
+                <div><p class="font-bold">Suporte diário no grupo fechado</p><p class="mt-0.5 text-sm text-slate-950/60">Resposta da nutri em todos os dias úteis</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 540</span>
+            </li>
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-flame-500">★</span>
+                <div><p class="font-bold">Bônus 1 · Livro de 80 receitas rápidas</p><p class="mt-0.5 text-sm text-slate-950/60">Todas em menos de 20 minutos</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 97</span>
+            </li>
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-flame-500">★</span>
+                <div><p class="font-bold">Bônus 2 · Guia de sobrevivência social</p><p class="mt-0.5 text-sm text-slate-950/60">Festas, restaurantes, viagens e feriados</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 67</span>
+            </li>
+            <li class="flex items-start justify-between gap-5 py-4">
+              <div class="flex gap-3.5">
+                <span class="mt-0.5 text-flame-500">★</span>
+                <div><p class="font-bold">Bônus 3 · Planilha de marmitas da semana</p><p class="mt-0.5 text-sm text-slate-950/60">Com lista de compras automática</p></div>
+              </div>
+              <span class="shrink-0 text-sm font-semibold text-slate-950/45">R$ 47</span>
+            </li>
+          </ul>
+          <div class="mt-6 flex items-center justify-between rounded-2xl bg-slate-100 px-5 py-4">
+            <span class="font-bold">Valor somado</span>
+            <span class="text-lg font-extrabold text-slate-950/40 line-through">R$ 2.331</span>
+          </div>
+        </div>
+
+        <!-- preço -->
+        <div class="flex flex-col justify-center bg-slate-950 p-8 text-center text-white lg:p-11">
+          <p class="text-sm font-semibold uppercase tracking-widest text-flame-400">Turma de outubro</p>
+          <p class="mt-6 text-sm text-white/50 line-through">de R$ 2.331</p>
+          <p class="mt-1 text-sm text-white/70">por apenas 12x de</p>
+          <p class="mt-2 text-6xl font-extrabold leading-none">R$&nbsp;79<span class="text-2xl">,90</span></p>
+          <p class="mt-3 text-sm text-white/60">ou R$ 797 à vista</p>
+
+          <a href="#" class="pulse mt-8 block rounded-2xl bg-flame-500 py-5 text-base font-extrabold shadow-xl shadow-flame-500/25 transition hover:-translate-y-0.5 hover:bg-flame-600">
+            GARANTIR MINHA VAGA
+          </a>
+          <p class="mt-4 text-xs text-white/45">Pagamento seguro · Pix, boleto ou cartão</p>
+
+          <div class="mt-8 rounded-2xl border border-white/12 p-5">
+            <p class="text-3xl">🛡️</p>
+            <p class="mt-2 text-sm font-bold">Garantia de 30 dias</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-white/60">Entre, participe, use tudo. Se em 30 dias você achar que não é para você, devolvemos 100% do valor — sem perguntas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="reveal mt-8 text-center text-sm text-slate-950/50">
+      Restam <strong class="text-flame-600">12 vagas</strong> nesta turma · Início em 6 de outubro
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="py-20 lg:py-28" x-data="{o:1}">
+  <div class="mx-auto max-w-3xl px-5">
+    <div class="reveal text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-flame-500">Dúvidas frequentes</p>
+      <h2 class="mt-4 text-3xl font-extrabold lg:text-4xl">Antes de você decidir</h2>
+    </div>
+
+    <div class="reveal mt-10 space-y-3">
+      <template x-for="(f, i) in [
+        {q:'É um curso gravado ou tem acompanhamento de verdade?', a:'Tem acompanhamento real. Você preenche uma anamnese completa, recebe um plano alimentar individual feito por nutricionista e tem três revisões ao longo dos 90 dias, além do suporte diário no grupo. As aulas gravadas são um complemento, não o produto.'},
+        {q:'Funciona para quem tem pouco tempo para cozinhar?', a:'Funciona, e é para quem tem pouco tempo que o método foi desenhado. O plano prevê marmitas, congelados, refeições de 15 minutos e até como escolher no delivery. Ninguém precisa virar chef para emagrecer.'},
+        {q:'Tenho diabetes / hipotireoidismo / SOP. Posso participar?', a:'Pode. A anamnese cobre histórico clínico e medicações, e o plano é adaptado à sua condição. Em casos que exigem conduta médica específica, orientamos a integração com o seu médico.'},
+        {q:'E se eu não emagrecer?', a:'Você tem 30 dias de garantia incondicional para pedir 100% do dinheiro de volta. E se você seguir o programa e o resultado não vier, a gente investiga: revisamos o plano, pedimos exames e ajustamos. Estagnação quase sempre tem causa identificável.'},
+        {q:'Preciso comprar suplementos ou produtos?', a:'Não. Não vendemos nem indicamos marca nenhuma. Se algum suplemento fizer sentido no seu caso, ele é indicado pela nutricionista com base no seu exame — e você compra onde quiser.'},
+        {q:'Por quanto tempo tenho acesso ao material?', a:'O acompanhamento ativo dura 90 dias. As aulas, receitas, planilhas e materiais ficam com você para sempre, incluindo as atualizações futuras.'},
+        {q:'Como funciona o pagamento?', a:'Você pode pagar à vista no Pix ou boleto com desconto, ou parcelar em até 12x no cartão de crédito. O acesso é liberado imediatamente após a confirmação.'}
+      ]" :key="i">
+        <div class="overflow-hidden rounded-2xl border transition" :class="o === i+1 ? 'border-flame-300 bg-flame-50' : 'border-slate-950/8 bg-white'">
+          <button @click="o = o === i+1 ? null : i+1" class="flex w-full items-center justify-between gap-5 p-5 text-left">
+            <span class="font-bold" x-text="f.q"></span>
+            <span :class="o === i+1 ? 'rotate-180 bg-flame-500 text-white' : 'bg-slate-100 text-slate-950/50'" class="grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div x-show="o === i+1" x-collapse><p class="px-5 pb-5 leading-relaxed text-slate-950/70" x-text="f.a"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="bg-flame-500 py-16 text-white lg:py-20">
+  <div class="mx-auto max-w-3xl px-5 text-center">
+    <h2 class="text-3xl font-extrabold leading-tight lg:text-4xl">Daqui a 90 dias você vai estar<br>90 dias mais velha de qualquer jeito.</h2>
+    <p class="mt-5 text-lg text-white/85">A única pergunta é se você vai estar também mais leve, com mais energia e sem aquela conversa na cabeça toda vez que se olha no espelho.</p>
+    <a href="#oferta" class="mt-9 inline-block rounded-2xl bg-white px-10 py-5 text-base font-extrabold text-flame-600 shadow-xl transition hover:-translate-y-0.5">QUERO COMEÇAR AGORA</a>
+    <p class="mt-5 text-sm text-white/70">Garantia de 30 dias · Restam 12 vagas</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-slate-950 py-12 text-white/50">
+  <div class="mx-auto max-w-5xl px-5 text-center text-sm">
+    <p class="text-lg font-extrabold text-white">Projeto Leveza</p>
+    <p class="mt-3">Bianca Freitas · Nutricionista CRN-3 38.402</p>
+    <p class="mx-auto mt-6 max-w-2xl text-xs leading-relaxed">
+      Os resultados apresentados são individuais e variam conforme adesão, histórico clínico e condições de saúde de cada participante. Este programa não substitui acompanhamento médico.
+    </p>
+    <p class="mt-6 text-xs">© 2026 Projeto Leveza · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<!-- ============ CTA STICKY MOBILE ============ -->
+<div x-data="{show:false}" @scroll.window="show = window.scrollY > 900" x-cloak x-show="show" x-transition
+     class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-950/10 bg-white/95 p-3.5 backdrop-blur lg:hidden">
+  <div class="flex items-center gap-3">
+    <div class="flex-1">
+      <p class="text-xs text-slate-950/50 line-through">R$ 2.331</p>
+      <p class="text-lg font-extrabold leading-none">12x R$ 79,90</p>
+    </div>
+    <a href="#oferta" class="rounded-xl bg-flame-500 px-6 py-3.5 text-sm font-extrabold text-white">Quero minha vaga</a>
+  </div>
+</div>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

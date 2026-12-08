@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navalha de Ouro — Barbearia Clássica desde 1987</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Oswald:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-ink:    #0B0A09;
+  --color-coal:   #14110D;
+  --color-smoke:  #1E1A15;
+  --color-gold:   #C6A15B;
+  --color-gilt:   #E8D3A0;
+  --color-cream:  #F3ECDF;
+  --color-blood:  #7B2B21;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-label:   Oswald, "Arial Narrow", sans-serif;
+  --font-sans:    Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  [x-cloak]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#0B0A09;color:#F3ECDF;font-family:var(--font-sans)}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  ::selection{background:#C6A15B;color:#0B0A09}
+}
+
+@layer components {
+  .label{font-family:var(--font-label);letter-spacing:.32em;text-transform:uppercase}
+  .grain::after{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.30;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  .pole{
+    background:repeating-linear-gradient(115deg,#7B2B21 0 14px,#F3ECDF 14px 28px,#1E3A5F 28px 42px,#F3ECDF 42px 56px);
+    animation:pole 2.4s linear infinite;
+  }
+  @keyframes pole{to{background-position:56px 0}}
+  .goldline{background:linear-gradient(90deg,transparent,#C6A15B 18%,#E8D3A0 50%,#C6A15B 82%,transparent)}
+  .frame{box-shadow:0 0 0 1px #C6A15B, 0 0 0 10px #0B0A09, 0 0 0 11px rgba(198,161,91,.35)}
+  .lift{transition:transform .5s cubic-bezier(.16,1,.3,1),filter .5s}
+  .lift:hover{transform:translateY(-6px)}
+  .rail{scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+}
+</style>
+</head>
+
+<body x-data="{ menu:false }" class="antialiased">
+
+<!-- ══════════ NAV ══════════ -->
+<header x-data="{ s:false }" @scroll.window="s = window.scrollY > 40"
+        :class="s ? 'bg-ink/95 backdrop-blur border-gold/25 py-3' : 'bg-transparent border-transparent py-6'"
+        class="fixed inset-x-0 top-0 z-50 border-b transition-all duration-500">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6">
+    <a href="#" class="flex items-center gap-3">
+      <svg viewBox="0 0 40 40" class="h-9 w-9 text-gold" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="20" cy="20" r="18"/><path d="M12 26 26 12M12 14l14 12"/><circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="font-display text-xl leading-none tracking-wide">Navalha <span class="text-gold italic">de Ouro</span></span>
+    </a>
+
+    <nav class="hidden items-center gap-9 lg:flex">
+      <template x-for="l in [['Início','#inicio'],['A Casa','#casa'],['Serviços','#servicos'],['Mestres','#mestres'],['Galeria','#galeria']]">
+        <a :href="l[1]" x-text="l[0]" class="label relative text-[11px] text-cream/70 transition hover:text-gold
+                  after:absolute after:-bottom-2 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all hover:after:w-full"></a>
+      </template>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="#agendar" class="label hidden border border-gold px-6 py-3 text-[11px] text-gold transition hover:bg-gold hover:text-ink sm:block">Agendar</a>
+      <button @click="menu=true" class="text-gold lg:hidden" aria-label="Menu">
+        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h22M3 14h22M3 21h22"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Drawer mobile -->
+<div x-show="menu" x-cloak class="fixed inset-0 z-[60] lg:hidden">
+  <div x-show="menu" x-transition.opacity @click="menu=false" class="absolute inset-0 bg-ink/90 backdrop-blur"></div>
+  <aside x-show="menu" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="translate-x-full" x-transition:leave="transition duration-300" x-transition:leave-end="translate-x-full"
+         class="absolute right-0 top-0 flex h-full w-80 max-w-[85%] flex-col justify-between border-l border-gold/25 bg-coal p-8">
+    <div>
+      <button @click="menu=false" class="mb-12 text-gold"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+      <nav class="flex flex-col gap-6">
+        <template x-for="l in [['Início','#inicio'],['A Casa','#casa'],['Serviços','#servicos'],['Mestres','#mestres'],['Galeria','#galeria'],['Agendar','#agendar']]">
+          <a :href="l[1]" x-text="l[0]" @click="menu=false" class="font-display text-3xl text-cream transition hover:text-gold"></a>
+        </template>
+      </nav>
+    </div>
+    <p class="label text-[10px] text-gold/60">Rua Augusta, 1420 · São Paulo</p>
+  </aside>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="inicio" class="grain relative flex min-h-screen items-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2000" alt="Interior da barbearia"
+       class="absolute inset-0 h-full w-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/70 to-ink"></div>
+  <div class="absolute inset-x-0 top-0 h-2 pole"></div>
+
+  <div class="relative mx-auto w-full max-w-4xl px-6 py-32 text-center">
+    <div class="mb-8 flex items-center justify-center gap-4">
+      <span class="h-px w-16 bg-gold/50"></span>
+      <span class="label text-[10px] text-gold">Desde 1987</span>
+      <span class="h-px w-16 bg-gold/50"></span>
+    </div>
+
+    <h1 class="font-display text-[clamp(3rem,11vw,7.5rem)] font-medium leading-[0.92] tracking-tight">
+      A arte da<br><span class="italic text-gold">navalha</span> viva
+    </h1>
+
+    <p class="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-cream/65">
+      Três gerações de barbeiros, toalha quente, espuma batida na hora e o silêncio
+      de um ritual que não tem pressa.
+    </p>
+
+    <div class="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#agendar" class="label group inline-flex items-center gap-3 bg-gold px-10 py-5 text-[11px] text-ink transition hover:bg-gilt">
+        Reservar horário
+        <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+      </a>
+      <a href="#servicos" class="label border border-cream/25 px-10 py-5 text-[11px] text-cream transition hover:border-gold hover:text-gold">Ver serviços</a>
+    </div>
+
+    <div class="mt-20 grid grid-cols-3 gap-px border border-gold/15 bg-gold/15">
+      <template x-for="s in [['38','Anos de ofício'],['6','Mestres barbeiros'],['12k','Cortes por ano']]">
+        <div class="bg-ink/80 px-4 py-7 backdrop-blur">
+          <p class="font-display text-4xl text-gold" x-text="s[0]"></p>
+          <p class="label mt-2 text-[9px] text-cream/45" x-text="s[1]"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ A CASA ══════════ -->
+<section id="casa" class="relative bg-ink py-28 lg:py-40">
+  <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-24">
+    <div class="relative">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1400" alt="Barbeiro trabalhando"
+           class="frame aspect-4/5 w-full object-cover">
+      <div class="absolute -bottom-8 -right-4 hidden bg-gold px-8 py-6 text-center text-ink sm:block lg:-right-10">
+        <p class="font-display text-5xl leading-none">III</p>
+        <p class="label mt-2 text-[9px]">Gerações</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="label mb-6 text-[10px] text-gold">A casa</p>
+      <h2 class="font-display text-[clamp(2.2rem,5vw,4rem)] leading-[1.05]">
+        Um lugar onde o tempo<br><span class="italic text-gold">anda mais devagar</span>
+      </h2>
+      <div class="mt-8 h-px w-24 goldline"></div>
+
+      <p class="mt-8 text-lg leading-relaxed text-cream/60">
+        Em 1987, Seu Aristides abriu as portas com duas cadeiras de couro compradas em leilão
+        e uma navalha alemã herdada do pai. Quase quatro décadas depois, as cadeiras continuam
+        as mesmas — e a navalha ainda corta.
+      </p>
+      <p class="mt-5 leading-relaxed text-cream/45">
+        Não trabalhamos com pressa. Cada atendimento tem hora marcada, café servido em xícara
+        de porcelana e conversa na medida em que o cliente quiser. O resto é ofício.
+      </p>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        <template x-for="f in [['Toalha quente','Ritual completo de barba com óleos essenciais'],['Navalha reta','Técnica tradicional, fio afiado no couro'],['Café da casa','Torra própria, servido a cada visita'],['Hora marcada','Sem fila, sem espera, sem pressa']]">
+          <div class="border-l border-gold/25 pl-5">
+            <p class="label text-[10px] text-gold" x-text="f[0]"></p>
+            <p class="mt-2 text-sm leading-relaxed text-cream/45" x-text="f[1]"></p>
+          </div>
+        </template>
+      </div>
+
+      <p class="mt-12 font-display text-3xl italic text-gold/80">Aristides &amp; Filhos</p>
+    </div>
+  </div>
+</section>
+
+<div class="h-1.5 pole"></div>
+
+<!-- ══════════ SERVIÇOS ══════════ -->
+<section id="servicos" class="grain relative bg-coal py-28 lg:py-40">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <p class="label mb-6 text-[10px] text-gold">Tabela de serviços</p>
+      <h2 class="font-display text-[clamp(2.2rem,5vw,4rem)] leading-tight">O que fazemos <span class="italic text-gold">bem feito</span></h2>
+      <div class="mx-auto mt-8 h-px w-40 goldline"></div>
+    </div>
+
+    <div class="mt-20 grid gap-x-20 gap-y-2 lg:grid-cols-2">
+      <template x-for="s in [
+        ['Corte clássico','Tesoura, máquina e acabamento na navalha','R$ 90','45 min'],
+        ['Barba completa','Toalha quente, espuma quente e óleo pós-barba','R$ 75','40 min'],
+        ['Corte + Barba','O ritual completo da casa','R$ 150','1h20'],
+        ['Barba desenhada','Contorno milimétrico com navalha reta','R$ 60','30 min'],
+        ['Camuflagem de grisalhos','Pigmentação discreta e natural','R$ 110','50 min'],
+        ['Corte infantil','Para os herdeiros, até 11 anos','R$ 65','30 min'],
+        ['Relaxamento capilar','Alisamento com finalização','R$ 180','1h30'],
+        ['Ritual do Padrinho','Corte, barba, massagem facial e whisky','R$ 260','2h']
+      ]">
+        <div class="group flex items-baseline gap-4 border-b border-cream/8 py-6 transition hover:border-gold/40">
+          <div class="min-w-0">
+            <h3 class="font-display text-2xl transition group-hover:text-gold" x-text="s[0]"></h3>
+            <p class="mt-1 text-sm text-cream/40" x-text="s[1]"></p>
+          </div>
+          <div class="mx-2 h-px flex-1 translate-y-[-2px] border-b border-dotted border-cream/20"></div>
+          <div class="shrink-0 text-right">
+            <p class="font-display text-2xl text-gold" x-text="s[2]"></p>
+            <p class="label text-[9px] text-cream/35" x-text="s[3]"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <p class="mt-14 text-center text-sm text-cream/35">
+      Pagamento em dinheiro, cartão ou Pix · Pacotes mensais com 20% de desconto
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ MESTRES ══════════ -->
+<section id="mestres" class="bg-ink py-28 lg:py-40">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-20 flex flex-col items-end justify-between gap-6 md:flex-row">
+      <div>
+        <p class="label mb-6 text-[10px] text-gold">Os mestres</p>
+        <h2 class="font-display text-[clamp(2.2rem,5vw,4rem)] leading-tight">Quem segura<br><span class="italic text-gold">a navalha</span></h2>
+      </div>
+      <p class="max-w-sm text-cream/45">Cada um com sua especialidade, todos formados dentro de casa — o mais novo levou quatro anos para pegar numa navalha.</p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      <template x-for="(b,i) in [
+        ['Aristides Filho','Mestre-barbeiro · 32 anos de ofício','men/52','Navalha reta e barbas clássicas'],
+        ['Douglas Prado','Barbeiro sênior · 14 anos','men/32','Degradês e cortes sociais'],
+        ['Rui Salgado','Barbeiro · 9 anos','men/75','Camuflagem e barboterapia']
+      ]">
+        <article class="lift group relative overflow-hidden border border-cream/8 bg-coal">
+          <div class="relative aspect-4/5 overflow-hidden">
+            <img :src="'https://randomuser.me/api/portraits/'+b[2]+'.jpg'" :alt="b[0]"
+                 class="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-coal via-transparent to-transparent"></div>
+            <span class="absolute left-5 top-5 font-display text-5xl text-gold/25" x-text="'0'+(i+1)"></span>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display text-2xl" x-text="b[0]"></h3>
+            <p class="label mt-2 text-[9px] text-gold" x-text="b[1]"></p>
+            <p class="mt-4 text-sm leading-relaxed text-cream/45" x-text="b[3]"></p>
+            <a href="#agendar" class="label mt-6 inline-flex items-center gap-2 text-[10px] text-cream/60 transition hover:text-gold">
+              Agendar com ele
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h10M7 2l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALERIA + LIGHTBOX ══════════ -->
+<section id="galeria" x-data="{
+        open:false, i:0,
+        fotos:[
+          'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1200',
+          'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1200',
+          'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200',
+          'https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=1200',
+          'https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=1200',
+          'https://images.unsplash.com/photo-1567894340315-735d7c361db0?q=80&w=1200'
+        ],
+        show(n){ this.i=n; this.open=true },
+        next(){ this.i=(this.i+1)%this.fotos.length },
+        prev(){ this.i=(this.i-1+this.fotos.length)%this.fotos.length }
+      }"
+      @keydown.window.escape="open=false" @keydown.window.arrow-right="open && next()" @keydown.window.arrow-left="open && prev()"
+      class="grain relative bg-coal py-28 lg:py-40">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-16 text-center">
+      <p class="label mb-6 text-[10px] text-gold">Galeria</p>
+      <h2 class="font-display text-[clamp(2.2rem,5vw,4rem)]">O <span class="italic text-gold">salão</span></h2>
+    </div>
+
+    <div class="columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+      <template x-for="(f,n) in fotos">
+        <button @click="show(n)" class="group relative block w-full overflow-hidden border border-cream/8"
+                :class="n%3===0 ? 'aspect-3/4' : (n%3===1 ? 'aspect-square' : 'aspect-4/5')">
+          <img :src="f" alt="Foto da barbearia" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+          <span class="absolute inset-0 bg-ink/45 opacity-0 transition group-hover:opacity-100"></span>
+          <span class="label absolute inset-0 flex items-center justify-center text-[10px] text-gold opacity-0 transition group-hover:opacity-100">Ampliar</span>
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[70] flex items-center justify-center bg-ink/97 p-6">
+    <button @click="open=false" class="absolute right-6 top-6 text-gold"><svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 5l18 18M23 5L5 23"/></svg></button>
+    <button @click="prev()" class="absolute left-4 text-gold/60 transition hover:text-gold md:left-10"><svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M24 6L12 20l12 14"/></svg></button>
+    <img :src="fotos[i]" alt="" class="max-h-[82vh] max-w-full border border-gold/25 object-contain">
+    <button @click="next()" class="absolute right-4 text-gold/60 transition hover:text-gold md:right-10"><svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 6l12 14-12 14"/></svg></button>
+    <p class="label absolute bottom-8 text-[10px] text-cream/45" x-text="(i+1)+' / '+fotos.length"></p>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section x-data="{ i:0, d:[
+        ['Entrei achando que ia sair com mais um corte. Saí com a barba que meu avô teria aprovado. É outra categoria.','Marcelo Vidal','Cliente há 6 anos','men/41'],
+        ['A toalha quente, o café, o silêncio. É a única hora da minha semana em que ninguém me pede nada.','Paulo Rennó','Cliente há 11 anos','men/68'],
+        ['Levei meu filho no primeiro corte dele. O Aristides guardou uma mecha num envelope. Isso não se compra.','Tiago Ferraz','Cliente há 3 anos','men/23']
+      ] }"
+      x-init="setInterval(()=> i=(i+1)%d.length, 7000)"
+      class="relative overflow-hidden bg-ink py-28 lg:py-36">
+  <svg class="absolute left-1/2 top-16 h-40 w-40 -translate-x-1/2 text-gold/8" fill="currentColor" viewBox="0 0 24 24"><path d="M9 7H5a3 3 0 0 0-3 3v7h7v-7H5a2 2 0 0 1 2-2h2V7zm11 0h-4a3 3 0 0 0-3 3v7h7v-7h-4a2 2 0 0 1 2-2h2V7z"/></svg>
+  <div class="relative mx-auto max-w-3xl px-6 text-center">
+    <template x-for="(t,n) in d">
+      <div x-show="i===n" x-transition:enter="transition duration-700" x-transition:enter-start="opacity-0 translate-y-4" class="min-h-56">
+        <p class="font-display text-[clamp(1.4rem,3.4vw,2.4rem)] italic leading-snug text-cream/90" x-text="'“'+t[0]+'”'"></p>
+        <img :src="'https://randomuser.me/api/portraits/'+t[3]+'.jpg'" alt="" class="mx-auto mt-10 h-14 w-14 rounded-full border border-gold/40 object-cover">
+        <p class="label mt-4 text-[10px] text-gold" x-text="t[1]"></p>
+        <p class="mt-1 text-xs text-cream/35" x-text="t[2]"></p>
+      </div>
+    </template>
+    <div class="mt-12 flex justify-center gap-3">
+      <template x-for="(t,n) in d">
+        <button @click="i=n" :class="i===n ? 'w-10 bg-gold' : 'w-4 bg-cream/20'" class="h-px transition-all duration-500"></button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AGENDAMENTO ══════════ -->
+<section id="agendar" class="relative bg-coal">
+  <div class="mx-auto grid max-w-7xl lg:grid-cols-2">
+    <div class="relative min-h-[26rem] overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1596728325488-58c87691e9af?q=80&w=1400" alt="Cadeira de barbeiro" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-transparent to-coal/80"></div>
+      <div class="absolute inset-x-0 bottom-0 p-10 lg:p-14">
+        <p class="label mb-4 text-[10px] text-gold">Onde nos encontrar</p>
+        <p class="font-display text-3xl leading-snug">Rua Augusta, 1420<br>Consolação · São Paulo</p>
+        <div class="mt-8 space-y-2 text-sm text-cream/55">
+          <p>Terça a sexta · 9h às 20h</p>
+          <p>Sábado · 8h às 18h</p>
+          <p>Domingo e segunda · fechado</p>
+        </div>
+        <p class="label mt-8 text-[11px] text-gold">(11) 3255-1987</p>
+      </div>
+    </div>
+
+    <div x-data="{ ok:false, serv:'Corte + Barba' }" class="px-6 py-20 lg:px-16 lg:py-28">
+      <p class="label mb-6 text-[10px] text-gold">Agendamento</p>
+      <h2 class="font-display text-[clamp(2rem,4vw,3.2rem)] leading-tight">Reserve sua <span class="italic text-gold">cadeira</span></h2>
+      <div class="mt-6 h-px w-24 goldline"></div>
+
+      <form @submit.prevent="ok=true" class="mt-10 space-y-6" x-show="!ok">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <label class="block">
+            <span class="label text-[9px] text-cream/40">Nome</span>
+            <input required type="text" placeholder="Seu nome completo"
+                   class="mt-2 w-full border-b border-cream/15 bg-transparent py-3 text-cream outline-none transition placeholder:text-cream/25 focus:border-gold">
+          </label>
+          <label class="block">
+            <span class="label text-[9px] text-cream/40">Telefone</span>
+            <input required type="tel" placeholder="(11) 90000-0000"
+                   class="mt-2 w-full border-b border-cream/15 bg-transparent py-3 text-cream outline-none transition placeholder:text-cream/25 focus:border-gold">
+          </label>
+        </div>
+
+        <div>
+          <span class="label text-[9px] text-cream/40">Serviço</span>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <template x-for="s in ['Corte clássico','Barba completa','Corte + Barba','Ritual do Padrinho']">
+              <button type="button" @click="serv=s" x-text="s"
+                      :class="serv===s ? 'border-gold bg-gold text-ink' : 'border-cream/15 text-cream/60 hover:border-gold/50'"
+                      class="label border px-4 py-2.5 text-[10px] transition"></button>
+            </template>
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <label class="block">
+            <span class="label text-[9px] text-cream/40">Data</span>
+            <input required type="date" class="mt-2 w-full border-b border-cream/15 bg-transparent py-3 text-cream outline-none [color-scheme:dark] focus:border-gold">
+          </label>
+          <label class="block">
+            <span class="label text-[9px] text-cream/40">Horário</span>
+            <select class="mt-2 w-full border-b border-cream/15 bg-transparent py-3 text-cream outline-none focus:border-gold">
+              <template x-for="h in ['09:00','10:30','12:00','14:00','15:30','17:00','18:30']">
+                <option :value="h" x-text="h" class="bg-coal"></option>
+              </template>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="label mt-4 w-full bg-gold py-5 text-[11px] text-ink transition hover:bg-gilt">Confirmar reserva</button>
+        <p class="text-center text-xs text-cream/30">Confirmamos por WhatsApp em até 1 hora.</p>
+      </form>
+
+      <div x-show="ok" x-cloak x-transition class="mt-12 border border-gold/30 p-10 text-center">
+        <svg class="mx-auto h-14 w-14 text-gold" fill="none" stroke="currentColor" stroke-width="1"><circle cx="28" cy="28" r="26"/><path d="M18 29l7 7 15-16"/></svg>
+        <h3 class="mt-6 font-display text-3xl">Cadeira reservada</h3>
+        <p class="mt-3 text-cream/50">Recebemos seu pedido de <span class="text-gold" x-text="serv"></span>. Entramos em contato em instantes.</p>
+        <button @click="ok=false" class="label mt-8 border border-gold/40 px-8 py-3 text-[10px] text-gold transition hover:bg-gold hover:text-ink">Nova reserva</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="h-1.5 pole"></div>
+
+<!-- ══════════ RODAPÉ ══════════ -->
+<footer class="bg-ink pb-10 pt-20">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid gap-12 border-b border-cream/8 pb-14 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 40 40" class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="20" cy="20" r="18"/><path d="M12 26 26 12M12 14l14 12"/><circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="font-display text-2xl">Navalha <span class="italic text-gold">de Ouro</span></span>
+        </div>
+        <p class="mt-6 max-w-sm leading-relaxed text-cream/40">
+          Barbearia tradicional na Consolação desde 1987. Atendimento com hora marcada,
+          navalha reta e café da casa.
+        </p>
+      </div>
+
+      <div>
+        <p class="label mb-5 text-[10px] text-gold">Navegue</p>
+        <ul class="space-y-3 text-sm text-cream/45">
+          <template x-for="l in [['A Casa','#casa'],['Serviços','#servicos'],['Mestres','#mestres'],['Galeria','#galeria'],['Agendar','#agendar']]">
+            <li><a :href="l[1]" x-text="l[0]" class="transition hover:text-gold"></a></li>
+          </template>
+        </ul>
+      </div>
+
+      <div>
+        <p class="label mb-5 text-[10px] text-gold">Contato</p>
+        <ul class="space-y-3 text-sm text-cream/45">
+          <li>Rua Augusta, 1420 — SP</li>
+          <li>(11) 3255-1987</li>
+          <li>contato@navalhadeouro.com.br</li>
+        </ul>
+        <div class="mt-6 flex gap-3">
+          <template x-for="s in ['Instagram','Facebook','WhatsApp']">
+            <a href="#" class="flex h-10 w-10 items-center justify-center border border-cream/12 text-[10px] text-cream/50 transition hover:border-gold hover:text-gold" x-text="s[0]"></a>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-cream/25 sm:flex-row">
+      <p>© 2026 Navalha de Ouro. Todos os direitos reservados.</p>
+      <p class="label text-[9px]">Feito à moda antiga</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el.tagName === 'IMG' && !el.dataset.fb) {
+      el.dataset.fb = '1';
+      el.src = 'https://picsum.photos/seed/barber' + Math.floor(Math.random()*999) + '/900/1200?grayscale';
+    }
+  }, true);
+</script>
+</body>
+</html>

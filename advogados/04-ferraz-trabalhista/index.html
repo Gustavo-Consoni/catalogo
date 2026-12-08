@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferraz Advocacia Trabalhista — Seus direitos não se demitem</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-bone:  #F3F1EA;
+  --color-ink:   #121212;
+  --color-pine:  #0E3B2E;
+  --color-pine2: #145040;
+  --color-flare: #FF5A1F;
+  --color-gray2: #6B6B66;
+
+  --font-sans: Archivo, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#F3F1EA}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  input[type=number]::-webkit-inner-spin-button{opacity:.4}
+}
+
+@layer components {
+  .cond{font-stretch:68%}
+  .wide{font-stretch:112%}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .box{border:2px solid #121212}
+  .shadowbox{box-shadow:6px 6px 0 #121212}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;border:2px solid #121212;padding:1rem 1.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14px;transition:transform .2s, box-shadow .2s}
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #121212}
+  .inp{width:100%;border:2px solid #121212;background:#fff;padding:.85rem 1rem;font-size:16px;font-weight:600;outline:none}
+  .inp:focus{box-shadow:4px 4px 0 #FF5A1F}
+  .slide{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+  .slide.in{opacity:1;transform:none}
+  .ticker{animation:tk 30s linear infinite}
+  @keyframes tk{to{transform:translateX(-50%)}}
+}
+@media (prefers-reduced-motion: reduce){ .ticker{animation:none} }
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-flare selection:text-white">
+
+<!-- ========= ALERT BAR ========= -->
+<div class="bg-flare text-[13px] font-bold text-white">
+  <div class="mx-auto max-w-7xl px-5 py-2.5 text-center">
+    Saiu da empresa? Atenção: o prazo para reclamar seus direitos é de até 2 anos após o fim do contrato.
+  </div>
+</div>
+
+<!-- ========= HEADER ========= -->
+<header x-data="{ open:false }" class="sticky top-0 z-50 border-b-2 border-ink bg-bone">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-11 w-11 place-items-center bg-ink text-xl font-black text-flare">F</span>
+      <span class="leading-none">
+        <span class="cond block text-2xl font-black uppercase">Ferraz</span>
+        <span class="block text-[11px] font-bold uppercase tracking-[.18em] text-gray2">Advocacia Trabalhista</span>
+      </span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[14px] font-bold uppercase lg:flex">
+      <a href="#direitos" class="transition hover:text-flare">Seus direitos</a>
+      <a href="#calculadora" class="transition hover:text-flare">Calculadora</a>
+      <a href="#areas" class="transition hover:text-flare">Áreas</a>
+      <a href="#duvidas" class="transition hover:text-flare">Dúvidas</a>
+      <a href="#contato" class="btn bg-flare !py-3 text-white">Falar com advogado</a>
+    </nav>
+    <button @click="open=!open" class="box grid h-11 w-11 place-items-center bg-white lg:hidden" aria-label="Menu">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path x-show="!open" d="M4 7h16M4 12h16M4 17h16"/><path x-cloak x-show="open" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav x-cloak x-show="open" x-collapse class="border-t-2 border-ink lg:hidden">
+    <div class="flex flex-col text-lg font-black uppercase">
+      <a @click="open=false" href="#direitos" class="border-b-2 border-ink px-5 py-4">Seus direitos</a>
+      <a @click="open=false" href="#calculadora" class="border-b-2 border-ink px-5 py-4">Calculadora</a>
+      <a @click="open=false" href="#areas" class="border-b-2 border-ink px-5 py-4">Áreas</a>
+      <a @click="open=false" href="#contato" class="bg-flare px-5 py-4 text-white">Falar com advogado</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="border-b-2 border-ink">
+  <div class="mx-auto grid max-w-7xl lg:grid-cols-12">
+    <div class="px-5 py-16 lg:col-span-7 lg:border-r-2 lg:border-ink lg:py-24 lg:pr-12">
+      <p class="lbl inline-block bg-ink px-3 py-1.5 text-bone">Para trabalhadores de todo o Brasil</p>
+      <h1 class="cond mt-8 text-[4.2rem] font-black uppercase leading-[.86] sm:text-[6.5rem] lg:text-[8.2rem]">
+        Seus direitos<br><span class="text-flare">não se</span><br>demitem.
+      </h1>
+      <p class="mt-8 max-w-xl text-[18px] font-medium leading-relaxed text-gray2">
+        Horas extras não pagas, demissão sem acerto, carteira não assinada, assédio ou acidente.
+        Explicamos seus direitos de forma direta e cuidamos de tudo do começo ao fim.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#calculadora" class="btn bg-flare text-white">Calcular minha rescisão →</a>
+        <a href="https://wa.me/5511900000000" class="btn bg-white">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="relative min-h-[420px] lg:col-span-5">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Trabalhadores em obra" class="absolute inset-0 h-full w-full object-cover grayscale contrast-125">
+      <div class="absolute inset-0 bg-pine/40 mix-blend-multiply"></div>
+      <div class="absolute bottom-0 left-0 right-0 grid grid-cols-2 border-t-2 border-ink bg-bone">
+        <div class="border-r-2 border-ink p-5">
+          <p class="cond text-5xl font-black">20<span class="text-flare">+</span></p>
+          <p class="lbl mt-1 text-gray2">anos de atuação</p>
+        </div>
+        <div class="p-5">
+          <p class="cond text-5xl font-black">100<span class="text-flare">%</span></p>
+          <p class="lbl mt-1 text-gray2">atendimento online</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TICKER ========= -->
+<div class="overflow-hidden border-b-2 border-ink bg-pine py-4 text-bone">
+  <div class="ticker cond flex w-max gap-10 whitespace-nowrap text-3xl font-black uppercase">
+    <span>Horas extras</span><span class="text-flare">●</span><span>FGTS</span><span class="text-flare">●</span><span>Aviso prévio</span><span class="text-flare">●</span><span>Insalubridade</span><span class="text-flare">●</span><span>Assédio moral</span><span class="text-flare">●</span><span>Acidente de trabalho</span><span class="text-flare">●</span><span>Vínculo empregatício</span><span class="text-flare">●</span><span>Rescisão indireta</span><span class="text-flare">●</span>
+    <span>Horas extras</span><span class="text-flare">●</span><span>FGTS</span><span class="text-flare">●</span><span>Aviso prévio</span><span class="text-flare">●</span><span>Insalubridade</span><span class="text-flare">●</span><span>Assédio moral</span><span class="text-flare">●</span><span>Acidente de trabalho</span><span class="text-flare">●</span><span>Vínculo empregatício</span><span class="text-flare">●</span><span>Rescisão indireta</span><span class="text-flare">●</span>
+  </div>
+</div>
+
+<!-- ========= CHECKLIST ========= -->
+<section id="direitos" class="mx-auto max-w-7xl px-5 py-20 lg:py-28"
+  x-data="{ sel:[], itens:[
+    'Fazia horas extras e não recebia corretamente',
+    'Trabalhava sem carteira assinada',
+    'Fui demitido(a) e não recebi o acerto completo',
+    'O FGTS não era depositado todo mês',
+    'Sofria humilhações ou cobranças abusivas',
+    'Trabalhava exposto(a) a ruído, calor ou produtos químicos',
+    'Sofri um acidente ou doença causada pelo trabalho',
+    'Não tinha intervalo de almoço de pelo menos 1 hora'
+  ], toggle(k){ this.sel.includes(k) ? this.sel=this.sel.filter(x=>x!==k) : this.sel.push(k) } }">
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="slide lg:col-span-4">
+      <p class="lbl text-flare">Teste rápido</p>
+      <h2 class="cond mt-4 text-6xl font-black uppercase leading-[.9]">Isso aconteceu com você?</h2>
+      <p class="mt-6 text-[17px] font-medium leading-relaxed text-gray2">Marque as situações que viveu no trabalho. Cada uma pode indicar um direito que vale a pena analisar.</p>
+      <div class="box shadowbox mt-10 bg-white p-6">
+        <p class="lbl text-gray2">Situações marcadas</p>
+        <p class="cond mt-1 text-7xl font-black" :class="sel.length ? 'text-flare' : ''" x-text="sel.length"></p>
+        <p class="mt-2 text-[15px] font-semibold" x-text="sel.length===0 ? 'Marque ao lado as que se aplicam.' : sel.length<3 ? 'Vale uma conversa com um advogado.' : 'Recomendamos analisar seu caso o quanto antes.'"></p>
+        <a x-show="sel.length" x-transition href="#contato" class="btn mt-5 w-full justify-center bg-flare text-white">Quero analisar meu caso</a>
+      </div>
+    </div>
+    <div class="slide grid gap-3 sm:grid-cols-2 lg:col-span-8">
+      <template x-for="(it,k) in itens" :key="k">
+        <button @click="toggle(k)" :class="sel.includes(k) ? 'bg-ink text-bone -translate-x-1 -translate-y-1 shadow-[6px_6px_0_#FF5A1F]' : 'bg-white hover:bg-bone'" class="box flex items-start gap-4 p-5 text-left transition duration-200">
+          <span :class="sel.includes(k) ? 'border-flare bg-flare text-white' : 'border-ink'" class="grid h-7 w-7 shrink-0 place-items-center border-2 text-sm font-black" x-text="sel.includes(k) ? '✓' : ''"></span>
+          <span class="text-[16px] font-bold leading-snug" x-text="it"></span>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CALCULADORA ========= -->
+<section id="calculadora" class="border-y-2 border-ink bg-pine py-20 text-bone lg:py-28"
+  x-data="{
+    salario:3000, adm:'2021-03-10', dem:'2026-11-20', tipo:'sem', ferVenc:false,
+    brl(v){ return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}) },
+    get d(){
+      const s=+this.salario||0, a=new Date(this.adm+'T12:00'), b=new Date(this.dem+'T12:00');
+      if(!(b>a) || !s) return null;
+      const meses=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())-(b.getDate()<a.getDate()?1:0);
+      const anos=Math.floor(meses/12);
+      const saldo=s/30*Math.min(b.getDate(),30);
+      const diasAviso=Math.min(30+3*anos,90);
+      const aviso= this.tipo==='sem' ? s/30*diasAviso : this.tipo==='acordo' ? s/30*diasAviso/2 : 0;
+      const m13=b.getMonth()+(b.getDate()>=15?1:0);
+      const decimo=s/12*m13;
+      const resto= b.getDate()>=a.getDate() ? b.getDate()-a.getDate() : b.getDate()+30-a.getDate();
+      const mFer=(meses%12)+(resto>=15?1:0);
+      const ferProp=s/12*Math.min(mFer,12)*(4/3);
+      const ferV= this.ferVenc ? s*(4/3) : 0;
+      const fgts=s*0.08*Math.max(meses,1);
+      const multa= this.tipo==='sem' ? fgts*0.4 : this.tipo==='acordo' ? fgts*0.2 : 0;
+      const linhas=[
+        {t:'Saldo de salário', v:saldo, n:Math.min(b.getDate(),30)+' dias'},
+        {t:'Aviso prévio indenizado', v:aviso, n: this.tipo==='pedido' ? 'não se aplica' : diasAviso+' dias'+(this.tipo==='acordo'?' (metade)':'')},
+        {t:'13º salário proporcional', v:decimo, n:m13+'/12'},
+        {t:'Férias proporcionais + 1/3', v:ferProp, n:Math.min(mFer,12)+'/12'},
+        {t:'Férias vencidas + 1/3', v:ferV, n: this.ferVenc ? '1 período' : 'não informado'},
+        {t:'Multa do FGTS', v:multa, n: this.tipo==='sem' ? '40% estimado' : this.tipo==='acordo' ? '20% estimado' : 'não se aplica'}
+      ];
+      return { linhas, total:linhas.reduce((x,l)=>x+l.v,0), meses, fgts };
+    }
+  }">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="slide flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="lbl text-flare">Ferramenta gratuita</p>
+        <h2 class="cond mt-4 text-6xl font-black uppercase leading-[.9] lg:text-7xl">Calculadora de rescisão</h2>
+      </div>
+      <p class="max-w-md text-[16px] font-medium leading-relaxed text-bone/70">Simule uma estimativa do que você deveria receber ao sair da empresa. Os valores mudam na hora.</p>
+    </div>
+
+    <div class="slide mt-12 grid gap-6 lg:grid-cols-12">
+      <div class="box border-bone/0 bg-bone p-6 text-ink sm:p-8 lg:col-span-5">
+        <div class="space-y-6">
+          <div>
+            <label class="lbl">Último salário bruto</label>
+            <div class="relative mt-2">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-gray2">R$</span>
+              <input type="number" min="0" step="50" x-model.number="salario" class="inp !pl-12">
+            </div>
+            <input type="range" min="1412" max="15000" step="50" x-model.number="salario" class="mt-3 w-full accent-[#FF5A1F]">
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label class="lbl">Data de admissão</label><input type="date" x-model="adm" class="inp mt-2"></div>
+            <div><label class="lbl">Data de saída</label><input type="date" x-model="dem" class="inp mt-2"></div>
+          </div>
+          <div>
+            <label class="lbl">Tipo de saída</label>
+            <div class="mt-2 grid gap-2">
+              <template x-for="o in [{v:'sem',t:'Demitido(a) sem justa causa'},{v:'pedido',t:'Pedi demissão'},{v:'acordo',t:'Acordo entre as partes'}]" :key="o.v">
+                <button type="button" @click="tipo=o.v" :class="tipo===o.v ? 'bg-ink text-bone' : 'bg-white'" class="box flex items-center justify-between px-4 py-3 text-left text-[15px] font-bold transition">
+                  <span x-text="o.t"></span><span x-show="tipo===o.v" class="text-flare">●</span>
+                </button>
+              </template>
+            </div>
+          </div>
+          <label class="box flex cursor-pointer items-center justify-between bg-white px-4 py-3 text-[15px] font-bold">
+            Tenho férias vencidas não tiradas
+            <input type="checkbox" x-model="ferVenc" class="h-5 w-5 accent-[#FF5A1F]">
+          </label>
+        </div>
+      </div>
+
+      <div class="box border-bone bg-pine2 p-6 sm:p-8 lg:col-span-7">
+        <template x-if="!d">
+          <p class="py-20 text-center text-lg font-bold text-bone/70">Confira as datas e o salário para ver a estimativa.</p>
+        </template>
+        <template x-if="d">
+          <div>
+            <div class="flex items-center justify-between border-b-2 border-bone/20 pb-4">
+              <p class="lbl text-bone/60">Estimativa</p>
+              <p class="lbl text-bone/60" x-text="d.meses+' meses de contrato'"></p>
+            </div>
+            <ul>
+              <template x-for="l in d.linhas" :key="l.t">
+                <li class="flex items-center justify-between gap-4 border-b border-bone/10 py-4">
+                  <div><p class="text-[16px] font-bold" x-text="l.t"></p><p class="text-[13px] text-bone/50" x-text="l.n"></p></div>
+                  <p class="text-[18px] font-extrabold tabular-nums" :class="l.v===0 && 'text-bone/30'" x-text="brl(l.v)"></p>
+                </li>
+              </template>
+            </ul>
+            <div class="mt-6 flex flex-wrap items-end justify-between gap-4 bg-flare p-5 text-white">
+              <div><p class="lbl text-white/80">Total estimado</p><p class="text-[12px] text-white/80">+ saque do FGTS depositado (aprox. <span x-text="brl(d.fgts)"></span>)</p></div>
+              <p class="cond text-5xl font-black tabular-nums sm:text-6xl" x-text="brl(d.total)"></p>
+            </div>
+            <p class="mt-5 text-[13px] leading-relaxed text-bone/55">Estimativa simplificada e informativa, sem descontos de INSS e IRRF e sem garantia de valores. Cada caso exige análise individual dos documentos.</p>
+            <a href="#contato" class="btn mt-6 border-bone bg-bone text-ink hover:shadow-[6px_6px_0_#FF5A1F]">Conferir meu acerto com um advogado →</a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ÁREAS ========= -->
+<section id="areas" class="mx-auto max-w-7xl px-5 py-20 lg:py-28" x-data="{ h:null }">
+  <div class="slide flex flex-wrap items-end justify-between gap-6">
+    <h2 class="cond text-6xl font-black uppercase leading-[.9] lg:text-7xl">No que<br>atuamos</h2>
+    <p class="max-w-sm text-[16px] font-medium text-gray2">Exclusivamente em defesa do trabalhador. Sem atender empresas, sem conflito de interesses.</p>
+  </div>
+  <div class="slide mt-12 border-t-2 border-ink">
+    <template x-for="(a,k) in [
+      {t:'Verbas rescisórias', d:'Acerto incompleto, aviso prévio, multa de 40% e guias para seguro-desemprego.'},
+      {t:'Horas extras', d:'Jornada além do contrato, intervalo suprimido, banco de horas irregular e trabalho em feriados.'},
+      {t:'Vínculo de emprego', d:'Reconhecimento de carteira assinada para quem trabalhava como PJ, MEI ou sem registro.'},
+      {t:'Assédio moral', d:'Humilhações, metas abusivas, isolamento e outras situações que afetam a dignidade.'},
+      {t:'Acidente e doença ocupacional', d:'Estabilidade, indenização, LER/DORT, burnout e afastamento pelo INSS.'},
+      {t:'Insalubridade e periculosidade', d:'Adicionais para quem trabalha exposto a riscos à saúde ou à vida.'}
+    ]" :key="k">
+      <a href="#contato" @mouseenter="h=k" @mouseleave="h=null" :class="h===k ? 'bg-ink text-bone' : ''" class="group grid grid-cols-12 items-center gap-4 border-b-2 border-ink px-2 py-7 transition-colors duration-200 sm:px-4">
+        <span class="cond col-span-2 text-3xl font-black text-flare sm:col-span-1" x-text="String(k+1).padStart(2,'0')"></span>
+        <span class="cond col-span-10 text-3xl font-black uppercase sm:col-span-5 sm:text-4xl" x-text="a.t"></span>
+        <span :class="h===k ? 'text-bone/70' : 'text-gray2'" class="col-span-12 text-[15px] font-medium sm:col-span-5" x-text="a.d"></span>
+        <span class="hidden text-right text-3xl font-black transition group-hover:translate-x-1 group-hover:text-flare sm:col-span-1 sm:block">→</span>
+      </a>
+    </template>
+  </div>
+</section>
+
+<!-- ========= COMO FUNCIONA ========= -->
+<section class="border-y-2 border-ink bg-white">
+  <div class="mx-auto grid max-w-7xl md:grid-cols-3">
+    <div class="slide border-b-2 border-ink p-8 md:border-b-0 md:border-r-2 lg:p-12">
+      <p class="cond text-8xl font-black text-flare">1</p>
+      <h3 class="mt-4 text-2xl font-extrabold uppercase">Você chama</h3>
+      <p class="mt-3 text-[16px] font-medium leading-relaxed text-gray2">Pelo WhatsApp ou formulário, conta o que aconteceu. Sem compromisso.</p>
+    </div>
+    <div class="slide border-b-2 border-ink p-8 md:border-b-0 md:border-r-2 lg:p-12">
+      <p class="cond text-8xl font-black text-flare">2</p>
+      <h3 class="mt-4 text-2xl font-extrabold uppercase">A gente analisa</h3>
+      <p class="mt-3 text-[16px] font-medium leading-relaxed text-gray2">Um advogado avalia seus documentos e explica seus direitos em linguagem simples.</p>
+    </div>
+    <div class="slide p-8 lg:p-12">
+      <p class="cond text-8xl font-black text-flare">3</p>
+      <h3 class="mt-4 text-2xl font-extrabold uppercase">Cuidamos de tudo</h3>
+      <p class="mt-3 text-[16px] font-medium leading-relaxed text-gray2">Do processo às audiências, com atualizações por WhatsApp a cada etapa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= DÚVIDAS ========= -->
+<section id="duvidas" class="mx-auto max-w-4xl px-5 py-20 lg:py-28" x-data="{ q:0 }">
+  <h2 class="slide cond text-center text-6xl font-black uppercase leading-[.9]">Dúvidas comuns</h2>
+  <div class="slide mt-12 space-y-4">
+    <template x-for="(f,k) in [
+      {p:'Posso processar a empresa ainda trabalhando nela?', r:'Sim. A lei permite, mas cada situação deve ser avaliada com cuidado. Em alguns casos é possível pedir a rescisão indireta, quando a empresa comete faltas graves.'},
+      {p:'Qual é o prazo para entrar com a ação?', r:'Até 2 anos após o fim do contrato, podendo cobrar direitos dos últimos 5 anos trabalhados. Por isso, não deixe para depois.'},
+      {p:'Preciso pagar algo para começar?', r:'A forma de cobrança dos honorários é explicada na primeira conversa e formalizada em contrato escrito, conforme as regras da OAB.'},
+      {p:'Não tenho todos os documentos. E agora?', r:'Tudo bem. Testemunhas, mensagens, e-mails e extratos também servem como prova. Ajudamos a organizar o que você tem.'},
+      {p:'Moro em outra cidade. Vocês me atendem?', r:'Sim. O atendimento é 100% online e as audiências trabalhistas podem ser realizadas por videoconferência.'}
+    ]" :key="k">
+      <div class="box bg-white" :class="q===k && 'shadowbox'">
+        <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left">
+          <span class="text-[17px] font-extrabold" x-text="f.p"></span>
+          <span :class="q===k ? 'bg-flare text-white' : 'bg-bone'" class="grid h-9 w-9 shrink-0 place-items-center border-2 border-ink text-xl font-black" x-text="q===k ? '−' : '+'"></span>
+        </button>
+        <div x-show="q===k" x-collapse><p class="border-t-2 border-ink px-6 py-5 text-[16px] font-medium leading-relaxed text-gray2" x-text="f.r"></p></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ========= CONTATO ========= -->
+<section id="contato" class="border-t-2 border-ink bg-flare">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2 lg:py-28">
+    <div class="slide text-white">
+      <h2 class="cond text-7xl font-black uppercase leading-[.86] lg:text-8xl">Conte o<br>que houve.</h2>
+      <p class="mt-6 max-w-md text-[18px] font-semibold leading-relaxed text-white/90">Um advogado responde pessoalmente. Sigilo garantido.</p>
+      <div class="mt-10 space-y-3 text-[17px] font-bold">
+        <p>☎ (11) 3000-0000</p>
+        <p>✆ WhatsApp (11) 90000-0000</p>
+        <p>⌖ Rua Boa Vista, 0000 — Centro, São Paulo/SP</p>
+      </div>
+    </div>
+    <form x-data="{ ok:false }" @submit.prevent="ok=true" class="slide box shadowbox bg-bone p-6 sm:p-8">
+      <div x-show="!ok" class="space-y-4">
+        <div><label class="lbl">Nome</label><input required class="inp mt-2"></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="lbl">WhatsApp</label><input required type="tel" class="inp mt-2"></div>
+          <div><label class="lbl">Cidade</label><input class="inp mt-2"></div>
+        </div>
+        <div>
+          <label class="lbl">Ainda trabalha na empresa?</label>
+          <select class="inp mt-2"><option>Não, já saí</option><option>Sim, ainda trabalho</option><option>Fui afastado(a)</option></select>
+        </div>
+        <div><label class="lbl">O que aconteceu?</label><textarea rows="4" class="inp mt-2 resize-none"></textarea></div>
+        <label class="flex items-start gap-3 text-[13px] font-semibold text-gray2"><input required type="checkbox" class="mt-0.5 h-4 w-4 accent-[#121212]">Autorizo o uso dos meus dados para retorno do contato (LGPD).</label>
+        <button class="btn w-full justify-center bg-ink text-bone hover:shadow-[6px_6px_0_#FF5A1F]">Enviar para análise →</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-14 text-center">
+        <p class="cond text-6xl font-black uppercase">Recebido!</p>
+        <p class="mt-4 text-[17px] font-semibold text-gray2">Um advogado vai te chamar no WhatsApp em breve.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="bg-ink text-bone/60">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
+    <p class="cond text-3xl font-black uppercase text-bone">Ferraz <span class="text-flare">Trabalhista</span></p>
+    <p class="text-[13px]">© 2026 Ferraz Sociedade de Advogados · OAB/SP 00.000 · Conteúdo informativo (Provimento 205/2021 CFOAB)</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.slide').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

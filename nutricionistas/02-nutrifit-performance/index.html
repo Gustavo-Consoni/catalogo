@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTRIFIT — Nutrição Esportiva de Alta Performance</title>
+<meta name="description" content="Protocolos de nutrição esportiva para hipertrofia, definição e performance. Atendimento com Rafael Mendes, CRN-3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Barlow Condensed", ui-sans-serif, sans-serif;
+    --color-ink-950: #08090a;
+    --color-ink-900: #0e1012;
+    --color-ink-800: #16191c;
+    --color-ink-700: #22262b;
+    --color-ink-600: #343a41;
+    --color-ink-400: #7b848f;
+    --color-ink-300: #a8b0ba;
+    --color-volt-300: #dcff4f;
+    --color-volt-400: #cbf526;
+    --color-volt-500: #b0e000;
+    --color-volt-600: #8bb300;
+  }
+</style>
+<style>
+  [x-cloak]{display:none!important}
+  .grain{background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);background-size:22px 22px}
+  .clip-slant{clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ticker{animation:ticker 26s linear infinite}
+  .stroke-text{-webkit-text-stroke:1.5px var(--color-volt-400);color:transparent}
+</style>
+</head>
+<body class="bg-ink-950 font-sans text-white antialiased selection:bg-volt-400 selection:text-ink-950">
+
+<!-- ============ NAV ============ -->
+<header x-data="{open:false, s:false}" @scroll.window="s = window.scrollY > 30"
+        :class="s && 'bg-ink-950/90 backdrop-blur-xl border-b border-ink-800'"
+        class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <nav class="mx-auto flex max-w-[86rem] items-center justify-between px-6 py-4 lg:px-10">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-10 w-10 -skew-x-12 place-items-center bg-volt-400 font-display text-2xl font-extrabold text-ink-950">N</span>
+      <span class="font-display text-2xl font-bold uppercase tracking-wide">Nutri<span class="text-volt-400">fit</span></span>
+    </a>
+
+    <ul class="hidden items-center gap-8 font-display text-lg font-semibold uppercase tracking-wider text-ink-300 lg:flex">
+      <li><a href="#protocolos" class="transition hover:text-volt-400">Protocolos</a></li>
+      <li><a href="#resultados" class="transition hover:text-volt-400">Resultados</a></li>
+      <li><a href="#planos" class="transition hover:text-volt-400">Planos</a></li>
+      <li><a href="#coach" class="transition hover:text-volt-400">O Coach</a></li>
+      <li><a href="#faq" class="transition hover:text-volt-400">FAQ</a></li>
+    </ul>
+
+    <a href="#planos" class="hidden -skew-x-12 bg-volt-400 px-7 py-3 font-display text-lg font-bold uppercase tracking-wider text-ink-950 transition hover:bg-volt-300 lg:inline-block">
+      <span class="inline-block skew-x-12">Começar agora</span>
+    </a>
+
+    <button @click="open=!open" class="grid h-11 w-11 place-items-center border border-ink-700 lg:hidden" aria-label="Menu">
+      <svg x-show="!open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg x-cloak x-show="open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+
+  <div x-cloak x-show="open" x-collapse class="border-t border-ink-800 bg-ink-950 lg:hidden">
+    <ul class="px-6 py-4 font-display text-xl font-semibold uppercase tracking-wider">
+      <li><a @click="open=false" href="#protocolos" class="block border-b border-ink-800 py-3.5">Protocolos</a></li>
+      <li><a @click="open=false" href="#resultados" class="block border-b border-ink-800 py-3.5">Resultados</a></li>
+      <li><a @click="open=false" href="#planos" class="block border-b border-ink-800 py-3.5">Planos</a></li>
+      <li><a @click="open=false" href="#coach" class="block border-b border-ink-800 py-3.5">O Coach</a></li>
+      <li><a @click="open=false" href="#faq" class="block py-3.5">FAQ</a></li>
+    </ul>
+    <div class="px-6 pb-6"><a @click="open=false" href="#planos" class="block bg-volt-400 py-4 text-center font-display text-lg font-bold uppercase text-ink-950">Começar agora</a></div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-screen overflow-hidden bg-ink-950 pt-28 grain">
+  <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
+       alt="" class="absolute inset-0 h-full w-full object-cover opacity-30 grayscale">
+  <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/30"></div>
+  <div class="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-ink-950 to-transparent"></div>
+
+  <div class="relative mx-auto flex min-h-[calc(100vh-7rem)] max-w-[86rem] flex-col justify-center px-6 py-16 lg:px-10">
+    <div class="max-w-4xl">
+      <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-volt-400">
+        <span class="h-px w-12 bg-volt-400"></span> Nutrição esportiva · CRN-3 41.220
+      </div>
+
+      <h1 class="mt-6 font-display text-[4.2rem] font-extrabold uppercase leading-[0.86] tracking-tight sm:text-[6rem] lg:text-[8.5rem]">
+        Seu treino<br>
+        já é pesado.<br>
+        <span class="text-volt-400">Sua dieta</span><br>
+        <span class="stroke-text">precisa acompanhar.</span>
+      </h1>
+
+      <p class="mt-8 max-w-xl text-lg leading-relaxed text-ink-300">
+        Protocolos de nutrição esportiva construídos sobre dados: bioimpedância, carga de treino, exames e periodização. Sem frango-com-batata-doce genérico. Sem promessa vazia.
+      </p>
+
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+        <a href="#planos" class="group -skew-x-12 bg-volt-400 px-10 py-5 text-center font-display text-xl font-bold uppercase tracking-wider text-ink-950 transition hover:bg-volt-300">
+          <span class="inline-flex skew-x-12 items-center gap-3">Montar meu protocolo
+            <svg class="h-5 w-5 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a href="#resultados" class="-skew-x-12 border-2 border-ink-600 px-10 py-5 text-center font-display text-xl font-bold uppercase tracking-wider text-white transition hover:border-volt-400 hover:text-volt-400">
+          <span class="inline-block skew-x-12">Ver resultados</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="mt-20 grid grid-cols-2 gap-px border border-ink-800 bg-ink-800 lg:grid-cols-4"
+         x-data="{n:[840,12,7,96], c:[0,0,0,0], done:false}"
+         x-intersect.once="done=true; n.forEach((v,i)=>{let s=0; const step=v/45; const t=setInterval(()=>{s+=step; if(s>=v){s=v;clearInterval(t)} c[i]=Math.round(s)},18)})">
+      <div class="bg-ink-950 p-7">
+        <p class="font-display text-5xl font-extrabold text-volt-400"><span x-text="c[0]">840</span>+</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Atletas acompanhados</p>
+      </div>
+      <div class="bg-ink-950 p-7">
+        <p class="font-display text-5xl font-extrabold text-volt-400"><span x-text="c[1]">12</span> anos</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">De bastidor competitivo</p>
+      </div>
+      <div class="bg-ink-950 p-7">
+        <p class="font-display text-5xl font-extrabold text-volt-400"><span x-text="c[2]">7</span> kg</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Média de massa magra / ano</p>
+      </div>
+      <div class="bg-ink-950 p-7">
+        <p class="font-display text-5xl font-extrabold text-volt-400"><span x-text="c[3]">96</span>%</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Renovam o acompanhamento</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="overflow-hidden border-y border-ink-800 bg-volt-400 py-3">
+  <div class="ticker flex w-max gap-10 font-display text-xl font-bold uppercase tracking-wider text-ink-950">
+    <div class="flex gap-10">
+        <span>Hipertrofia</span><span>◆</span><span>Cutting</span><span>◆</span><span>Endurance</span><span>◆</span>
+        <span>Crossfit</span><span>◆</span><span>Powerlifting</span><span>◆</span><span>Bodybuilding</span><span>◆</span>
+        <span>Corrida de rua</span><span>◆</span><span>Jiu-jitsu</span><span>◆</span>
+      </div>
+      <div class="flex gap-10">
+        <span>Hipertrofia</span><span>◆</span><span>Cutting</span><span>◆</span><span>Endurance</span><span>◆</span>
+        <span>Crossfit</span><span>◆</span><span>Powerlifting</span><span>◆</span><span>Bodybuilding</span><span>◆</span>
+        <span>Corrida de rua</span><span>◆</span><span>Jiu-jitsu</span><span>◆</span>
+      </div>
+  </div>
+</div>
+
+<!-- ============ DOR / PROBLEMA ============ -->
+<section class="relative py-24 lg:py-32">
+  <div class="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div class="reveal grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">O problema real</p>
+        <h2 class="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.92] lg:text-6xl">
+          Você treina há anos<br>e o espelho<br><span class="text-volt-400">não muda.</span>
+        </h2>
+        <p class="mt-7 leading-relaxed text-ink-300">
+          Na maioria das vezes o problema não está no treino — está na energia disponível, na distribuição de proteína ao longo do dia, no timing de carboidrato e no déficit mal calculado que come sua massa magra junto com a gordura.
+        </p>
+        <p class="mt-4 leading-relaxed text-ink-300">
+          É exatamente isso que a gente ajusta. Com número, não com achismo.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="group border border-ink-800 bg-ink-900 p-7 transition hover:border-volt-400/40 hover:bg-ink-800">
+          <span class="font-display text-4xl font-extrabold text-ink-700 transition group-hover:text-volt-400">01</span>
+          <h3 class="mt-3 font-display text-2xl font-bold uppercase">Déficit agressivo demais</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-400">Você perde peso na balança — mas metade dele é músculo, e o metabolismo despenca junto.</p>
+        </div>
+        <div class="group border border-ink-800 bg-ink-900 p-7 transition hover:border-volt-400/40 hover:bg-ink-800">
+          <span class="font-display text-4xl font-extrabold text-ink-700 transition group-hover:text-volt-400">02</span>
+          <h3 class="mt-3 font-display text-2xl font-bold uppercase">Proteína mal distribuída</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-400">150g concentradas no jantar não estimulam síntese proteica como 4 refeições bem dosadas.</p>
+        </div>
+        <div class="group border border-ink-800 bg-ink-900 p-7 transition hover:border-volt-400/40 hover:bg-ink-800">
+          <span class="font-display text-4xl font-extrabold text-ink-700 transition group-hover:text-volt-400">03</span>
+          <h3 class="mt-3 font-display text-2xl font-bold uppercase">Zero periodização</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-400">Comer igual em dia de perna e em dia de descanso é desperdiçar janela de recuperação.</p>
+        </div>
+        <div class="group border border-ink-800 bg-ink-900 p-7 transition hover:border-volt-400/40 hover:bg-ink-800">
+          <span class="font-display text-4xl font-extrabold text-ink-700 transition group-hover:text-volt-400">04</span>
+          <h3 class="mt-3 font-display text-2xl font-bold uppercase">Suplemento no escuro</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-400">Prateleira cheia, exame nunca feito. Suplementação sem dosagem é dinheiro no lixo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROTOCOLOS ============ -->
+<section id="protocolos" class="border-y border-ink-800 bg-ink-900 py-24 lg:py-32" x-data="{p:0}">
+  <div class="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">Protocolos</p>
+        <h2 class="mt-4 font-display text-5xl font-extrabold uppercase leading-none lg:text-7xl">Escolha seu objetivo</h2>
+      </div>
+      <p class="max-w-sm text-sm leading-relaxed text-ink-400">Cada protocolo tem calorias, macros, timing e suplementação próprios. Selecione abaixo para ver o que muda.</p>
+    </div>
+
+    <div class="reveal mt-12 flex flex-wrap gap-3">
+      <template x-for="(t, i) in ['Hipertrofia','Cutting / Definição','Performance & Endurance','Recomposição corporal']" :key="i">
+        <button @click="p = i"
+                :class="p === i ? 'bg-volt-400 text-ink-950' : 'border border-ink-700 text-ink-300 hover:border-volt-400 hover:text-volt-400'"
+                class="-skew-x-12 px-6 py-3 font-display text-lg font-bold uppercase tracking-wider transition">
+          <span class="inline-block skew-x-12" x-text="t"></span>
+        </button>
+      </template>
+    </div>
+
+    <div class="reveal mt-10 grid gap-px border border-ink-800 bg-ink-800 lg:grid-cols-[1.2fr_1fr]">
+      <div class="bg-ink-950 p-9 lg:p-12">
+        <template x-for="(d, i) in [
+          {t:'Ganho de massa magra', s:'Superávit calculado, não bulking sujo', d:'Superávit controlado de 8% a 15% acima da manutenção, com proteína entre 1,8 e 2,2 g/kg distribuída em 4 a 5 refeições. Carboidrato concentrado no entorno do treino para maximizar performance e recuperação. Reavaliação de composição corporal a cada 4 semanas para garantir que o ganho seja de músculo, não de gordura.', m:['+8~15% kcal','1,8–2,2 g/kg PTN','4–6 g/kg CHO','Ajuste a cada 4 sem']},
+          {t:'Perda de gordura', s:'Cutting sem perder força', d:'Déficit progressivo de 15% a 20%, com proteína elevada (2,2 a 2,6 g/kg) para preservar massa magra. Uso estratégico de refeeds e diet breaks para evitar adaptação metabólica, queda de leptina e o famoso platô. Cardio prescrito por dose, não por desespero.', m:['−15~20% kcal','2,2–2,6 g/kg PTN','Refeed semanal','Diet break a cada 8 sem']},
+          {t:'Rendimento esportivo', s:'Combustível para quem compete', d:'Periodização de carboidrato conforme volume e intensidade do microciclo. Estratégia de hidratação e eletrólitos individualizada por taxa de sudorese. Protocolo de carb loading pré-prova e janela de recuperação estruturada para treinos em dois períodos.', m:['6–10 g/kg CHO','Periodização diária','Carb loading','Protocolo hídrico']},
+          {t:'Recomposição', s:'Perder gordura e ganhar músculo', d:'Estratégia para quem está iniciando ou retornando: calorias próximas à manutenção com alta ingestão proteica e treino resistido progressivo. É o protocolo mais lento na balança e o mais impressionante no espelho e nas fotos de acompanhamento.', m:['≈ Manutenção','2,4 g/kg PTN','Foco em treino','Foto a cada 30 dias']}
+        ]" :key="i">
+          <div x-show="p === i" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100">
+            <p class="text-xs font-bold uppercase tracking-[0.25em] text-volt-400" x-text="d.s"></p>
+            <h3 class="mt-4 font-display text-4xl font-extrabold uppercase leading-tight lg:text-5xl" x-text="d.t"></h3>
+            <p class="mt-6 leading-relaxed text-ink-300" x-text="d.d"></p>
+            <div class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <template x-for="(mm, j) in d.m" :key="j">
+                <div class="border-l-2 border-volt-400 bg-ink-900 px-4 py-3">
+                  <span class="font-display text-lg font-bold uppercase" x-text="mm"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="relative min-h-[24rem] overflow-hidden bg-ink-900">
+        <template x-for="(src, i) in [
+          'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80'
+        ]" :key="i">
+          <img x-show="p === i" x-transition:enter="transition duration-700" x-transition:enter-start="opacity-0 scale-110" x-transition:enter-end="opacity-100 scale-100"
+               :src="src" alt="" class="absolute inset-0 h-full w-full object-cover">
+        </template>
+        <div class="absolute inset-0 bg-gradient-to-tr from-ink-950/80 via-transparent to-volt-400/10"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="resultados" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div class="reveal max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">Resultados</p>
+      <h2 class="mt-4 font-display text-5xl font-extrabold uppercase leading-none lg:text-7xl">Números que<br>saíram do papel</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <article class="reveal group overflow-hidden border border-ink-800 bg-ink-900">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="" class="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
+          <span class="absolute left-5 top-5 -skew-x-12 bg-volt-400 px-3 py-1 font-display text-sm font-bold uppercase text-ink-950"><span class="inline-block skew-x-12">32 semanas</span></span>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-2xl font-bold uppercase">Lucas, 28 — Hipertrofia</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-400">“Ganhei 9kg de massa magra sem sair do shape. Foi a primeira vez que um bulking meu não virou barriga.”</p>
+          <div class="mt-6 flex gap-6 border-t border-ink-800 pt-5">
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">+9,1kg</p><p class="text-xs uppercase tracking-wider text-ink-500">massa magra</p></div>
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">−1,8%</p><p class="text-xs uppercase tracking-wider text-ink-500">gordura</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal group overflow-hidden border border-ink-800 bg-ink-900">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?auto=format&fit=crop&w=800&q=80" alt="" class="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
+          <span class="absolute left-5 top-5 -skew-x-12 bg-volt-400 px-3 py-1 font-display text-sm font-bold uppercase text-ink-950"><span class="inline-block skew-x-12">20 semanas</span></span>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-2xl font-bold uppercase">Fernanda, 34 — Cutting</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-400">“Cheguei no palco com 11% e mantive a força nos treinos até a última semana. Nunca vi isso acontecer antes.”</p>
+          <div class="mt-6 flex gap-6 border-t border-ink-800 pt-5">
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">−12kg</p><p class="text-xs uppercase tracking-wider text-ink-500">gordura</p></div>
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">100%</p><p class="text-xs uppercase tracking-wider text-ink-500">força mantida</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal group overflow-hidden border border-ink-800 bg-ink-900">
+        <div class="relative h-72 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=800&q=80" alt="" class="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
+          <span class="absolute left-5 top-5 -skew-x-12 bg-volt-400 px-3 py-1 font-display text-sm font-bold uppercase text-ink-950"><span class="inline-block skew-x-12">16 semanas</span></span>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display text-2xl font-bold uppercase">Diego, 41 — Maratona</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-400">“Cortei 14 minutos do meu tempo. A diferença foi parar de quebrar no km 32 — a estratégia de carboidrato resolveu.”</p>
+          <div class="mt-6 flex gap-6 border-t border-ink-800 pt-5">
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">−14min</p><p class="text-xs uppercase tracking-wider text-ink-500">tempo prova</p></div>
+            <div><p class="font-display text-3xl font-extrabold text-volt-400">0</p><p class="text-xs uppercase tracking-wider text-ink-500">quebras</p></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COACH ============ -->
+<section id="coach" class="relative overflow-hidden border-y border-ink-800 bg-ink-900 py-24 lg:py-32">
+  <div class="mx-auto grid max-w-[86rem] items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
+    <div class="reveal relative">
+      <div class="absolute -left-4 -top-4 h-full w-full border-2 border-volt-400"></div>
+      <img src="https://images.unsplash.com/photo-1579758682665-53a1a614eea6?auto=format&fit=crop&w=900&q=80" alt="Rafael Mendes" class="relative h-[32rem] w-full object-cover">
+    </div>
+    <div class="reveal">
+      <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">Quem assina o protocolo</p>
+      <h2 class="mt-4 font-display text-5xl font-extrabold uppercase leading-none lg:text-6xl">Rafael Mendes</h2>
+      <p class="mt-2 font-display text-xl uppercase tracking-wider text-ink-400">Nutricionista esportivo · CRN-3 41.220</p>
+
+      <p class="mt-7 leading-relaxed text-ink-300">
+        Doze anos de bastidor de competição — bodybuilding, powerlifting, corrida de rua e jiu-jitsu. Já preparei atleta para palco, para tatame e para maratona, e a conclusão foi sempre a mesma: quem entrega resultado é o protocolo que o atleta consegue cumprir 90% do tempo.
+      </p>
+
+      <ul class="mt-9 space-y-3">
+        <li class="flex items-center gap-4 border-l-2 border-volt-400 bg-ink-950 px-5 py-3.5"><span class="font-display text-lg font-bold uppercase">Mestrado em Fisiologia do Exercício — Unifesp</span></li>
+        <li class="flex items-center gap-4 border-l-2 border-volt-400 bg-ink-950 px-5 py-3.5"><span class="font-display text-lg font-bold uppercase">Especialização ISSN em Nutrição Esportiva</span></li>
+        <li class="flex items-center gap-4 border-l-2 border-volt-400 bg-ink-950 px-5 py-3.5"><span class="font-display text-lg font-bold uppercase">Preparador de 40+ atletas federados</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANOS ============ -->
+<section id="planos" class="py-24 lg:py-32" x-data="{anual:true}">
+  <div class="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div class="reveal text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">Planos</p>
+      <h2 class="mt-4 font-display text-5xl font-extrabold uppercase leading-none lg:text-7xl">Escolha seu nível</h2>
+
+      <div class="mt-9 inline-flex items-center gap-4 border border-ink-700 bg-ink-900 p-1.5">
+        <button @click="anual=false" :class="!anual ? 'bg-volt-400 text-ink-950' : 'text-ink-400'" class="px-6 py-2.5 font-display text-lg font-bold uppercase tracking-wide transition">Trimestral</button>
+        <button @click="anual=true" :class="anual ? 'bg-volt-400 text-ink-950' : 'text-ink-400'" class="px-6 py-2.5 font-display text-lg font-bold uppercase tracking-wide transition">Semestral <span class="text-xs">−20%</span></button>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <div class="reveal border border-ink-800 bg-ink-900 p-9">
+        <h3 class="font-display text-3xl font-extrabold uppercase">Base</h3>
+        <p class="mt-2 text-sm text-ink-400">Para quem quer sair do zero com o plano certo.</p>
+        <p class="mt-7 font-display text-6xl font-extrabold">R$ <span x-text="anual ? '279' : '349'">279</span><span class="text-xl text-ink-500">/mês</span></p>
+        <ul class="mt-8 space-y-3 text-sm text-ink-300">
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Avaliação completa + bioimpedância</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Plano alimentar periodizado</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Lista de substituições</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Retorno a cada 45 dias</li>
+          <li class="flex gap-3 text-ink-600"><span>✕</span> Suporte no WhatsApp</li>
+          <li class="flex gap-3 text-ink-600"><span>✕</span> Ajuste de suplementação</li>
+        </ul>
+        <a href="#contato" class="mt-9 block border-2 border-ink-600 py-4 text-center font-display text-lg font-bold uppercase tracking-wider transition hover:border-volt-400 hover:text-volt-400">Assinar Base</a>
+      </div>
+
+      <div class="reveal relative border-2 border-volt-400 bg-ink-900 p-9 lg:-mt-5 lg:mb-5">
+        <span class="absolute -top-4 left-1/2 -translate-x-1/2 -skew-x-12 bg-volt-400 px-5 py-1.5 font-display text-sm font-bold uppercase tracking-wider text-ink-950"><span class="inline-block skew-x-12">Mais escolhido</span></span>
+        <h3 class="font-display text-3xl font-extrabold uppercase text-volt-400">Performance</h3>
+        <p class="mt-2 text-sm text-ink-400">O padrão para quem treina sério 4x ou mais por semana.</p>
+        <p class="mt-7 font-display text-6xl font-extrabold">R$ <span x-text="anual ? '449' : '559'">449</span><span class="text-xl text-ink-500">/mês</span></p>
+        <ul class="mt-8 space-y-3 text-sm text-ink-300">
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Tudo do plano Base</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Retorno mensal com reavaliação</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Suporte direto no WhatsApp</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Prescrição de suplementação</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Solicitação e leitura de exames</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Estratégia para eventos e viagens</li>
+        </ul>
+        <a href="#contato" class="mt-9 block bg-volt-400 py-4 text-center font-display text-lg font-bold uppercase tracking-wider text-ink-950 transition hover:bg-volt-300">Assinar Performance</a>
+      </div>
+
+      <div class="reveal border border-ink-800 bg-ink-900 p-9">
+        <h3 class="font-display text-3xl font-extrabold uppercase">Elite</h3>
+        <p class="mt-2 text-sm text-ink-400">Preparação para competição e atleta federado.</p>
+        <p class="mt-7 font-display text-6xl font-extrabold">R$ <span x-text="anual ? '899' : '1.099'">899</span><span class="text-xl text-ink-500">/mês</span></p>
+        <ul class="mt-8 space-y-3 text-sm text-ink-300">
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Tudo do Performance</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Ajuste semanal de protocolo</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Peak week e estratégia de palco</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Integração com seu treinador</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Acompanhamento em dia de prova</li>
+          <li class="flex gap-3"><span class="text-volt-400">✓</span> Contato prioritário 7 dias</li>
+        </ul>
+        <a href="#contato" class="mt-9 block border-2 border-ink-600 py-4 text-center font-display text-lg font-bold uppercase tracking-wider transition hover:border-volt-400 hover:text-volt-400">Assinar Elite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="border-t border-ink-800 bg-ink-900 py-24 lg:py-32" x-data="{o:1}">
+  <div class="mx-auto max-w-4xl px-6">
+    <div class="reveal text-center">
+      <p class="text-xs font-bold uppercase tracking-[0.3em] text-volt-400">Dúvidas</p>
+      <h2 class="mt-4 font-display text-5xl font-extrabold uppercase lg:text-6xl">Antes de começar</h2>
+    </div>
+
+    <div class="reveal mt-12 divide-y divide-ink-800 border-y border-ink-800">
+      <template x-for="(f, i) in [
+        {q:'Preciso treinar há muito tempo para ser atendido?', a:'Não. Atendo desde quem começou na academia semana passada até atleta de palco. O que muda é a complexidade do protocolo, não a qualidade do atendimento.'},
+        {q:'O atendimento é online?', a:'Sim, 100% online por videochamada, com bioimpedância feita em laboratório parceiro na sua cidade ou por protocolo de dobras cutâneas guiado. Também atendo presencialmente em São Paulo.'},
+        {q:'Vou ter que comer frango com batata-doce todo dia?', a:'Não. O protocolo é montado com os alimentos que você já come e gosta. Comida boa e aderência andam juntas — protocolo que você odeia é protocolo que você abandona no mês dois.'},
+        {q:'Você prescreve suplementos e hormônios?', a:'Suplementos, sim — dentro das minhas atribuições como nutricionista e com base em exames. Hormônios não: isso é competência médica, e trabalho integrado com o endocrinologista quando é o caso.'},
+        {q:'E se eu não conseguir seguir o plano?', a:'Aí a gente ajusta o plano, não você. Se um protocolo não cabe na sua rotina, o problema é do protocolo. Todo retorno serve exatamente para calibrar isso.'},
+        {q:'Tem fidelidade ou multa de cancelamento?', a:'Não há multa. Você pode encerrar a qualquer momento e o valor proporcional aos meses não utilizados é devolvido.'}
+      ]" :key="i">
+        <div>
+          <button @click="o = o === i+1 ? null : i+1" class="flex w-full items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl font-bold uppercase tracking-wide transition" :class="o === i+1 ? 'text-volt-400' : 'text-white'" x-text="f.q"></span>
+            <svg class="h-5 w-5 shrink-0 transition duration-300" :class="o === i+1 ? 'rotate-180 text-volt-400' : 'text-ink-500'" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div x-show="o === i+1" x-collapse><p class="pb-6 leading-relaxed text-ink-400" x-text="f.a"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section id="contato" class="relative overflow-hidden bg-volt-400 py-20 lg:py-28">
+  <div class="mx-auto grid max-w-[86rem] items-center gap-12 px-6 lg:grid-cols-[1.2fr_1fr] lg:px-10">
+    <div>
+      <h2 class="font-display text-5xl font-extrabold uppercase leading-[0.9] text-ink-950 lg:text-7xl">
+        Chega de treinar<br>no escuro.
+      </h2>
+      <p class="mt-6 max-w-lg text-lg font-medium leading-relaxed text-ink-800">
+        Preencha ao lado e receba, em até 24h, uma análise gratuita do seu momento atual com a indicação de qual protocolo faz sentido para você agora.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-6 font-display text-lg font-bold uppercase tracking-wide text-ink-950">
+        <span class="flex items-center gap-2">✓ Sem compromisso</span>
+        <span class="flex items-center gap-2">✓ Resposta em 24h</span>
+        <span class="flex items-center gap-2">✓ Análise gratuita</span>
+      </div>
+    </div>
+
+    <form x-data="{ok:false}" @submit.prevent="ok=true" class="bg-ink-950 p-8 lg:p-10">
+      <template x-if="!ok">
+        <div class="space-y-4">
+          <h3 class="font-display text-3xl font-extrabold uppercase text-volt-400">Análise gratuita</h3>
+          <input required type="text" placeholder="NOME" class="w-full border border-ink-700 bg-ink-900 px-4 py-4 font-display text-lg uppercase tracking-wide outline-none transition placeholder:text-ink-600 focus:border-volt-400">
+          <input required type="tel" placeholder="WHATSAPP" class="w-full border border-ink-700 bg-ink-900 px-4 py-4 font-display text-lg uppercase tracking-wide outline-none transition placeholder:text-ink-600 focus:border-volt-400">
+          <select class="w-full border border-ink-700 bg-ink-900 px-4 py-4 font-display text-lg uppercase tracking-wide text-ink-300 outline-none focus:border-volt-400">
+            <option>OBJETIVO: HIPERTROFIA</option>
+            <option>OBJETIVO: CUTTING</option>
+            <option>OBJETIVO: PERFORMANCE</option>
+            <option>OBJETIVO: RECOMPOSIÇÃO</option>
+          </select>
+          <select class="w-full border border-ink-700 bg-ink-900 px-4 py-4 font-display text-lg uppercase tracking-wide text-ink-300 outline-none focus:border-volt-400">
+            <option>TREINO: 1 A 3X POR SEMANA</option>
+            <option>TREINO: 4 A 5X POR SEMANA</option>
+            <option>TREINO: 6X OU MAIS</option>
+            <option>TREINO: ATLETA COMPETIDOR</option>
+          </select>
+          <button class="w-full bg-volt-400 py-5 font-display text-xl font-extrabold uppercase tracking-wider text-ink-950 transition hover:bg-volt-300">Quero minha análise</button>
+        </div>
+      </template>
+      <template x-if="ok">
+        <div class="py-16 text-center">
+          <p class="font-display text-6xl font-extrabold text-volt-400">✓</p>
+          <h3 class="mt-4 font-display text-3xl font-extrabold uppercase">Recebido</h3>
+          <p class="mt-2 text-sm text-ink-400">Retorno em até 24 horas no seu WhatsApp.</p>
+        </div>
+      </template>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink-950 py-12">
+  <div class="mx-auto flex max-w-[86rem] flex-col items-center justify-between gap-6 px-6 lg:flex-row lg:px-10">
+    <div class="flex items-center gap-3">
+      <span class="grid h-9 w-9 -skew-x-12 place-items-center bg-volt-400 font-display text-xl font-extrabold text-ink-950">N</span>
+      <span class="font-display text-xl font-bold uppercase">Nutri<span class="text-volt-400">fit</span></span>
+    </div>
+    <p class="text-xs uppercase tracking-[0.2em] text-ink-500">Rafael Mendes · CRN-3 41.220 · São Paulo/SP</p>
+    <div class="flex gap-3">
+      <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center border border-ink-700 text-ink-400 transition hover:border-volt-400 hover:text-volt-400"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a href="#" aria-label="YouTube" class="grid h-10 w-10 place-items-center border border-ink-700 text-ink-400 transition hover:border-volt-400 hover:text-volt-400"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></a>
+      <a href="#" aria-label="WhatsApp" class="grid h-10 w-10 place-items-center border border-ink-700 text-ink-400 transition hover:border-volt-400 hover:text-volt-400"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

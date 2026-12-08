@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Estética Dental</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Urbanist:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-noir:   #141110;
+  --color-noir2:  #1F1A18;
+  --color-champ:  #D9C3A5;
+  --color-dchamp: #B89B74;
+  --color-nude:   #EFE6DA;
+  --color-pearl:  #FAF7F2;
+  --color-taupe:  #8A7B6B;
+
+  --font-serif: "Bodoni Moda", Didot, serif;
+  --font-sans:  Urbanist, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#FAF7F2}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .over{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+  .glide{opacity:0;transform:translateY(40px);transition:opacity 1.3s cubic-bezier(.16,.84,.32,1), transform 1.3s cubic-bezier(.16,.84,.32,1)}
+  .glide.in{opacity:1;transform:none}
+  .noscroll::-webkit-scrollbar{display:none}
+  .noscroll{scrollbar-width:none}
+  .shimmer{background:linear-gradient(110deg,#B89B74 20%,#F4E7D3 40%,#B89B74 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+  @keyframes sh{to{background-position:-250% 0}}
+  .zoomslow{animation:zs 18s ease-out forwards}
+  @keyframes zs{from{transform:scale(1.15)}to{transform:scale(1)}}
+  .uline{width:100%;border:0;border-bottom:1px solid rgb(217 195 165 / .35);background:transparent;padding:.9rem 0;font-size:16px;color:#FAF7F2;outline:none;transition:border-color .3s}
+  .uline:focus{border-color:#D9C3A5}
+  .uline::placeholder{color:rgb(250 247 242 / .4)}
+}
+@media (prefers-reduced-motion: reduce){ .shimmer,.zoomslow{animation:none} }
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans font-light text-noir antialiased selection:bg-champ selection:text-noir">
+
+<!-- ========= HEADER ========= -->
+<header x-data="{ s:false, open:false }" x-init="addEventListener('scroll',()=>s=scrollY>60)" :class="s ? 'bg-noir/90 py-4 backdrop-blur-lg' : 'py-7'" class="fixed inset-x-0 top-0 z-50 text-pearl transition-all duration-700">
+  <div class="mx-auto flex max-w-[1400px] items-center justify-between px-6 lg:px-10">
+    <nav class="hidden flex-1 gap-9 over text-pearl/70 lg:flex">
+      <a href="#tratamentos" class="transition hover:text-champ">Tratamentos</a>
+      <a href="#cor" class="transition hover:text-champ">Escala de cor</a>
+    </nav>
+    <a href="#" class="text-center lg:flex-1">
+      <span class="block font-serif text-3xl italic tracking-wide">Lumière</span>
+      <span class="over mt-1 block !text-[9px] text-champ">Estética Dental</span>
+    </a>
+    <div class="hidden flex-1 items-center justify-end gap-9 over text-pearl/70 lg:flex">
+      <a href="#metodo" class="transition hover:text-champ">Método</a>
+      <a href="#consulta" class="border border-champ/50 px-6 py-3 text-champ transition hover:bg-champ hover:text-noir">Agendar</a>
+    </div>
+    <button @click="open=true" class="over lg:hidden">Menu</button>
+  </div>
+  <div x-cloak x-show="open" x-transition.opacity.duration.500ms class="fixed inset-0 z-[60] flex flex-col bg-noir p-8">
+    <button @click="open=false" class="self-end over text-champ">Fechar</button>
+    <nav class="my-auto space-y-6 text-center font-serif text-5xl italic">
+      <a @click="open=false" href="#tratamentos" class="block">Tratamentos</a>
+      <a @click="open=false" href="#cor" class="block">Escala de cor</a>
+      <a @click="open=false" href="#metodo" class="block">Método</a>
+      <a @click="open=false" href="#consulta" class="block text-champ">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="relative h-[100svh] min-h-[640px] overflow-hidden bg-noir text-pearl">
+  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=2000&q=80" alt="" class="zoomslow absolute inset-0 h-full w-full object-cover object-[50%_25%] opacity-55">
+  <div class="absolute inset-0 bg-linear-to-t from-noir via-noir/30 to-noir/50"></div>
+  <div class="relative mx-auto flex h-full max-w-[1400px] flex-col justify-end px-6 pb-16 lg:px-10 lg:pb-24">
+    <p class="over text-champ">São Paulo · Jardins</p>
+    <h1 class="mt-6 max-w-5xl font-serif text-[3.2rem] leading-[1] sm:text-7xl lg:text-[7.2rem]">
+      A arte de um <em class="shimmer">sorriso</em><br>que parece seu.
+    </h1>
+    <div class="mt-12 flex flex-col gap-8 border-t border-pearl/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
+      <p class="max-w-md text-[16px] leading-relaxed text-pearl/70">Lentes de contato dental, facetas e design digital do sorriso, planejados para valorizar a sua expressão, sem exageros.</p>
+      <a href="#consulta" class="group flex items-center gap-5">
+        <span class="over text-pearl">Consulta de avaliação</span>
+        <span class="h-px w-16 bg-champ transition-all duration-700 group-hover:w-28"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MANIFESTO ========= -->
+<section class="mx-auto max-w-[1400px] px-6 py-28 lg:px-10 lg:py-40">
+  <div class="glide grid gap-10 lg:grid-cols-12">
+    <p class="over text-dchamp lg:col-span-3">Filosofia</p>
+    <div class="lg:col-span-8">
+      <p class="font-serif text-3xl leading-[1.35] sm:text-4xl lg:text-5xl">Acreditamos que o sorriso mais bonito é aquele que <em class="text-dchamp">ninguém percebe</em> que foi feito. Proporção, textura e cor pensadas a partir do seu rosto, não de um catálogo.</p>
+      <div class="mt-14 grid gap-10 sm:grid-cols-3">
+        <div class="border-t border-noir/15 pt-5"><p class="font-serif text-5xl">12</p><p class="mt-2 text-[14px] text-taupe">anos dedicados à estética</p></div>
+        <div class="border-t border-noir/15 pt-5"><p class="font-serif text-5xl">3D</p><p class="mt-2 text-[14px] text-taupe">prévia digital antes de começar</p></div>
+        <div class="border-t border-noir/15 pt-5"><p class="font-serif text-5xl">1:1</p><p class="mt-2 text-[14px] text-taupe">atendimento exclusivo, sem pressa</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TRATAMENTOS (scroll horizontal) ========= -->
+<section id="tratamentos" class="bg-nude py-28 lg:py-36" x-data="{ go(d){ $refs.row.scrollBy({left:d*($refs.row.clientWidth*.7),behavior:'smooth'}) } }">
+  <div class="mx-auto flex max-w-[1400px] flex-wrap items-end justify-between gap-6 px-6 lg:px-10">
+    <div class="glide">
+      <p class="over text-dchamp">Tratamentos</p>
+      <h2 class="mt-5 font-serif text-5xl lg:text-7xl">Assinaturas <em>da casa</em></h2>
+    </div>
+    <div class="flex gap-3">
+      <button @click="go(-1)" class="grid h-14 w-14 place-items-center rounded-full border border-noir/20 transition hover:bg-noir hover:text-pearl" aria-label="Anterior">←</button>
+      <button @click="go(1)" class="grid h-14 w-14 place-items-center rounded-full border border-noir/20 transition hover:bg-noir hover:text-pearl" aria-label="Próximo">→</button>
+    </div>
+  </div>
+  <div x-ref="row" class="noscroll mt-14 flex snap-x snap-mandatory scroll-px-6 gap-6 overflow-x-auto px-6 pb-4 lg:scroll-px-10 lg:px-10">
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">i.</p>
+      <h3 class="mt-1 font-serif text-3xl">Lentes de contato dental</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Lâminas ultrafinas de porcelana que corrigem cor, forma e pequenos desalinhamentos com mínimo desgaste.</p>
+    </article>
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">ii.</p>
+      <h3 class="mt-1 font-serif text-3xl">Design digital do sorriso</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Fotografias, vídeo e escaneamento 3D para planejar e visualizar o resultado antes de qualquer procedimento.</p>
+    </article>
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">iii.</p>
+      <h3 class="mt-1 font-serif text-3xl">Clareamento</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Protocolos combinados de consultório e caseiro, ajustados para um branco luminoso e natural.</p>
+    </article>
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">iv.</p>
+      <h3 class="mt-1 font-serif text-3xl">Gengivoplastia</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Recontorno gengival para equilibrar o sorriso gengival e revelar a proporção ideal dos dentes.</p>
+    </article>
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">v.</p>
+      <h3 class="mt-1 font-serif text-3xl">Harmonização orofacial</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Procedimentos sutis que complementam o sorriso e respeitam a identidade de cada rosto.</p>
+    </article>
+    <article class="group w-[78vw] shrink-0 snap-start sm:w-[420px]">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[4/5] w-full object-cover transition duration-[1.4s] group-hover:scale-105"></div>
+      <p class="mt-6 font-serif text-sm italic text-dchamp">vi.</p>
+      <h3 class="mt-1 font-serif text-3xl">Alinhadores estéticos</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-taupe">Correção discreta do alinhamento como etapa prévia às lentes, para resultados mais conservadores.</p>
+    </article>
+    <div class="w-2 shrink-0"></div>
+  </div>
+</section>
+
+<!-- ========= ESCALA DE COR ========= -->
+<section id="cor" class="bg-noir py-28 text-pearl lg:py-36"
+  x-data="{ s:2, tons:[
+    {n:'BL1', h:'#FBFAF5', d:'O branco mais intenso da escala. Indicado com cautela, para quem busca máximo brilho e tem pele e lábios que equilibram o contraste.'},
+    {n:'BL2', h:'#F6F2E8', d:'Branco luminoso, muito procurado em lentes. Clareia o rosto sem parecer artificial na maioria dos tons de pele.'},
+    {n:'A1',  h:'#F0E7D4', d:'Nossa escolha mais frequente: um branco natural com leve calor, que conversa com a cor da gengiva e da pele.'},
+    {n:'A2',  h:'#E8DABE', d:'Tom natural médio. Ideal para quem deseja um resultado discreto ou para harmonizar com dentes vizinhos.'},
+    {n:'A3',  h:'#DCC8A3', d:'Tom mais quente e amarelado, comum em dentes naturais. Ponto de partida frequente antes do clareamento.'},
+    {n:'B1',  h:'#F2EBDC', d:'Branco levemente acinzentado e frio, que combina com peles claras de subtom rosado.'}
+  ] }">
+  <div class="mx-auto grid max-w-[1400px] items-center gap-16 px-6 lg:grid-cols-2 lg:px-10">
+    <div class="glide">
+      <p class="over text-champ">Escala de cor</p>
+      <h2 class="mt-5 font-serif text-5xl leading-tight lg:text-6xl">Qual é o <em class="text-champ">seu</em> branco?</h2>
+      <p class="mt-6 max-w-md text-[16px] leading-relaxed text-pearl/60">Não existe um branco ideal para todos. Toque nos tons e veja como cada um muda a leitura do sorriso. Na consulta, escolhemos juntos o que harmoniza com sua pele.</p>
+
+      <div class="mt-12 flex flex-wrap gap-3">
+        <template x-for="(t,k) in tons" :key="k">
+          <button @click="s=k" :class="s===k ? 'border-champ -translate-y-2' : 'border-pearl/10 hover:border-pearl/40'" class="flex flex-col items-center gap-3 border px-3 pb-3 pt-4 transition duration-500">
+            <span class="h-14 w-9 rounded-b-[45%] rounded-t-md shadow-inner" :style="'background:'+t.h"></span>
+            <span class="over !tracking-[.15em]" x-text="t.n"></span>
+          </button>
+        </template>
+      </div>
+      <p class="mt-10 max-w-md border-l border-champ/40 pl-5 font-serif text-xl italic leading-relaxed text-pearl/85" x-text="tons[s].d"></p>
+    </div>
+
+    <div class="glide relative flex justify-center">
+      <div class="absolute inset-10 rounded-full bg-champ/10 blur-3xl"></div>
+      <svg class="relative w-full max-w-md" viewBox="0 0 400 260">
+        <defs>
+          <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M30 90 Q200 10 370 90 Q360 210 200 235 Q40 210 30 90Z" fill="#7A2E33"/>
+        <path d="M44 96 Q200 30 356 96 L350 120 Q200 70 50 120Z" fill="#C46A6E" opacity=".9"/>
+        <g :style="'fill:'+tons[s].h" style="transition:fill .7s">
+          <rect x="62"  y="104" width="38" height="58" rx="14"/>
+          <rect x="102" y="96"  width="44" height="72" rx="16"/>
+          <rect x="148" y="90"  width="50" height="86" rx="18"/>
+          <rect x="202" y="90"  width="50" height="86" rx="18"/>
+          <rect x="254" y="96"  width="44" height="72" rx="16"/>
+          <rect x="300" y="104" width="38" height="58" rx="14"/>
+        </g>
+        <g fill="url(#gloss)">
+          <rect x="148" y="90" width="50" height="86" rx="18"/><rect x="202" y="90" width="50" height="86" rx="18"/>
+          <rect x="102" y="96" width="44" height="72" rx="16"/><rect x="254" y="96" width="44" height="72" rx="16"/>
+        </g>
+        <path d="M30 90 Q200 10 370 90 Q340 84 200 82 Q60 84 30 90Z" fill="#9C4248"/>
+        <path d="M40 170 Q200 250 360 170 Q360 205 200 238 Q40 205 40 170Z" fill="#9C4248"/>
+      </svg>
+      <p class="absolute bottom-0 right-4 font-serif text-8xl italic text-pearl/10" x-text="tons[s].n"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= MÉTODO ========= -->
+<section id="metodo" class="mx-auto max-w-[1400px] px-6 py-28 lg:px-10 lg:py-40">
+  <div class="glide mb-20 max-w-2xl">
+    <p class="over text-dchamp">Método Lumière</p>
+    <h2 class="mt-5 font-serif text-5xl leading-tight lg:text-7xl">Quatro tempos, <em>nenhuma pressa</em></h2>
+  </div>
+  <div class="space-y-20 lg:space-y-28">
+    <div class="glide grid items-center gap-10 lg:grid-cols-12">
+      <img src="https://images.unsplash.com/photo-1667133295315-820bb6481730?auto=format&fit=crop&w=1200&q=80" alt="" class="aspect-[16/10] w-full object-cover lg:col-span-7">
+      <div class="lg:col-span-4 lg:col-start-9">
+        <p class="font-serif text-7xl italic text-champ">01</p>
+        <h3 class="mt-4 font-serif text-3xl">Escuta e análise facial</h3>
+        <p class="mt-4 text-[16px] leading-relaxed text-taupe">Uma conversa longa sobre o que incomoda e o que você deseja, seguida de fotografias e análise da proporção do rosto.</p>
+      </div>
+    </div>
+    <div class="glide grid items-center gap-10 lg:grid-cols-12">
+      <div class="order-2 lg:order-1 lg:col-span-4">
+        <p class="font-serif text-7xl italic text-champ">02</p>
+        <h3 class="mt-4 font-serif text-3xl">Planejamento digital</h3>
+        <p class="mt-4 text-[16px] leading-relaxed text-taupe">Escaneamento intraoral e desenho do novo sorriso no software, com simulação no seu próprio rosto.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="" class="order-1 aspect-[16/10] w-full object-cover lg:order-2 lg:col-span-7 lg:col-start-6">
+    </div>
+    <div class="glide grid gap-10 border-t border-noir/10 pt-16 sm:grid-cols-2 lg:pt-20">
+      <div>
+        <p class="font-serif text-7xl italic text-champ">03</p>
+        <h3 class="mt-4 font-serif text-3xl">Ensaio do sorriso</h3>
+        <p class="mt-4 max-w-md text-[16px] leading-relaxed text-taupe">Um mock-up provisório aplicado sobre os seus dentes para você ver, sentir e aprovar o resultado antes de qualquer etapa definitiva.</p>
+      </div>
+      <div>
+        <p class="font-serif text-7xl italic text-champ">04</p>
+        <h3 class="mt-4 font-serif text-3xl">Execução e cuidado</h3>
+        <p class="mt-4 max-w-md text-[16px] leading-relaxed text-taupe">Peças confeccionadas por ceramista parceiro, cimentação cuidadosa e consultas de manutenção ao longo dos anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FUNDADORA ========= -->
+<section class="bg-nude">
+  <div class="mx-auto grid max-w-[1400px] lg:grid-cols-2">
+    <img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?auto=format&fit=crop&w=1200&q=80" alt="Dra. Isabela Fontaine" class="h-full min-h-[480px] w-full object-cover">
+    <div class="glide flex flex-col justify-center px-6 py-20 lg:px-20">
+      <p class="over text-dchamp">Fundadora</p>
+      <p class="mt-8 font-serif text-3xl italic leading-snug lg:text-4xl">“Meu trabalho termina quando o paciente se olha no espelho e se reconhece, só que mais confiante.”</p>
+      <p class="mt-10 font-serif text-2xl">Dra. Isabela Fontaine</p>
+      <p class="mt-2 text-[14px] text-taupe">Especialista em Dentística · Mestre em Odontologia Estética · CRO-SP 00000</p>
+      <div class="mt-10 grid grid-cols-2 gap-6 border-t border-noir/10 pt-8 text-[14px] text-taupe">
+        <p>☕ Sala de espera privativa</p><p>🎧 Fones e mantas no atendimento</p><p>🌿 Aromaterapia</p><p>🚗 Valet na porta</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONSULTA ========= -->
+<section id="consulta" class="bg-noir py-28 text-pearl lg:py-36">
+  <div class="mx-auto grid max-w-[1400px] gap-16 px-6 lg:grid-cols-12 lg:px-10">
+    <div class="glide lg:col-span-5">
+      <p class="over text-champ">Consulta de avaliação</p>
+      <h2 class="mt-5 font-serif text-5xl leading-tight lg:text-6xl">Comece pela <em class="text-champ">conversa</em>.</h2>
+      <p class="mt-6 max-w-md text-[16px] leading-relaxed text-pearl/60">A consulta inicial dura cerca de uma hora e inclui análise facial, fotografias e a explicação detalhada das possibilidades para o seu caso.</p>
+      <div class="mt-12 space-y-3 text-[15px] text-pearl/75">
+        <p>Alameda Lorena, 0000 — Jardins, São Paulo</p>
+        <p>+55 11 3000-0000</p>
+        <p>atendimento@lumiereestetica.com.br</p>
+      </div>
+    </div>
+    <form x-data="{ ok:false, via:'WhatsApp', interesse:[] }" @submit.prevent="ok=true" class="glide lg:col-span-6 lg:col-start-7">
+      <div x-show="!ok" class="space-y-6">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <input required class="uline" placeholder="Nome completo">
+          <input required class="uline" placeholder="Telefone">
+        </div>
+        <input type="email" class="uline" placeholder="E-mail">
+        <div>
+          <p class="over mb-4 text-pearl/50">Interesse</p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="t in ['Lentes','Facetas','Clareamento','Gengiva','Harmonização','Ainda não sei']" :key="t">
+              <button type="button" @click="interesse.includes(t) ? interesse=interesse.filter(x=>x!==t) : interesse.push(t)" :class="interesse.includes(t) ? 'border-champ bg-champ text-noir' : 'border-pearl/20 text-pearl/70 hover:border-champ'" class="border px-4 py-2 text-[13px] transition" x-text="t"></button>
+            </template>
+          </div>
+        </div>
+        <div>
+          <p class="over mb-4 text-pearl/50">Prefiro contato por</p>
+          <div class="flex gap-6 text-[15px]">
+            <template x-for="v in ['WhatsApp','Ligação','E-mail']" :key="v">
+              <label class="flex cursor-pointer items-center gap-2"><input type="radio" name="via" :value="v" x-model="via" class="accent-[#D9C3A5]"><span x-text="v"></span></label>
+            </template>
+          </div>
+        </div>
+        <button class="group mt-4 flex w-full items-center justify-between border border-champ px-7 py-5 text-champ transition hover:bg-champ hover:text-noir">
+          <span class="over">Solicitar avaliação</span><span class="text-xl transition group-hover:translate-x-1">→</span>
+        </button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="border-t border-champ/30 pt-12">
+        <p class="font-serif text-5xl italic text-champ">Merci.</p>
+        <p class="mt-5 text-[16px] text-pearl/70">Nossa concierge entrará em contato por <span class="text-pearl" x-text="via"></span> para encontrar o melhor horário.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="border-t border-pearl/10 bg-noir text-pearl/45">
+  <div class="mx-auto flex max-w-[1400px] flex-col items-center gap-4 px-6 py-12 text-center text-[12px] lg:px-10">
+    <p class="font-serif text-3xl italic text-pearl">Lumière</p>
+    <p>© 2026 Lumière Estética Dental · Responsável técnica: Dra. Isabela Fontaine — CRO-SP 00000 · Clínica CRO-SP 0000</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.glide').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

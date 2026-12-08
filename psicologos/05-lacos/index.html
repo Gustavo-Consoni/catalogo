@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laços — Terapia de Casal e Família</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..600&family=Work+Sans:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8F2;
+  --color-terra: #C2603F;
+  --color-terra2:#A44E31;
+  --color-rose:  #F3D9CF;
+  --color-rose2: #FBEAE3;
+  --color-cocoa: #3A2620;
+  --color-olive: #7D8B5A;
+  --color-taupe: #8A7369;
+
+  --font-serif: Literata, Georgia, serif;
+  --font-sans:  "Work Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#FFF8F2;color:#3A2620}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  [x-cloak]{display:none!important}
+}
+
+@layer components {
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#C2603F}
+  .kicker::before{content:"";width:1.6rem;height:2px;background:currentColor;border-radius:2px}
+  .inp{width:100%;border-radius:1rem;border:1.5px solid rgb(58 38 32 / .14);background:#fff;padding:.85rem 1rem;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#C2603F}
+  .tap{color:#C2603F;font-style:italic;text-decoration:underline dashed 2px;text-underline-offset:6px;cursor:pointer;transition:color .2s;border-radius:.3rem;outline:none}
+  .tap:hover,.tap:focus-visible{color:#A44E31;background:rgb(194 96 63 / .08)}
+  .arch{border-radius:999px 999px 2rem 2rem}
+}
+
+.flip{perspective:1200px}
+.flip-in{transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.sway{animation:sway 7s ease-in-out infinite;transform-origin:bottom center}
+</style>
+<script>
+function lacos(){
+  return {
+    menu:false, scrolled:false,
+    // para quem
+    aba:0,
+    abas:[
+      {t:'Casais',img:'1474552226712-ac0f0961a954',h:'Para casais que querem voltar a conversar',p:'Discussões que se repetem, distância, crises de confiança, decisões importantes como morar junto, ter filhos ou se separar com cuidado.',l:['Comunicação e conflitos','Crises de confiança','Transições do casal','Separação consciente']},
+      {t:'Famílias',img:'1581579186913-45ac3e6efe93',h:'Para famílias que vivem um momento difícil',p:'Mudanças, perdas, doenças, recasamentos ou conflitos entre gerações. Olhamos para a família como um todo, e não para um único culpado.',l:['Luto e adoecimento','Famílias recasadas','Conflitos entre gerações','Mudanças e mudanças de país']},
+      {t:'Pais e mães',img:'1543342384-1f1350e27861',h:'Para pais e mães que se sentem sem rumo',p:'Orientação parental para quem está exausto, em dúvida sobre limites ou vivendo a chegada de um filho, com ou sem parceria.',l:['Chegada de um bebê','Limites e rotina','Coparentalidade após separação','Filhos com diagnóstico']},
+      {t:'Adolescentes',img:'1529156069898-49953e39b3ac',h:'Para adolescentes e suas famílias',p:'Um espaço próprio para o adolescente e encontros com a família quando fizer sentido, para reconstruir pontes de diálogo em casa.',l:['Isolamento e irritabilidade','Escola e escolhas','Relação com as telas','Conversas difíceis em casa']}
+    ],
+    // roda
+    emo:0, nu:0, sit:0, nec:0, copiado:false,
+    emocoes:[
+      {n:'Alegria',c:'#E9A93B',s:['contente','grato','aliviado','animado']},
+      {n:'Tristeza',c:'#7A9CC6',s:['desanimado','sozinho','decepcionado','com saudade']},
+      {n:'Raiva',c:'#C2603F',s:['irritado','frustrado','ressentido','injustiçado']},
+      {n:'Medo',c:'#8E7CC3',s:['inseguro','ansioso','preocupado','vulnerável']},
+      {n:'Vergonha',c:'#C98AA0',s:['constrangido','exposto','inadequado','culpado']},
+      {n:'Surpresa',c:'#7D8B5A',s:['confuso','espantado','curioso','desorientado']}
+    ],
+    situacoes:['não conversamos sobre o nosso dia','as decisões são tomadas sem mim','discutimos na frente das crianças','você chega tarde sem avisar','sinto que não sou ouvido até o fim','você lembra de algo que eu fiz'],
+    necessidades:['mais tempo juntos','ser incluído nas decisões','mais carinho no dia a dia','combinados mais claros','ser escutado sem interrupção','saber que você está comigo'],
+    seg(i,r1,r2){
+      const a0=(i*60-90-29)*Math.PI/180, a1=(i*60-90+29)*Math.PI/180, cx=150, cy=150;
+      const p=(r,a)=>[(cx+r*Math.cos(a)).toFixed(2),(cy+r*Math.sin(a)).toFixed(2)];
+      const [x0,y0]=p(r2,a0),[x1,y1]=p(r2,a1),[x2,y2]=p(r1,a1),[x3,y3]=p(r1,a0);
+      return `M${x0} ${y0} A${r2} ${r2} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r1} ${r1} 0 0 0 ${x3} ${y3}Z`;
+    },
+    lbl(i,r){ const a=(i*60-90)*Math.PI/180; return {x:150+r*Math.cos(a),y:150+r*Math.sin(a)} },
+    pick(i){ this.emo=i; this.nu=0; this.copiado=false },
+    get frase(){ return 'Eu me sinto '+this.emocoes[this.emo].s[this.nu]+' quando '+this.situacoes[this.sit]+', e preciso de '+this.necessidades[this.nec]+'.' },
+    async copiar(){ try{ await navigator.clipboard.writeText(this.frase) }catch(e){} this.copiado=true; setTimeout(()=>this.copiado=false,2200) },
+    // mitos
+    virados:[],
+    vira(i){ this.virados.includes(i)?this.virados=this.virados.filter(x=>x!==i):this.virados.push(i) },
+    // form
+    form:{nome:'',tel:'',quem:'Casal',formato:'Presencial',msg:''}, ok:false
+  }
+}
+</script>
+</head>
+<body x-data="lacos()" @scroll.window="scrolled=scrollY>30" class="font-sans antialiased">
+
+<!-- NAV -->
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="scrolled?'bg-cream/90 shadow-[0_1px_0_rgb(58_38_32/.08)] backdrop-blur-md':''">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="#" class="flex items-center gap-2">
+      <svg viewBox="0 0 48 32" class="h-7 w-11"><circle cx="17" cy="16" r="12" fill="none" stroke="#C2603F" stroke-width="3.2"/><circle cx="31" cy="16" r="12" fill="none" stroke="#3A2620" stroke-width="3.2"/></svg>
+      <span class="font-serif text-2xl font-semibold tracking-tight">Laços</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[.95rem] lg:flex">
+      <a href="#para-quem" class="hover:text-terra">Para quem</a>
+      <a href="#emocoes" class="hover:text-terra">Roda das emoções</a>
+      <a href="#mitos" class="hover:text-terra">Mitos e verdades</a>
+      <a href="#equipe" class="hover:text-terra">Equipe</a>
+      <a href="#faq" class="hover:text-terra">Dúvidas</a>
+    </nav>
+    <a href="#contato" class="hidden rounded-full bg-terra px-6 py-2.5 text-sm font-semibold text-cream transition hover:bg-terra2 lg:inline-flex">Marcar conversa</a>
+    <button @click="menu=!menu" class="lg:hidden" aria-label="Menu"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+  <div x-cloak x-show="menu" x-collapse class="bg-cream lg:hidden">
+    <nav class="flex flex-col px-5 pb-5 text-lg" @click="menu=false">
+      <a href="#para-quem" class="py-2">Para quem</a><a href="#emocoes" class="py-2">Roda das emoções</a><a href="#mitos" class="py-2">Mitos e verdades</a><a href="#equipe" class="py-2">Equipe</a><a href="#faq" class="py-2">Dúvidas</a>
+      <a href="#contato" class="mt-3 rounded-full bg-terra py-3 text-center font-semibold text-cream">Marcar conversa</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
+  <div class="absolute top-0 right-0 h-full w-1/2 bg-rose2 [clip-path:ellipse(80%_70%_at_100%_30%)]"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+    <div class="reveal">
+      <span class="kicker">Terapia de casal e família</span>
+      <h1 class="mt-6 font-serif text-[clamp(2.6rem,6vw,4.9rem)] leading-[1.04] font-light tracking-tight">Quando a conversa trava, a gente ajuda a <em class="font-normal text-terra">reabrir</em>.</h1>
+      <p class="mt-7 max-w-lg text-lg leading-relaxed text-taupe">Um espaço neutro e acolhedor para casais e famílias entenderem o que está acontecendo entre eles e encontrarem novos jeitos de se relacionar.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#contato" class="rounded-full bg-terra px-7 py-4 font-semibold text-cream transition hover:bg-terra2">Marcar primeira conversa</a>
+        <a href="#emocoes" class="rounded-full border-2 border-cocoa/15 px-7 py-4 font-semibold transition hover:border-terra hover:text-terra">Experimentar a roda das emoções</a>
+      </div>
+      <div class="mt-12 flex items-center gap-4 text-sm text-taupe">
+        <span class="flex -space-x-2"><span class="h-9 w-9 rounded-full border-2 border-cream bg-terra"></span><span class="h-9 w-9 rounded-full border-2 border-cream bg-olive"></span><span class="h-9 w-9 rounded-full border-2 border-cream bg-cocoa"></span></span>
+        Presencial em Belo Horizonte e online · sessões conjuntas e individuais
+      </div>
+    </div>
+    <div class="reveal relative mx-auto w-full max-w-md lg:max-w-none" style="transition-delay:.15s">
+      <div class="arch relative ml-auto aspect-[4/5] w-[82%] overflow-hidden shadow-2xl shadow-cocoa/15">
+        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=1000&q=80&auto=format&fit=crop" alt="Casal abraçado ao pôr do sol" class="h-full w-full object-cover">
+      </div>
+      <div class="absolute bottom-0 left-0 aspect-square w-[44%] overflow-hidden rounded-full border-[6px] border-cream shadow-xl">
+        <img src="https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?w=600&q=80&auto=format&fit=crop" alt="Família caminhando na praia" class="h-full w-full object-cover">
+      </div>
+      <svg class="sway absolute top-6 left-4 h-20 w-20 text-olive" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 60V22"/><path d="M32 40c-10 0-16-6-17-15 9 0 16 5 17 15Zm0-8c8-1 14-7 14-16-8 1-14 6-14 16Z" fill="currentColor" fill-opacity=".18"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-8">
+      <div class="max-w-xl"><span class="kicker">Para quem</span><h2 class="mt-5 font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">Cada vínculo pede um <em>jeito de cuidar</em>.</h2></div>
+      <div class="flex flex-wrap gap-1 rounded-3xl bg-rose2 p-1.5 sm:rounded-full">
+        <template x-for="(a,i) in abas"><button @click="aba=i" class="rounded-full px-5 py-2.5 text-sm font-semibold transition" :class="aba===i?'bg-cocoa text-cream':'text-cocoa/70 hover:text-cocoa'" x-text="a.t"></button></template>
+      </div>
+    </div>
+    <div class="reveal mt-12 grid overflow-hidden rounded-[2rem] bg-white lg:grid-cols-2">
+      <div class="relative h-72 overflow-hidden lg:h-auto lg:min-h-[28rem]">
+        <template x-for="(a,i) in abas" :key="i">
+          <img x-show="aba===i" x-transition:enter="transition duration-700" x-transition:enter-start="opacity-0 scale-105" x-transition:leave="transition duration-300" x-transition:leave-end="opacity-0" :src="'https://images.unsplash.com/photo-'+a.img+'?w=1000&q=80&auto=format&fit=crop'" :alt="a.t" class="absolute inset-0 h-full w-full object-cover">
+        </template>
+      </div>
+      <div class="p-8 sm:p-12">
+        <template x-for="(a,i) in abas" :key="i">
+          <div x-show="aba===i" x-transition:enter="transition duration-500 delay-100" x-transition:enter-start="opacity-0 translate-y-3">
+            <h3 class="font-serif text-3xl leading-tight" x-text="a.h"></h3>
+            <p class="mt-5 leading-relaxed text-taupe" x-text="a.p"></p>
+            <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+              <template x-for="it in a.l"><li class="flex items-center gap-3 rounded-2xl bg-rose2 px-4 py-3 text-sm font-medium"><span class="h-2 w-2 shrink-0 rounded-full bg-terra"></span><span x-text="it"></span></li></template>
+            </ul>
+            <a href="#contato" @click="form.quem=['Casal','Família','Pai ou mãe','Adolescente'][i]" class="mt-9 inline-flex items-center gap-2 font-semibold text-terra hover:gap-3 transition-all">Quero conversar sobre isso <span>→</span></a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODA DAS EMOÇÕES -->
+<section id="emocoes" class="bg-cocoa py-24 text-cream lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <span class="kicker !text-rose">Ferramenta</span>
+      <h2 class="mt-5 font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">Roda das emoções: dê nome ao que você sente.</h2>
+      <p class="mt-5 text-cream/65">Muitas brigas começam porque a gente fala do que o outro fez, e não do que sentiu. Toque em uma emoção, escolha a nuance e monte uma frase para começar uma conversa mais cuidadosa.</p>
+    </div>
+    <div class="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <div class="reveal mx-auto w-full max-w-[26rem]">
+        <svg viewBox="0 0 300 300" class="w-full overflow-visible">
+          <circle cx="150" cy="150" r="146" fill="none" stroke="rgba(255,248,242,.08)"/>
+          <g>
+            <path :d="seg(0,62,140)" :fill="emocoes[0].c" :opacity="emo===0?1:.45" @click="pick(0)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===0?'translate('+(lbl(0,6).x-150)+' '+(lbl(0,6).y-150)+')':''"/>
+            <path :d="seg(1,62,140)" :fill="emocoes[1].c" :opacity="emo===1?1:.45" @click="pick(1)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===1?'translate('+(lbl(1,6).x-150)+' '+(lbl(1,6).y-150)+')':''"/>
+            <path :d="seg(2,62,140)" :fill="emocoes[2].c" :opacity="emo===2?1:.45" @click="pick(2)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===2?'translate('+(lbl(2,6).x-150)+' '+(lbl(2,6).y-150)+')':''"/>
+            <path :d="seg(3,62,140)" :fill="emocoes[3].c" :opacity="emo===3?1:.45" @click="pick(3)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===3?'translate('+(lbl(3,6).x-150)+' '+(lbl(3,6).y-150)+')':''"/>
+            <path :d="seg(4,62,140)" :fill="emocoes[4].c" :opacity="emo===4?1:.45" @click="pick(4)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===4?'translate('+(lbl(4,6).x-150)+' '+(lbl(4,6).y-150)+')':''"/>
+            <path :d="seg(5,62,140)" :fill="emocoes[5].c" :opacity="emo===5?1:.45" @click="pick(5)" class="cursor-pointer transition-opacity duration-300 hover:opacity-90" :transform="emo===5?'translate('+(lbl(5,6).x-150)+' '+(lbl(5,6).y-150)+')':''"/>
+          </g>
+          <g font-family="Work Sans" font-size="13" font-weight="600" fill="#FFF8F2" text-anchor="middle" dominant-baseline="middle" class="pointer-events-none">
+            <text :x="lbl(0,101).x" :y="lbl(0,101).y">Alegria</text>
+            <text :x="lbl(1,101).x" :y="lbl(1,101).y">Tristeza</text>
+            <text :x="lbl(2,101).x" :y="lbl(2,101).y">Raiva</text>
+            <text :x="lbl(3,101).x" :y="lbl(3,101).y">Medo</text>
+            <text :x="lbl(4,101).x" :y="lbl(4,101).y">Vergonha</text>
+            <text :x="lbl(5,101).x" :y="lbl(5,101).y">Surpresa</text>
+          </g>
+          <circle cx="150" cy="150" r="54" fill="#FFF8F2"/>
+          <text x="150" y="143" text-anchor="middle" font-family="Literata" font-size="11" fill="#8A7369">eu sinto</text>
+          <text x="150" y="162" text-anchor="middle" font-family="Literata" font-style="italic" font-size="17" :fill="emocoes[emo].c" x-text="emocoes[emo].n.toLowerCase()"></text>
+        </svg>
+      </div>
+
+      <div class="reveal">
+        <p class="text-sm font-semibold tracking-widest text-cream/50 uppercase">Nuances de <span x-text="emocoes[emo].n.toLowerCase()"></span></p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <template x-for="(s,i) in emocoes[emo].s" :key="emo+'-'+i">
+            <button @click="nu=i;copiado=false" class="rounded-full border-2 px-5 py-2.5 font-medium transition" :style="nu===i?'background:'+emocoes[emo].c+';border-color:'+emocoes[emo].c:'border-color:rgba(255,248,242,.18)'" x-text="s"></button>
+          </template>
+        </div>
+
+        <div class="mt-10 rounded-[1.75rem] bg-cream p-7 text-cocoa sm:p-9">
+          <p class="text-xs font-semibold tracking-widest text-taupe uppercase">Sua frase</p>
+          <p class="mt-4 font-serif text-[clamp(1.35rem,2.4vw,1.9rem)] leading-relaxed font-light">
+            Eu me sinto <b class="font-semibold italic" :style="'color:'+emocoes[emo].c" x-text="emocoes[emo].s[nu]"></b> quando
+            <span role="button" tabindex="0" @click="sit=(sit+1)%situacoes.length;copiado=false" @keydown.enter.prevent="sit=(sit+1)%situacoes.length" class="tap" x-text="situacoes[sit]"></span>,
+            e preciso de
+            <span role="button" tabindex="0" @click="nec=(nec+1)%necessidades.length;copiado=false" @keydown.enter.prevent="nec=(nec+1)%necessidades.length" class="tap" x-text="necessidades[nec]"></span>.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <button @click="copiar()" class="rounded-full bg-cocoa px-6 py-3 text-sm font-semibold text-cream transition hover:bg-terra" x-text="copiado?'Frase copiada ✓':'Copiar frase'"></button>
+            <p class="text-sm text-taupe">Toque nas partes sublinhadas para trocar. Falar de si, e não do erro do outro, abre espaço para escuta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MITOS E VERDADES -->
+<section id="mitos" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal text-center">
+      <span class="kicker">Mitos e verdades</span>
+      <h2 class="mx-auto mt-5 max-w-2xl font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">O que é verdade sobre terapia de casal e família?</h2>
+      <p class="mt-4 text-taupe">Toque nos cartões para descobrir.</p>
+    </div>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <template x-for="(m,i) in [
+        ['Terapia de casal é só para quem está se separando.',false,'Muitos casais procuram para melhorar a comunicação, atravessar uma fase de mudança ou prevenir desgastes. E, quando a separação acontece, a terapia ajuda a fazer isso com mais cuidado.'],
+        ['Dá para começar mesmo que só um queira ir.',true,'Sim. É comum começar com uma pessoa e, aos poucos, a outra se sentir à vontade para participar. Mudar um lado da relação já movimenta o todo.'],
+        ['O terapeuta vai dizer quem tem razão.',false,'O terapeuta não é juiz. O papel dele é ajudar cada um a escutar e ser escutado, olhando para a dinâmica do casal e não para culpados.'],
+        ['Brigar faz parte de relações saudáveis.',true,'Conflito é inevitável quando duas pessoas convivem. O que faz diferença é como se briga e como se repara depois.'],
+        ['As crianças participam de todas as sessões.',false,'Na terapia familiar, quem participa de cada encontro é combinado conforme o momento. Algumas sessões são só com os adultos.'],
+        ['Sessões individuais podem fazer parte do processo.',true,'Em alguns momentos, encontros individuais ajudam cada um a organizar o que sente antes de levar para a conversa conjunta.']
+      ]">
+        <button @click="vira(i)" class="flip h-72 w-full text-left" :class="virados.includes(i)&&'on'" :aria-label="'Cartão: '+m[0]">
+          <div class="flip-in relative h-full w-full">
+            <div class="face absolute inset-0 flex flex-col justify-between rounded-[1.75rem] bg-rose2 p-7 transition-colors hover:bg-rose">
+              <span class="font-serif text-5xl leading-none text-terra/40">?</span>
+              <p class="font-serif text-2xl leading-snug" x-text="m[0]"></p>
+              <span class="text-sm font-semibold text-terra">Mito ou verdade? →</span>
+            </div>
+            <div class="face back absolute inset-0 flex flex-col rounded-[1.75rem] p-7 text-cream" :class="m[1]?'bg-olive':'bg-terra'">
+              <span class="self-start rounded-full bg-cream/20 px-4 py-1.5 text-sm font-bold tracking-widest uppercase" x-text="m[1]?'Verdade':'Mito'"></span>
+              <p class="mt-5 leading-relaxed text-cream/90" x-text="m[2]"></p>
+            </div>
+          </div>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="bg-rose2 py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl"><span class="kicker">Como funciona</span><h2 class="mt-5 font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">Um processo construído <em>com</em> vocês.</h2></div>
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal rounded-[1.75rem] bg-cream p-7"><span class="grid h-12 w-12 place-items-center rounded-full bg-terra font-serif text-xl text-cream">1</span><h3 class="mt-6 font-serif text-2xl">Primeira conversa</h3><p class="mt-3 text-sm leading-relaxed text-taupe">Encontro conjunto para ouvir cada um e entender o que trouxe vocês até aqui.</p></div>
+      <div class="reveal rounded-[1.75rem] bg-cream p-7" style="transition-delay:.08s"><span class="grid h-12 w-12 place-items-center rounded-full bg-olive font-serif text-xl text-cream">2</span><h3 class="mt-6 font-serif text-2xl">Escutas individuais</h3><p class="mt-3 text-sm leading-relaxed text-taupe">Quando faz sentido, uma sessão com cada pessoa para conhecer sua história.</p></div>
+      <div class="reveal rounded-[1.75rem] bg-cream p-7" style="transition-delay:.16s"><span class="grid h-12 w-12 place-items-center rounded-full bg-cocoa font-serif text-xl text-cream">3</span><h3 class="mt-6 font-serif text-2xl">Combinados</h3><p class="mt-3 text-sm leading-relaxed text-taupe">Definimos juntos frequência, quem participa e o que vocês desejam trabalhar.</p></div>
+      <div class="reveal rounded-[1.75rem] bg-cream p-7" style="transition-delay:.24s"><span class="grid h-12 w-12 place-items-center rounded-full bg-terra2 font-serif text-xl text-cream">4</span><h3 class="mt-6 font-serif text-2xl">Acompanhamento</h3><p class="mt-3 text-sm leading-relaxed text-taupe">Sessões quinzenais ou semanais de 60 a 80 minutos, com revisões periódicas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl"><span class="kicker">Equipe</span><h2 class="mt-5 font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">Quem vai receber vocês.</h2></div>
+    <div class="mt-14 grid gap-10 md:grid-cols-2">
+      <div class="reveal grid gap-6 sm:grid-cols-[13rem_1fr] sm:items-center">
+        <div class="arch aspect-[3/4] overflow-hidden"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&q=80&auto=format&fit=crop" alt="Paula Rezende" class="h-full w-full object-cover"></div>
+        <div>
+          <h3 class="font-serif text-3xl">Paula Rezende</h3>
+          <p class="mt-1 text-sm font-semibold text-terra">Psicóloga · CRP 04/000000</p>
+          <p class="mt-4 leading-relaxed text-taupe">Terapeuta de casal e família de base sistêmica, com formação em terapia focada nas emoções. Atende casais há doze anos.</p>
+        </div>
+      </div>
+      <div class="reveal grid gap-6 sm:grid-cols-[13rem_1fr] sm:items-center" style="transition-delay:.1s">
+        <div class="arch aspect-[3/4] overflow-hidden"><img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=600&q=80&auto=format&fit=crop" alt="André Furtado" class="h-full w-full object-cover"></div>
+        <div>
+          <h3 class="font-serif text-3xl">André Furtado</h3>
+          <p class="mt-1 text-sm font-semibold text-terra">Psicólogo · CRP 04/000000</p>
+          <p class="mt-4 leading-relaxed text-taupe">Especialista em terapia familiar e orientação parental. Acompanha famílias recasadas e adolescentes e suas famílias.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal mt-16 grid gap-4 overflow-hidden rounded-[2rem] md:grid-cols-3">
+      <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=800&q=80&auto=format&fit=crop" alt="Sala de atendimento" class="h-60 w-full rounded-[1.5rem] object-cover md:h-72">
+      <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=800&q=80&auto=format&fit=crop" alt="Conversa em consultório" class="h-60 w-full rounded-[1.5rem] object-cover md:h-72">
+      <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80&auto=format&fit=crop" alt="Sala ampla e clara" class="h-60 w-full rounded-[1.5rem] object-cover md:h-72">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-white py-24 lg:py-32" x-data="{f:0}">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+    <div class="reveal"><span class="kicker">Dúvidas</span><h2 class="mt-5 font-serif text-[clamp(2rem,4.5vw,3.4rem)] leading-tight font-light">Perguntas que chegam antes da primeira sessão.</h2></div>
+    <div class="reveal">
+      <template x-for="(q,i) in [
+        ['E se meu parceiro não quiser ir?','Você pode começar sozinho. Muitas vezes, depois de algumas sessões, a outra pessoa se sente mais segura para participar.'],
+        ['O que é dito em sessão individual é contado ao outro?','Combinamos isso logo no início, com clareza. O sigilo é um compromisso ético, e nada é revelado sem acordo prévio.'],
+        ['Quanto dura cada sessão?','Sessões de casal e família costumam durar de 60 a 80 minutos, pois envolvem mais de uma pessoa.'],
+        ['Atendem online?','Sim. Atendemos casais e famílias por vídeo, inclusive quando cada pessoa está em um lugar diferente. Ambos os psicólogos têm cadastro no e-Psi.'],
+        ['Vocês emitem recibo?','Sim, emitimos recibo para solicitação de reembolso junto ao plano de saúde, quando ele oferece essa opção.']
+      ]">
+        <div class="border-b border-cocoa/10">
+          <button @click="f=f===i?-1:i" class="flex w-full items-center justify-between gap-6 py-6 text-left"><span class="font-serif text-xl" x-text="q[0]"></span><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-terra/30 text-terra transition" :class="f===i&&'rotate-45 bg-terra text-cream border-terra'">+</span></button>
+          <div x-show="f===i" x-collapse><p class="pb-6 leading-relaxed text-taupe" x-text="q[1]"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <div class="grid overflow-hidden rounded-[2.25rem] bg-terra lg:grid-cols-[.9fr_1.1fr]">
+      <div class="reveal p-8 text-cream sm:p-12">
+        <span class="kicker !text-rose">Contato</span>
+        <h2 class="mt-5 font-serif text-[clamp(2.2rem,4.8vw,3.8rem)] leading-[1.05] font-light">O primeiro passo pode ser de um só.</h2>
+        <p class="mt-5 max-w-sm text-cream/80">Conte quem vai participar e retornamos para combinar um horário que funcione para todos.</p>
+        <div class="mt-10 space-y-2 text-cream/85">
+          <p>Rua Paraíba, 0000 — Savassi, Belo Horizonte/MG</p>
+          <p>(XX) 3000-0000 · WhatsApp (XX) 90000-0000</p>
+        </div>
+      </div>
+      <form @submit.prevent="ok=true" class="reveal m-3 rounded-[1.75rem] bg-cream p-7 sm:m-4 sm:p-10">
+        <div x-show="!ok" class="space-y-5">
+          <div>
+            <span class="mb-2 block text-sm font-semibold">Quem vai participar?</span>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="q in ['Casal','Família','Pai ou mãe','Adolescente','Só eu, por enquanto']"><button type="button" @click="form.quem=q" class="rounded-full border-2 px-4 py-2 text-sm font-medium transition" :class="form.quem===q?'border-cocoa bg-cocoa text-cream':'border-cocoa/12 hover:border-cocoa/40'" x-text="q"></button></template>
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <input required x-model="form.nome" class="inp" placeholder="Seu nome">
+            <input required x-model="form.tel" class="inp" placeholder="WhatsApp">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <template x-for="f in ['Presencial','Online']"><button type="button" @click="form.formato=f" class="rounded-2xl border-2 py-3 text-sm font-semibold transition" :class="form.formato===f?'border-terra bg-terra/10 text-terra':'border-cocoa/12'" x-text="f"></button></template>
+          </div>
+          <textarea x-model="form.msg" rows="3" class="inp resize-none" placeholder="Se quiser, conte um pouco sobre o momento de vocês"></textarea>
+          <label class="flex items-start gap-3 text-sm text-taupe"><input required type="checkbox" class="mt-1 accent-[#C2603F]">Autorizo o contato e o uso dos meus dados conforme a LGPD.</label>
+          <button class="w-full rounded-full bg-cocoa py-4 font-semibold text-cream transition hover:bg-terra2">Solicitar primeira conversa</button>
+        </div>
+        <div x-cloak x-show="ok" x-transition class="py-14 text-center">
+          <svg viewBox="0 0 48 32" class="mx-auto h-12 w-20"><circle cx="17" cy="16" r="12" fill="none" stroke="#C2603F" stroke-width="3.2"/><circle cx="31" cy="16" r="12" fill="none" stroke="#3A2620" stroke-width="3.2"/></svg>
+          <h3 class="mt-6 font-serif text-3xl">Obrigado, <span x-text="form.nome.split(' ')[0]"></span>.</h3>
+          <p class="mx-auto mt-3 max-w-sm text-taupe">Vamos chamar você no WhatsApp para combinar a primeira conversa (<span x-text="form.quem.toLowerCase()"></span>, <span x-text="form.formato.toLowerCase()"></span>).</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-cocoa text-cream/55">
+  <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <p class="font-serif text-2xl text-cream">Laços</p>
+      <p class="text-sm">© 2026 Laços Terapia de Casal e Família · Responsável técnica: Paula Rezende — CRP 04/000000</p>
+    </div>
+    <p class="mt-8 border-t border-cream/10 pt-6 text-xs leading-relaxed text-cream/40">Este site não é um serviço de emergência. Em situação de crise ou violência, ligue 188 (CVV), 190 (Polícia), 180 (Central de Atendimento à Mulher) ou 192 (SAMU).</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OdontoVita — Implantes e Reabilitação Oral</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-royal: #1D5FD1;
+  --color-droyal:#174BA6;
+  --color-navy:  #0F2147;
+  --color-cloud: #EEF3FB;
+  --color-amber: #F2A541;
+  --color-slate2:#56637A;
+  --color-okgreen:#1F9D6B;
+
+  --font-sans: Lexend, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:6rem;transition:font-size .25s}
+  body{background:#fff}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .chip{display:inline-flex;align-items:center;gap:.5rem;border-radius:.6rem;background:#EEF3FB;color:#1D5FD1;padding:.4rem .8rem;font-size:.82rem;font-weight:600}
+  .up{opacity:0;transform:translateY(24px);transition:all .8s ease}
+  .up.in{opacity:1;transform:none}
+  .inp{width:100%;border-radius:.8rem;border:2px solid #D9E2F1;background:#fff;padding:.95rem 1rem;font-size:1rem;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#1D5FD1}
+  .opt{border:2px solid #D9E2F1;border-radius:1rem;padding:1.1rem 1.2rem;text-align:left;transition:all .2s;background:#fff}
+  .opt:hover{border-color:#1D5FD1;background:#F6F9FE}
+}
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans text-navy antialiased selection:bg-royal selection:text-white">
+
+<!-- ========= BARRA DE ACESSIBILIDADE ========= -->
+<div class="bg-navy text-white" x-data="{ fs:16, set(v){ this.fs=Math.min(Math.max(v,14),22); document.documentElement.style.fontSize=this.fs+'px' } }">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-[.8rem]">
+    <p class="hidden text-white/70 sm:block">Responsável técnico: Dr. Marcelo Antunes · CRO-PR 00000</p>
+    <div class="flex items-center gap-2">
+      <span class="text-white/60">Tamanho do texto:</span>
+      <button @click="set(fs-2)" class="grid h-8 w-8 place-items-center rounded-md bg-white/10 font-bold hover:bg-white/20" aria-label="Diminuir texto">A−</button>
+      <button @click="set(16)" class="grid h-8 w-8 place-items-center rounded-md bg-white/10 font-bold hover:bg-white/20" aria-label="Texto padrão">A</button>
+      <button @click="set(fs+2)" class="grid h-8 w-8 place-items-center rounded-md bg-amber font-bold text-navy hover:brightness-110" aria-label="Aumentar texto">A+</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========= HEADER ========= -->
+<header x-data="{ open:false }" class="sticky top-0 z-50 border-b border-navy/8 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-11 w-11 place-items-center rounded-xl bg-royal text-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M8 3h8v5H8z"/><path d="M10 8v13M14 8v13M8.5 12h7M8.5 16h7"/></svg>
+      </span>
+      <span class="leading-tight"><span class="block text-xl font-bold">OdontoVita</span><span class="block text-[.75rem] text-slate2">Implantes e Reabilitação</span></span>
+    </a>
+    <nav class="hidden items-center gap-7 text-[.95rem] text-slate2 lg:flex">
+      <a href="#quiz" class="hover:text-royal">Qual tratamento?</a>
+      <a href="#comparar" class="hover:text-royal">Comparativo</a>
+      <a href="#etapas" class="hover:text-royal">Etapas</a>
+      <a href="#duvidas" class="hover:text-royal">Dúvidas</a>
+    </nav>
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href="tel:+554130000000" class="text-right leading-tight"><span class="block text-[.75rem] text-slate2">Ligue agora</span><span class="block text-lg font-bold text-royal">(41) 3000-0000</span></a>
+      <a href="#avaliacao" class="rounded-xl bg-royal px-5 py-3 font-semibold text-white hover:bg-droyal">Agendar avaliação</a>
+    </div>
+    <button @click="open=!open" class="rounded-xl bg-cloud px-4 py-2.5 font-semibold text-royal lg:hidden" x-text="open ? 'Fechar' : 'Menu'"></button>
+  </div>
+  <nav x-cloak x-show="open" x-collapse class="border-t border-navy/8 lg:hidden">
+    <div class="grid gap-1 p-4 text-lg">
+      <a @click="open=false" href="#quiz" class="rounded-xl px-4 py-3 hover:bg-cloud">Qual tratamento?</a>
+      <a @click="open=false" href="#comparar" class="rounded-xl px-4 py-3 hover:bg-cloud">Comparativo</a>
+      <a @click="open=false" href="#etapas" class="rounded-xl px-4 py-3 hover:bg-cloud">Etapas</a>
+      <a @click="open=false" href="#duvidas" class="rounded-xl px-4 py-3 hover:bg-cloud">Dúvidas</a>
+      <a href="tel:+554130000000" class="mt-2 rounded-xl bg-cloud px-4 py-3 text-center font-bold text-royal">📞 (41) 3000-0000</a>
+      <a @click="open=false" href="#avaliacao" class="rounded-xl bg-royal px-4 py-3 text-center font-semibold text-white">Agendar avaliação</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="bg-cloud">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-6">
+      <span class="chip bg-white">✔ Especialistas em implantes há 18 anos</span>
+      <h1 class="mt-6 text-[2.6rem] font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+        Volte a comer, sorrir e conversar com <span class="text-royal">segurança</span>.
+      </h1>
+      <p class="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-slate2">
+        Implantes dentários e próteses fixas para quem perdeu um, vários ou todos os dentes.
+        Explicamos cada etapa com calma, em uma linguagem que você entende.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#avaliacao" class="rounded-xl bg-royal px-7 py-4 text-[1.05rem] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(29,95,209,.7)] hover:bg-droyal">Agendar avaliação</a>
+        <a href="#quiz" class="rounded-xl border-2 border-royal/25 bg-white px-7 py-4 text-[1.05rem] font-semibold text-royal hover:border-royal">Descobrir meu tratamento</a>
+      </div>
+      <ul class="mt-10 grid max-w-xl gap-3 text-[1rem] sm:grid-cols-2">
+        <li class="flex items-center gap-3"><span class="grid h-7 w-7 place-items-center rounded-full bg-okgreen text-sm text-white">✓</span>Tomografia na própria clínica</li>
+        <li class="flex items-center gap-3"><span class="grid h-7 w-7 place-items-center rounded-full bg-okgreen text-sm text-white">✓</span>Cirurgia guiada por computador</li>
+        <li class="flex items-center gap-3"><span class="grid h-7 w-7 place-items-center rounded-full bg-okgreen text-sm text-white">✓</span>Sedação para mais conforto</li>
+        <li class="flex items-center gap-3"><span class="grid h-7 w-7 place-items-center rounded-full bg-okgreen text-sm text-white">✓</span>Acesso sem escadas</li>
+      </ul>
+    </div>
+    <div class="relative lg:col-span-6">
+      <img src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=1200&q=80" alt="Dentista com lupas de aumento" class="aspect-[5/4] w-full rounded-3xl object-cover">
+      <div class="absolute -bottom-6 left-6 right-6 grid grid-cols-3 divide-x divide-navy/10 rounded-2xl bg-white p-5 text-center shadow-[0_20px_50px_-20px_rgba(15,33,71,.35)] sm:left-auto sm:w-[26rem]">
+        <div><p class="text-2xl font-bold text-royal">18</p><p class="text-[.75rem] text-slate2">anos de clínica</p></div>
+        <div><p class="text-2xl font-bold text-royal">3D</p><p class="text-[.75rem] text-slate2">planejamento</p></div>
+        <div><p class="text-2xl font-bold text-royal">2</p><p class="text-[.75rem] text-slate2">implantodontistas</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= QUIZ ========= -->
+<section id="quiz" class="mx-auto max-w-7xl px-5 py-24"
+  x-data="{
+    step:0, r:{},
+    qs:[
+      {k:'falta', t:'Quantos dentes estão faltando hoje?', o:[{v:'um',l:'Um dente',e:'🦷'},{v:'alguns',l:'Alguns dentes, em sequência ou não',e:'🦷🦷'},{v:'todos',l:'Todos os dentes de uma arcada',e:'😶'}]},
+      {k:'protese', t:'Você usa alguma prótese atualmente?', o:[{v:'nao',l:'Não uso nada',e:'—'},{v:'movel',l:'Uso prótese móvel ou dentadura',e:'🔄'},{v:'ponte',l:'Uso ponte fixa',e:'🌉'}]},
+      {k:'prio', t:'O que é mais importante para você?', o:[{v:'fixo',l:'Algo fixo, que não sai da boca',e:'🔒'},{v:'firmeza',l:'Firmeza para mastigar sem medo',e:'🍎'},{v:'rapidez',l:'Resolver no menor tempo possível',e:'⏱️'}]}
+    ],
+    pick(v){ this.r[this.qs[this.step].k]=v; this.step++ },
+    get res(){
+      if(this.r.falta==='um') return {t:'Implante unitário', d:'Substitui um único dente com um implante e uma coroa de porcelana, sem desgastar os dentes vizinhos.', i:'Indicado para a maioria dos casos de perda de um dente, desde que haja osso suficiente.'};
+      if(this.r.falta==='alguns') return {t:'Ponte sobre implantes', d:'Poucos implantes sustentam uma prótese fixa que repõe vários dentes de uma vez.', i:'Reduz o número de implantes necessários e mantém tudo fixo.'};
+      if(this.r.prio==='firmeza' && this.r.protese==='movel') return {t:'Overdenture (prótese sobre implantes)', d:'Sua dentadura ganha encaixes em dois a quatro implantes, ficando firme para comer e falar.', i:'Uma opção que aproveita a ideia da prótese móvel com muito mais estabilidade.'};
+      return {t:'Protocolo (prótese fixa sobre implantes)', d:'Uma arcada completa de dentes fixada sobre quatro a seis implantes. Não sai da boca.', i:this.r.prio==='rapidez' ? 'Em muitos casos é possível sair com dentes provisórios fixos em poucos dias (carga imediata).' : 'Devolve a mastigação e a estética de forma definitiva.'};
+    }
+  }">
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="up lg:col-span-4">
+      <span class="chip">Teste rápido</span>
+      <h2 class="mt-5 text-4xl font-bold leading-tight tracking-tight">Qual solução pode ser indicada para você?</h2>
+      <p class="mt-5 text-[1.05rem] leading-relaxed text-slate2">Responda três perguntas simples e veja qual tratamento costuma ser recomendado em casos parecidos com o seu.</p>
+      <p class="mt-6 rounded-xl border border-amber/40 bg-amber/10 p-4 text-[.85rem] leading-relaxed text-navy/80">⚠ Resultado apenas orientativo. A indicação correta depende de avaliação clínica e exames de imagem.</p>
+    </div>
+
+    <div class="up rounded-3xl border-2 border-cloud bg-white p-6 shadow-[0_30px_60px_-40px_rgba(15,33,71,.4)] sm:p-10 lg:col-span-8">
+      <div class="mb-8 flex gap-2">
+        <template x-for="n in 3" :key="n"><span :class="step>=n ? 'bg-royal' : 'bg-cloud'" class="h-2 flex-1 rounded-full transition"></span></template>
+      </div>
+      <template x-if="step<3">
+        <div>
+          <p class="text-[.85rem] font-semibold text-royal" x-text="'Pergunta '+(step+1)+' de 3'"></p>
+          <h3 class="mt-2 text-2xl font-bold" x-text="qs[step].t"></h3>
+          <div class="mt-7 grid gap-3">
+            <template x-for="o in qs[step].o" :key="o.v">
+              <button @click="pick(o.v)" class="opt flex items-center gap-4 text-[1.05rem] font-medium">
+                <span class="grid h-12 w-14 shrink-0 place-items-center rounded-xl bg-cloud text-lg" x-text="o.e"></span>
+                <span x-text="o.l"></span>
+              </button>
+            </template>
+          </div>
+          <button x-show="step>0" @click="step--" class="mt-6 text-[.95rem] font-medium text-slate2 hover:text-royal">← Voltar</button>
+        </div>
+      </template>
+      <template x-if="step>=3">
+        <div>
+          <p class="text-[.85rem] font-semibold text-okgreen">✓ Tratamento frequentemente indicado</p>
+          <h3 class="mt-2 text-3xl font-bold text-royal" x-text="res.t"></h3>
+          <p class="mt-5 text-[1.1rem] leading-relaxed" x-text="res.d"></p>
+          <p class="mt-4 rounded-xl bg-cloud p-5 text-[1rem] leading-relaxed text-slate2" x-text="res.i"></p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#avaliacao" class="rounded-xl bg-royal px-6 py-3.5 font-semibold text-white hover:bg-droyal">Agendar avaliação</a>
+            <button @click="step=0; r={}" class="rounded-xl border-2 border-cloud px-6 py-3.5 font-semibold text-slate2 hover:border-royal">Refazer teste</button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= COMPARATIVO ========= -->
+<section id="comparar" class="bg-cloud py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="up mx-auto max-w-2xl text-center">
+      <span class="chip bg-white">Comparativo</span>
+      <h2 class="mt-5 text-4xl font-bold tracking-tight">Implante, ponte ou prótese móvel?</h2>
+      <p class="mt-4 text-[1.05rem] text-slate2">Entenda as principais diferenças entre as formas de repor dentes perdidos.</p>
+    </div>
+    <div class="up mt-12 overflow-x-auto rounded-3xl bg-white shadow-[0_30px_60px_-40px_rgba(15,33,71,.35)]">
+      <table class="w-full min-w-[640px] text-left text-[1rem]">
+        <thead>
+          <tr class="border-b border-navy/8">
+            <th class="p-6 font-medium text-slate2"></th>
+            <th class="bg-royal p-6 text-lg font-bold text-white">Implante</th>
+            <th class="p-6 text-lg font-bold">Ponte fixa convencional</th>
+            <th class="p-6 text-lg font-bold">Prótese móvel</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-navy/6">
+          <tr><td class="p-6 font-medium">Fica fixo na boca</td><td class="bg-royal/5 p-6 text-okgreen">● Sim</td><td class="p-6 text-okgreen">● Sim</td><td class="p-6 text-[#D04A3A]">● Não</td></tr>
+          <tr><td class="p-6 font-medium">Preserva o osso da região</td><td class="bg-royal/5 p-6 text-okgreen">● Sim</td><td class="p-6 text-[#D04A3A]">● Não</td><td class="p-6 text-[#D04A3A]">● Não</td></tr>
+          <tr><td class="p-6 font-medium">Desgasta dentes vizinhos</td><td class="bg-royal/5 p-6 text-okgreen">● Não</td><td class="p-6 text-[#D04A3A]">● Sim</td><td class="p-6 text-amber">● Às vezes (grampos)</td></tr>
+          <tr><td class="p-6 font-medium">Firmeza para mastigar</td><td class="bg-royal/5 p-6">Muito semelhante ao dente natural</td><td class="p-6">Boa</td><td class="p-6">Limitada</td></tr>
+          <tr><td class="p-6 font-medium">Higiene</td><td class="bg-royal/5 p-6">Escova e fio, como dente natural</td><td class="p-6">Exige passa-fio</td><td class="p-6">Retirar para limpar</td></tr>
+          <tr><td class="p-6 font-medium">Durabilidade com manutenção</td><td class="bg-royal/5 p-6">Longo prazo</td><td class="p-6">Médio a longo prazo</td><td class="p-6">Trocas periódicas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ETAPAS ========= -->
+<section id="etapas" class="mx-auto max-w-7xl px-5 py-24" x-data="{ e:0 }">
+  <div class="grid gap-12 lg:grid-cols-12">
+    <div class="up lg:col-span-5">
+      <span class="chip">Passo a passo</span>
+      <h2 class="mt-5 text-4xl font-bold leading-tight tracking-tight">Como funciona o tratamento com implantes</h2>
+      <p class="mt-5 text-[1.05rem] leading-relaxed text-slate2">Clique em cada etapa para entender o que acontece. Você recebe esse cronograma por escrito antes de começar.</p>
+      <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?auto=format&fit=crop&w=900&q=80" alt="Modelo de implante dentário" class="mt-10 hidden aspect-[4/3] w-full rounded-3xl object-cover lg:block">
+    </div>
+    <ol class="up relative lg:col-span-7">
+      <span class="absolute bottom-6 left-[1.45rem] top-6 w-0.5 bg-cloud"></span>
+      <template x-for="(s,k) in [
+        {t:'Avaliação e tomografia', p:'1º dia', d:'Conversa, exame clínico e tomografia 3D feita na própria clínica para medir a quantidade e a qualidade do osso.'},
+        {t:'Planejamento digital', p:'Até 1 semana', d:'O implante é posicionado virtualmente no computador e uma guia cirúrgica é impressa sob medida.'},
+        {t:'Cirurgia', p:'1 a 2 horas', d:'Procedimento com anestesia local e, se desejar, sedação. A guia permite uma cirurgia mais rápida e menos invasiva.'},
+        {t:'Cicatrização', p:'2 a 4 meses', d:'O osso se une ao implante (osseointegração). Quando possível, você já fica com um dente provisório.'},
+        {t:'Prótese definitiva', p:'2 a 3 consultas', d:'Escaneamento e instalação da coroa ou prótese definitiva, com ajustes de mordida e cor.'},
+        {t:'Manutenção', p:'A cada 6 meses', d:'Consultas de revisão e limpeza para manter implante, gengiva e prótese saudáveis por muitos anos.'}
+      ]" :key="k">
+        <li class="relative pb-4 pl-16">
+          <button @click="e=k" :class="e===k ? 'bg-royal text-white ring-8 ring-royal/15' : 'bg-white text-royal border-2 border-cloud'" class="absolute left-0 top-3 grid h-12 w-12 place-items-center rounded-full text-lg font-bold transition" x-text="k+1"></button>
+          <button @click="e=k" :class="e===k ? 'bg-cloud' : 'hover:bg-cloud/60'" class="w-full rounded-2xl p-5 text-left transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-bold" x-text="s.t"></h3>
+              <span class="rounded-lg bg-white px-3 py-1 text-[.8rem] font-semibold text-royal" x-text="s.p"></span>
+            </div>
+            <div x-show="e===k" x-collapse><p class="pt-3 text-[1rem] leading-relaxed text-slate2" x-text="s.d"></p></div>
+          </button>
+        </li>
+      </template>
+    </ol>
+  </div>
+</section>
+
+<!-- ========= TECNOLOGIA ========= -->
+<section class="bg-navy py-24 text-white">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="up flex flex-wrap items-end justify-between gap-6">
+      <h2 class="max-w-xl text-4xl font-bold leading-tight tracking-tight">Tecnologia a favor da sua tranquilidade</h2>
+      <p class="max-w-md text-[1.05rem] text-white/65">Mais precisão significa procedimentos mais rápidos, menos desconforto e recuperação mais tranquila.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="up overflow-hidden rounded-3xl bg-white/5">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="" class="aspect-[4/3] w-full object-cover opacity-85">
+        <div class="p-6"><h3 class="text-lg font-bold">Tomografia 3D</h3><p class="mt-2 text-[.95rem] text-white/60">Exame feito aqui mesmo, sem precisar ir a outro lugar.</p></div>
+      </div>
+      <div class="up overflow-hidden rounded-3xl bg-white/5">
+        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=700&q=80" alt="" class="aspect-[4/3] w-full object-cover opacity-85">
+        <div class="p-6"><h3 class="text-lg font-bold">Scanner intraoral</h3><p class="mt-2 text-[.95rem] text-white/60">Moldagem digital, sem massinha e sem ânsia.</p></div>
+      </div>
+      <div class="up overflow-hidden rounded-3xl bg-white/5">
+        <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=700&q=80" alt="" class="aspect-[4/3] w-full object-cover opacity-85">
+        <div class="p-6"><h3 class="text-lg font-bold">Cirurgia guiada</h3><p class="mt-2 text-[.95rem] text-white/60">Planejada no computador, executada com guia impressa.</p></div>
+      </div>
+      <div class="up overflow-hidden rounded-3xl bg-white/5">
+        <img src="https://images.unsplash.com/photo-1629909613638-0e4a1fad8f81?auto=format&fit=crop&w=700&q=80" alt="" class="aspect-[4/3] w-full object-cover opacity-85">
+        <div class="p-6"><h3 class="text-lg font-bold">Sedação consciente</h3><p class="mt-2 text-[.95rem] text-white/60">Mais relaxamento para quem sente ansiedade.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= DÚVIDAS ========= -->
+<section id="duvidas" class="mx-auto max-w-4xl px-5 py-24" x-data="{ q:0 }">
+  <div class="up text-center">
+    <span class="chip">Dúvidas</span>
+    <h2 class="mt-5 text-4xl font-bold tracking-tight">Perguntas que nossos pacientes fazem</h2>
+  </div>
+  <div class="up mt-12 space-y-3">
+    <template x-for="(f,k) in [
+      {p:'Colocar implante dói?', r:'A cirurgia é feita com anestesia local e não dói. Nos dias seguintes pode haver um desconforto leve, controlado com os medicamentos prescritos.'},
+      {p:'Existe idade máxima para fazer implante?', r:'Não existe idade limite. O que importa é a saúde geral e a quantidade de osso, avaliadas na consulta e nos exames.'},
+      {p:'Quem tem diabetes ou pressão alta pode fazer?', r:'Na maioria dos casos, sim, desde que a condição esteja controlada. Trabalhamos em conjunto com o seu médico quando necessário.'},
+      {p:'E se eu não tiver osso suficiente?', r:'Existem técnicas de enxerto ósseo e implantes especiais que permitem tratar muitos desses casos. A tomografia mostra a melhor alternativa.'},
+      {p:'Quanto tempo dura um implante?', r:'Com boa higiene e consultas de manutenção, implantes podem durar muitos anos. A prótese sobre ele pode precisar de ajustes ao longo do tempo.'}
+    ]" :key="k">
+      <div :class="q===k ? 'border-royal bg-white' : 'border-cloud bg-cloud/50'" class="rounded-2xl border-2 transition">
+        <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-5 p-6 text-left">
+          <span class="text-[1.1rem] font-semibold" x-text="f.p"></span>
+          <span :class="q===k ? 'bg-royal text-white' : 'bg-white text-royal'" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-xl font-bold" x-text="q===k ? '−' : '+'"></span>
+        </button>
+        <div x-show="q===k" x-collapse><p class="px-6 pb-6 text-[1.02rem] leading-relaxed text-slate2" x-text="f.r"></p></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ========= AVALIAÇÃO ========= -->
+<section id="avaliacao" class="bg-royal py-24 text-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-2">
+    <div class="up">
+      <h2 class="text-4xl font-bold leading-tight tracking-tight lg:text-5xl">Agende sua avaliação</h2>
+      <p class="mt-5 max-w-md text-[1.1rem] leading-relaxed text-white/80">Preencha seus dados ou, se preferir, ligue. Atendemos com hora marcada e sem pressa.</p>
+      <div class="mt-10 space-y-5">
+        <a href="tel:+554130000000" class="flex items-center gap-4 rounded-2xl bg-white/10 p-5 transition hover:bg-white/15">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-white text-xl text-royal">📞</span>
+          <span><span class="block text-[.85rem] text-white/70">Telefone</span><span class="block text-2xl font-bold">(41) 3000-0000</span></span>
+        </a>
+        <a href="https://wa.me/5541900000000" class="flex items-center gap-4 rounded-2xl bg-white/10 p-5 transition hover:bg-white/15">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-[#25D366] text-xl text-white">💬</span>
+          <span><span class="block text-[.85rem] text-white/70">WhatsApp</span><span class="block text-2xl font-bold">(41) 90000-0000</span></span>
+        </a>
+        <p class="flex items-center gap-4 p-5 text-[1rem] text-white/85"><span class="text-xl">📍</span>Rua XV de Novembro, 0000 — Centro, Curitiba/PR</p>
+      </div>
+    </div>
+    <form x-data="{ ok:false, nome:'' }" @submit.prevent="ok=true" class="up rounded-3xl bg-white p-7 text-navy sm:p-10">
+      <div x-show="!ok" class="space-y-5">
+        <div><label class="mb-2 block font-semibold">Seu nome</label><input required x-model="nome" class="inp"></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label class="mb-2 block font-semibold">Telefone</label><input required type="tel" class="inp"></div>
+          <div><label class="mb-2 block font-semibold">Melhor horário</label>
+            <select class="inp"><option>Manhã</option><option>Tarde</option><option>Qualquer horário</option></select>
+          </div>
+        </div>
+        <div><label class="mb-2 block font-semibold">Situação atual</label>
+          <select class="inp"><option>Perdi um dente</option><option>Perdi vários dentes</option><option>Uso dentadura e quero algo fixo</option><option>Tenho implante e preciso de manutenção</option><option>Outra</option></select>
+        </div>
+        <label class="flex items-start gap-3 text-[.9rem] text-slate2"><input required type="checkbox" class="mt-1 h-5 w-5 accent-[#1D5FD1]">Autorizo o contato e o uso dos meus dados conforme a LGPD.</label>
+        <button class="w-full rounded-xl bg-royal py-4 text-[1.1rem] font-semibold text-white hover:bg-droyal">Quero agendar minha avaliação</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-12 text-center">
+        <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-okgreen/10 text-4xl text-okgreen">✓</span>
+        <h3 class="mt-6 text-3xl font-bold">Obrigado, <span x-text="nome.split(' ')[0]"></span>!</h3>
+        <p class="mt-3 text-[1.05rem] text-slate2">Nossa recepção vai ligar para você no horário escolhido.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-navy text-white/60">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 text-[.85rem] md:flex-row md:items-center md:justify-between">
+    <p class="text-lg font-bold text-white">OdontoVita</p>
+    <p>© 2026 OdontoVita Implantes · Responsável técnico: Dr. Marcelo Antunes — CRO-PR 00000 · Clínica CRO-PR 0000</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

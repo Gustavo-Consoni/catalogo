@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raiz &amp; Folha — Nutrição Vegetariana e Vegana</title>
+<meta name="description" content="Nutrição plant-based sem achismo. Transição vegetariana, vegana e alimentação à base de plantas com segurança.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+    --color-bone: #fffdf5;
+    --color-butter: #ffe8a3;
+    --color-lime-l: #d3f26a;
+    --color-lime-d: #a8cf2e;
+    --color-blush: #ffc6d3;
+    --color-sky-l: #b8e2ff;
+    --color-ink: #14140f;
+    --color-lilac: #d9c9ff;
+  }
+</style>
+<style>
+  [x-cloak]{display:none!important}
+  .hard{box-shadow:5px 5px 0 0 var(--color-ink)}
+  .hard-lg{box-shadow:9px 9px 0 0 var(--color-ink)}
+  .hard-hover{transition:transform .18s ease, box-shadow .18s ease}
+  .hard-hover:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 0 var(--color-ink)}
+  .reveal{opacity:0;transform:translateY(28px) rotate(-1deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1.2,.4,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .runner{animation:slide 22s linear infinite}
+  @keyframes wobble{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  .wobble{animation:wobble 5s ease-in-out infinite}
+</style>
+</head>
+<body class="bg-bone font-sans text-ink antialiased selection:bg-lime-l">
+
+<!-- ============ NAV ============ -->
+<header x-data="{open:false}" class="sticky top-0 z-50 border-b-[3px] border-ink bg-bone">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-ink bg-lime-l text-2xl">🌱</span>
+      <span class="font-display text-2xl font-extrabold leading-none">Raiz<br class="sm:hidden"> <span class="text-lime-d">&amp;</span> Folha</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 font-display text-base font-semibold lg:flex">
+      <li><a href="#porque" class="rounded-xl px-4 py-2.5 transition hover:bg-butter">Por quê</a></li>
+      <li><a href="#servicos" class="rounded-xl px-4 py-2.5 transition hover:bg-blush">Serviços</a></li>
+      <li><a href="#mitos" class="rounded-xl px-4 py-2.5 transition hover:bg-sky-l">Mitos</a></li>
+      <li><a href="#nutri" class="rounded-xl px-4 py-2.5 transition hover:bg-lilac">A nutri</a></li>
+      <li><a href="#duvidas" class="rounded-xl px-4 py-2.5 transition hover:bg-lime-l">Dúvidas</a></li>
+    </ul>
+
+    <a href="#agenda" class="hard hard-hover hidden rounded-2xl border-[3px] border-ink bg-lime-l px-6 py-3 font-display text-base font-extrabold lg:inline-block">Agendar →</a>
+
+    <button @click="open=!open" class="hard grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-ink bg-butter lg:hidden" aria-label="Menu">
+      <svg x-show="!open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg x-cloak x-show="open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+
+  <div x-cloak x-show="open" x-collapse class="border-t-[3px] border-ink bg-bone lg:hidden">
+    <ul class="p-5 font-display text-xl font-bold">
+      <li><a @click="open=false" href="#porque" class="block rounded-xl px-4 py-3 hover:bg-butter">Por quê</a></li>
+      <li><a @click="open=false" href="#servicos" class="block rounded-xl px-4 py-3 hover:bg-blush">Serviços</a></li>
+      <li><a @click="open=false" href="#mitos" class="block rounded-xl px-4 py-3 hover:bg-sky-l">Mitos</a></li>
+      <li><a @click="open=false" href="#nutri" class="block rounded-xl px-4 py-3 hover:bg-lilac">A nutri</a></li>
+      <li><a @click="open=false" href="#duvidas" class="block rounded-xl px-4 py-3 hover:bg-lime-l">Dúvidas</a></li>
+      <li class="pt-3"><a @click="open=false" href="#agenda" class="hard block rounded-2xl border-[3px] border-ink bg-lime-l py-3.5 text-center">Agendar →</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden px-5 py-14 lg:px-8 lg:py-20">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <span class="hard inline-block -rotate-2 rounded-full border-[3px] border-ink bg-blush px-5 py-2 font-display text-sm font-extrabold">
+          🥦 Nutrição 100% plant-based
+        </span>
+
+        <h1 class="mt-7 font-display text-[3.2rem] font-extrabold leading-[0.94] tracking-tight sm:text-6xl lg:text-[5.2rem]">
+          Comer plantas<br>
+          <span class="relative inline-block">
+            <span class="relative z-10">não é</span>
+            <span class="absolute inset-x-0 bottom-1.5 z-0 h-4 bg-lime-l"></span>
+          </span>
+          comer menos.
+        </h1>
+
+        <p class="mt-7 max-w-lg text-lg leading-relaxed text-ink/75">
+          Transição vegetariana e vegana feita com exame, cálculo e cardápio de verdade. Porque "só tirar a carne" é a receita mais rápida para anemia, queda de cabelo e desistência em três meses.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+          <a href="#agenda" class="hard hard-hover rounded-2xl border-[3px] border-ink bg-lime-l px-8 py-[1.125rem] text-center font-display text-lg font-extrabold">
+            Quero minha consulta
+          </a>
+          <a href="#mitos" class="hard hard-hover rounded-2xl border-[3px] border-ink bg-bone px-8 py-[1.125rem] text-center font-display text-lg font-extrabold">
+            Derrubar uns mitos
+          </a>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6">
+          <div class="flex -space-x-3">
+            <img class="h-11 w-11 rounded-full border-[3px] border-ink object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="">
+            <img class="h-11 w-11 rounded-full border-[3px] border-ink object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="">
+            <img class="h-11 w-11 rounded-full border-[3px] border-ink object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="">
+          </div>
+          <p class="font-display text-base font-bold">+900 transições acompanhadas<br><span class="font-normal text-ink/60">sem deficiência nutricional</span></p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="hard-lg wobble overflow-hidden rounded-[2.5rem] border-[3px] border-ink bg-lime-l">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80" alt="Bowl vegetal colorido" class="h-[26rem] w-full object-cover lg:h-[32rem]">
+        </div>
+        <div class="hard absolute -left-4 top-8 rotate-6 rounded-2xl border-[3px] border-ink bg-butter px-4 py-3">
+          <p class="font-display text-xl font-extrabold">B12 ✓</p>
+          <p class="text-xs">sempre dosada</p>
+        </div>
+        <div class="hard absolute -right-3 bottom-14 -rotate-6 rounded-2xl border-[3px] border-ink bg-sky-l px-4 py-3">
+          <p class="font-display text-xl font-extrabold">Ferro ✓</p>
+          <p class="text-xs">com absorção real</p>
+        </div>
+        <div class="hard absolute bottom-[-1.2rem] left-10 rotate-3 rounded-2xl border-[3px] border-ink bg-blush px-4 py-3">
+          <p class="font-display text-xl font-extrabold">Proteína ✓</p>
+          <p class="text-xs">sim, dá conta</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUNNER ============ -->
+<div class="overflow-hidden border-y-[3px] border-ink bg-ink py-3.5">
+  <div class="runner flex w-max gap-8 font-display text-xl font-extrabold uppercase text-bone">
+    <div class="flex gap-8">
+        <span>Grão-de-bico 🫘</span><span class="text-lime-l">✦</span>
+        <span>Tofu 🧊</span><span class="text-lime-l">✦</span>
+        <span>Lentilha 🍲</span><span class="text-lime-l">✦</span>
+        <span>Tempeh 🌾</span><span class="text-lime-l">✦</span>
+        <span>Castanhas 🌰</span><span class="text-lime-l">✦</span>
+        <span>Folhas verdes 🥬</span><span class="text-lime-l">✦</span>
+        <span>Sementes 🌻</span><span class="text-lime-l">✦</span>
+      </div>
+      <div class="flex gap-8">
+        <span>Grão-de-bico 🫘</span><span class="text-lime-l">✦</span>
+        <span>Tofu 🧊</span><span class="text-lime-l">✦</span>
+        <span>Lentilha 🍲</span><span class="text-lime-l">✦</span>
+        <span>Tempeh 🌾</span><span class="text-lime-l">✦</span>
+        <span>Castanhas 🌰</span><span class="text-lime-l">✦</span>
+        <span>Folhas verdes 🥬</span><span class="text-lime-l">✦</span>
+        <span>Sementes 🌻</span><span class="text-lime-l">✦</span>
+      </div>
+  </div>
+</div>
+
+<!-- ============ POR QUÊ ============ -->
+<section id="porque" class="px-5 py-20 lg:px-8 lg:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal max-w-3xl">
+      <span class="hard inline-block rotate-1 rounded-full border-[3px] border-ink bg-sky-l px-5 py-2 font-display text-sm font-extrabold">O problema</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold leading-[1.02] lg:text-6xl">
+        Metade de quem vira vegetariano<br><span class="bg-blush px-2">desiste no primeiro ano.</span>
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/75">
+        E quase nunca é por falta de convicção. É porque ninguém explicou como montar um prato que sustenta — e o corpo cobrou a conta.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="reveal hard rounded-3xl border-[3px] border-ink bg-butter p-7">
+        <p class="text-4xl">😴</p>
+        <h3 class="mt-4 font-display text-2xl font-extrabold">Cansaço que não passa</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">Ferro vegetal precisa de vitamina C na mesma refeição para ser absorvido. Ninguém conta isso.</p>
+      </div>
+      <div class="reveal hard rounded-3xl border-[3px] border-ink bg-blush p-7">
+        <p class="text-4xl">💇</p>
+        <h3 class="mt-4 font-display text-2xl font-extrabold">Queda de cabelo</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">Proteína, zinco e biotina em falta batem no cabelo primeiro. É o sintoma que mais me traz gente ao consultório.</p>
+      </div>
+      <div class="reveal hard rounded-3xl border-[3px] border-ink bg-sky-l p-7">
+        <p class="text-4xl">🍝</p>
+        <h3 class="mt-4 font-display text-2xl font-extrabold">Dieta do macarrão</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">Tirar a carne e não colocar nada no lugar transforma qualquer prato em carboidrato puro.</p>
+      </div>
+      <div class="reveal hard rounded-3xl border-[3px] border-ink bg-lilac p-7">
+        <p class="text-4xl">🤷</p>
+        <h3 class="mt-4 font-display text-2xl font-extrabold">Suplementação no chute</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">B12 é obrigatória. As outras dependem do seu exame — e não do que o influencer tomou.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section id="servicos" class="border-y-[3px] border-ink bg-lime-l px-5 py-20 lg:px-8 lg:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal text-center">
+      <span class="hard inline-block -rotate-1 rounded-full border-[3px] border-ink bg-bone px-5 py-2 font-display text-sm font-extrabold">Como funciona</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold leading-tight lg:text-6xl">Escolha o seu ponto de partida</h2>
+    </div>
+
+    <div class="mt-14 grid gap-7 lg:grid-cols-3">
+      <div class="reveal hard-lg flex flex-col rounded-[2rem] border-[3px] border-ink bg-bone p-8">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl border-[3px] border-ink bg-butter text-3xl">🌱</span>
+        <h3 class="mt-6 font-display text-3xl font-extrabold">Transição guiada</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">Para quem quer parar de comer carne e não sabe por onde começar. Fazemos a mudança em etapas, com exames antes e depois.</p>
+        <ul class="mt-6 flex-1 space-y-3">
+          <li class="flex gap-3"><span>✅</span><span>Painel de exames inicial</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Cardápio em 3 etapas graduais</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Lista de compras plant-based</span></li>
+          <li class="flex gap-3"><span>✅</span><span>3 consultas em 4 meses</span></li>
+        </ul>
+        <p class="mt-7 font-display text-3xl font-extrabold">R$ 690</p>
+        <a href="#agenda" class="hard hard-hover mt-5 rounded-2xl border-[3px] border-ink bg-butter py-3.5 text-center font-display text-lg font-extrabold">Começar transição</a>
+      </div>
+
+      <div class="reveal hard-lg flex flex-col rounded-[2rem] border-[3px] border-ink bg-ink p-8 text-bone lg:-mt-6">
+        <span class="hard mb-5 inline-block w-fit -rotate-2 rounded-full border-[3px] border-ink bg-blush px-4 py-1.5 font-display text-sm font-extrabold text-ink">Mais pedido</span>
+        <span class="grid h-16 w-16 place-items-center rounded-2xl border-[3px] border-bone bg-lime-l text-3xl">🥗</span>
+        <h3 class="mt-6 font-display text-3xl font-extrabold">Acompanhamento completo</h3>
+        <p class="mt-3 leading-relaxed text-bone/75">Para quem já é veg e quer performance, emagrecimento ou resolver sintomas de vez. Seis meses comigo do lado.</p>
+        <ul class="mt-6 flex-1 space-y-3">
+          <li class="flex gap-3"><span>✅</span><span>Exames + reavaliação trimestral</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Cardápio ajustado todo mês</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Suplementação individualizada</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Suporte no WhatsApp</span></li>
+          <li class="flex gap-3"><span>✅</span><span>6 consultas em 6 meses</span></li>
+        </ul>
+        <p class="mt-7 font-display text-3xl font-extrabold text-lime-l">R$ 1.290</p>
+        <a href="#agenda" class="hard hard-hover mt-5 rounded-2xl border-[3px] border-bone bg-lime-l py-3.5 text-center font-display text-lg font-extrabold text-ink">Quero esse</a>
+      </div>
+
+      <div class="reveal hard-lg flex flex-col rounded-[2rem] border-[3px] border-ink bg-bone p-8">
+        <span class="grid h-16 w-16 place-items-center rounded-2xl border-[3px] border-ink bg-sky-l text-3xl">👨‍👩‍👧</span>
+        <h3 class="mt-6 font-display text-3xl font-extrabold">Família veg</h3>
+        <p class="mt-3 leading-relaxed text-ink/75">Criança, adolescente e gestante vegetarianos podem — e devem — ser acompanhados. Aqui a família inteira entra junto.</p>
+        <ul class="mt-6 flex-1 space-y-3">
+          <li class="flex gap-3"><span>✅</span><span>Avaliação de até 4 pessoas</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Cardápio único para a casa</span></li>
+          <li class="flex gap-3"><span>✅</span><span>Guia de lancheira escolar</span></li>
+          <li class="flex gap-3"><span>✅</span><span>4 consultas em 5 meses</span></li>
+        </ul>
+        <p class="mt-7 font-display text-3xl font-extrabold">R$ 1.590</p>
+        <a href="#agenda" class="hard hard-hover mt-5 rounded-2xl border-[3px] border-ink bg-sky-l py-3.5 text-center font-display text-lg font-extrabold">Falar sobre a família</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITOS (interativo) ============ -->
+<section id="mitos" class="px-5 py-20 lg:px-8 lg:py-28" x-data="{m:null}">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal text-center">
+      <span class="hard inline-block rotate-1 rounded-full border-[3px] border-ink bg-lilac px-5 py-2 font-display text-sm font-extrabold">Mitologia veg</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold leading-tight lg:text-6xl">Clique e derrube um mito</h2>
+      <p class="mt-5 text-lg text-ink/70">As seis frases que eu mais escuto — e o que a evidência realmente diz.</p>
+    </div>
+
+    <div class="reveal mt-12 grid gap-5 sm:grid-cols-2">
+      <template x-for="(d, i) in [
+        {c:'bg-butter', mito:'“Vegetariano não come proteína suficiente”', real:'Leguminosas, tofu, tempeh, seitan, castanhas e até o arroz com feijão fecham a conta tranquilamente. O que muda é a densidade: precisa de volume maior e de combinação ao longo do dia. É cálculo, não mágica.'},
+        {c:'bg-blush', mito:'“Você vai ficar com anemia”', real:'O ferro vegetal (não-heme) é absorvido em menor taxa, mas isso se resolve com vitamina C na mesma refeição e evitando café e chá logo depois. Vegetarianos bem orientados têm o mesmo perfil hematológico de onívoros.'},
+        {c:'bg-sky-l', mito:'“Criança não pode ser vegetariana”', real:'Pode, e a posição oficial da Academia de Nutrição e Dietética é clara sobre isso: dietas vegetarianas bem planejadas são adequadas para todas as fases da vida, incluindo infância e gestação. O que não pode é ser mal planejada.'},
+        {c:'bg-lilac', mito:'“É muito mais caro”', real:'Leguminosa, ovo, tofu e ovos custam menos que carne por grama de proteína. O que encarece é substituir tudo por produto industrializado veg. Cozinhar o básico é a versão mais barata da alimentação plant-based.'},
+        {c:'bg-lime-l', mito:'“Não dá pra ganhar massa muscular”', real:'Dá. A literatura mostra ganhos equivalentes quando a proteína total e o treino são equivalentes. Ajustamos a ingestão para 1,8–2,2 g/kg e distribuímos leucina ao longo do dia. Existem atletas de elite veganos há décadas.'},
+        {c:'bg-butter', mito:'“Basta tomar B12 e está resolvido”', real:'B12 é inegociável, mas não é a única. Ômega-3 (DHA/EPA), vitamina D, zinco, iodo e ferro merecem dosagem periódica. Suplementar tudo por padrão também é errado — por isso pedimos exame.'}
+      ]" :key="i">
+        <button @click="m = m === i ? null : i" :class="d.c"
+                class="hard hard-hover rounded-3xl border-[3px] border-ink p-6 text-left">
+          <div class="flex items-start justify-between gap-4">
+            <p class="font-display text-xl font-extrabold leading-snug" x-text="d.mito"></p>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-bone font-extrabold transition" :class="m === i && 'rotate-45'">+</span>
+          </div>
+          <div x-show="m === i" x-collapse>
+            <div class="mt-5 rounded-2xl border-[3px] border-ink bg-bone p-4">
+              <p class="font-display text-xs font-extrabold uppercase tracking-widest text-lime-d">Na real…</p>
+              <p class="mt-2 leading-relaxed text-ink/80" x-text="d.real"></p>
+            </div>
+          </div>
+        </button>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUTRI ============ -->
+<section id="nutri" class="border-y-[3px] border-ink bg-blush px-5 py-20 lg:px-8 lg:py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
+    <div class="reveal relative">
+      <div class="hard-lg overflow-hidden rounded-[2.5rem] border-[3px] border-ink">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80" alt="Nutricionista Isa Peçanha" class="h-[30rem] w-full object-cover lg:h-[36rem]">
+      </div>
+      <div class="hard absolute -bottom-5 -right-4 rotate-3 rounded-2xl border-[3px] border-ink bg-lime-l px-5 py-4">
+        <p class="font-display text-3xl font-extrabold">9 anos</p>
+        <p class="text-sm">só de nutrição veg</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="hard inline-block -rotate-1 rounded-full border-[3px] border-ink bg-bone px-5 py-2 font-display text-sm font-extrabold">A nutri</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold leading-[1.02] lg:text-6xl">Oi, eu sou<br>a <span class="bg-lime-l px-2">Isa Peçanha</span></h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink/80">
+        Sou vegetariana desde os 17 e nutricionista desde os 23. Passei os primeiros anos da faculdade ouvindo que a minha alimentação era um problema a ser corrigido — e resolvi me especializar exatamente nisso para provar o contrário com número na mão.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink/80">
+        Hoje atendo só quem come à base de plantas. Não faço proselitismo, não julgo quem come carne, e não acredito em transição forçada. Meu trabalho é garantir que a sua escolha seja nutricionalmente sólida.
+      </p>
+
+      <div class="mt-9 grid gap-4 sm:grid-cols-2">
+        <div class="hard rounded-2xl border-[3px] border-ink bg-bone p-5">
+          <p class="font-display text-lg font-extrabold">Nutrição — UFPR</p>
+          <p class="mt-1 text-sm text-ink/65">CRN-8 12.844</p>
+        </div>
+        <div class="hard rounded-2xl border-[3px] border-ink bg-bone p-5">
+          <p class="font-display text-lg font-extrabold">Pós em Vegetarianismo</p>
+          <p class="mt-1 text-sm text-ink/65">Especialização pela SVB</p>
+        </div>
+        <div class="hard rounded-2xl border-[3px] border-ink bg-bone p-5">
+          <p class="font-display text-lg font-extrabold">Nutrição Esportiva</p>
+          <p class="mt-1 text-sm text-ink/65">Foco em atletas veg</p>
+        </div>
+        <div class="hard rounded-2xl border-[3px] border-ink bg-bone p-5">
+          <p class="font-display text-lg font-extrabold">Materno-infantil</p>
+          <p class="mt-1 text-sm text-ink/65">Gestação e infância veg</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="px-5 py-20 lg:px-8 lg:py-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal text-center">
+      <span class="hard inline-block rotate-1 rounded-full border-[3px] border-ink bg-sky-l px-5 py-2 font-display text-sm font-extrabold">Quem passou por aqui</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold leading-tight lg:text-6xl">Sem discurso.<br>Só exame melhorando.</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <figure class="reveal hard rotate-1 rounded-3xl border-[3px] border-ink bg-butter p-7">
+        <p class="text-3xl">🩸</p>
+        <blockquote class="mt-4 leading-relaxed">“Eu era vegana há dois anos com ferritina em 9. A Isa ajustou tudo em quatro meses — ferritina em 68 e eu parei de subir escada com falta de ar.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-ink pt-5">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="" class="h-11 w-11 rounded-full border-[3px] border-ink object-cover">
+          <div><p class="font-display font-extrabold">Marcela T.</p><p class="text-sm text-ink/60">Vegana há 4 anos</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal hard -rotate-1 rounded-3xl border-[3px] border-ink bg-lilac p-7">
+        <p class="text-3xl">💪</p>
+        <blockquote class="mt-4 leading-relaxed">“Todo mundo dizia que eu ia murchar se parasse com o frango. Ganhei 6kg de massa magra em um ano comendo tofu, lentilha e grão-de-bico. Fim da discussão.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-ink pt-5">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="" class="h-11 w-11 rounded-full border-[3px] border-ink object-cover">
+          <div><p class="font-display font-extrabold">Thiago R.</p><p class="text-sm text-ink/60">Vegetariano, treina 5x</p></div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal hard rotate-1 rounded-3xl border-[3px] border-ink bg-lime-l p-7">
+        <p class="text-3xl">👧</p>
+        <blockquote class="mt-4 leading-relaxed">“A pediatra da minha filha era contra. A Isa mandou um relatório técnico com referências e acompanhou o crescimento dela. Hoje a pediatra encaminha pacientes pra ela.”</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3 border-t-[3px] border-ink pt-5">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="" class="h-11 w-11 rounded-full border-[3px] border-ink object-cover">
+          <div><p class="font-display font-extrabold">Luana M.</p><p class="text-sm text-ink/60">Família veg há 3 anos</p></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section id="duvidas" class="border-y-[3px] border-ink bg-lilac px-5 py-20 lg:px-8 lg:py-28" x-data="{o:1}">
+  <div class="mx-auto max-w-3xl">
+    <div class="reveal text-center">
+      <span class="hard inline-block -rotate-1 rounded-full border-[3px] border-ink bg-bone px-5 py-2 font-display text-sm font-extrabold">Dúvidas</span>
+      <h2 class="mt-6 font-display text-4xl font-extrabold lg:text-5xl">Perguntas de sempre</h2>
+    </div>
+
+    <div class="reveal mt-11 space-y-4">
+      <template x-for="(f, i) in [
+        {q:'Preciso já ser vegetariano para me consultar?', a:'Não. Metade das pessoas que atendo ainda come carne e quer fazer a transição com segurança. A outra metade já é veg e quer resolver algum sintoma ou objetivo específico.'},
+        {q:'Você atende online?', a:'Sim, atendo o Brasil todo por videochamada — e também presencialmente em Curitiba, às terças e sextas. Os exames você faz no laboratório mais perto da sua casa.'},
+        {q:'Vou ter que comer tofu todo dia?', a:'Só se você gostar. Existem dezenas de fontes proteicas vegetais, e o cardápio é montado com o que você realmente come. Se você odeia tofu, ele nem aparece na lista.'},
+        {q:'Quais exames você costuma pedir?', a:'Hemograma, ferritina, saturação de transferrina, B12, homocisteína, vitamina D, zinco, TSH, perfil lipídico e, dependendo do caso, iodo urinário e ácido metilmalônico.'},
+        {q:'E se meu médico for contra?', a:'Envio um relatório técnico com as referências científicas e me coloco à disposição para conversar com ele. Isso resolve na maioria dos casos — e quando não resolve, pelo menos você fica bem informada.'},
+        {q:'Quanto tempo até eu ver diferença nos exames?', a:'Marcadores como B12 e vitamina D respondem em 8 a 12 semanas. Ferritina costuma levar de 3 a 6 meses para subir de forma consistente. Energia e disposição melhoram bem antes disso.'}
+      ]" :key="i">
+        <div class="hard overflow-hidden rounded-2xl border-[3px] border-ink bg-bone">
+          <button @click="o = o === i+1 ? null : i+1" class="flex w-full items-center justify-between gap-5 p-5 text-left">
+            <span class="font-display text-lg font-extrabold" x-text="f.q"></span>
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border-[3px] border-ink transition duration-300" :class="o === i+1 ? 'rotate-45 bg-lime-l' : 'bg-butter'">+</span>
+          </button>
+          <div x-show="o === i+1" x-collapse><p class="border-t-[3px] border-ink px-5 py-5 leading-relaxed text-ink/80" x-text="f.a"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENDA ============ -->
+<section id="agenda" class="px-5 py-20 lg:px-8 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal hard-lg grid overflow-hidden rounded-[2.5rem] border-[3px] border-ink lg:grid-cols-2">
+      <div class="bg-lime-l p-9 lg:p-12">
+        <h2 class="font-display text-4xl font-extrabold leading-[1.02] lg:text-5xl">Bora montar<br>o seu prato?</h2>
+        <p class="mt-6 text-lg leading-relaxed text-ink/80">
+          Preenche aí do lado que eu te respondo em até dois dias úteis com os horários disponíveis e todos os valores.
+        </p>
+        <div class="mt-10 space-y-4">
+          <div class="hard flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-bone p-4">
+            <span class="text-2xl">📍</span>
+            <p class="text-sm leading-snug">Rua Trajano Reis, 340 — sala 12<br>São Francisco, Curitiba/PR</p>
+          </div>
+          <div class="hard flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-bone p-4">
+            <span class="text-2xl">💬</span>
+            <p class="text-sm leading-snug">(41) 99823-7714<br>oi@raizefolha.com.br</p>
+          </div>
+          <div class="hard flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-bone p-4">
+            <span class="text-2xl">🌐</span>
+            <p class="text-sm leading-snug">Atendimento online<br>para todo o Brasil</p>
+          </div>
+        </div>
+      </div>
+
+      <form x-data="{ok:false}" @submit.prevent="ok=true" class="bg-bone p-9 lg:p-12">
+        <template x-if="!ok">
+          <div class="space-y-5">
+            <h3 class="font-display text-2xl font-extrabold">Manda um oi 👋</h3>
+            <div>
+              <label for="r-nome" class="font-display text-sm font-extrabold">Seu nome</label>
+              <input id="r-nome" required type="text" class="hard mt-2 w-full rounded-xl border-[3px] border-ink bg-bone px-4 py-3.5 outline-none focus:bg-butter">
+            </div>
+            <div>
+              <label for="r-tel" class="font-display text-sm font-extrabold">WhatsApp</label>
+              <input id="r-tel" required type="tel" class="hard mt-2 w-full rounded-xl border-[3px] border-ink bg-bone px-4 py-3.5 outline-none focus:bg-butter">
+            </div>
+            <div>
+              <label for="r-perfil" class="font-display text-sm font-extrabold">Você é</label>
+              <select id="r-perfil" class="hard mt-2 w-full rounded-xl border-[3px] border-ink bg-bone px-4 py-3.5 outline-none focus:bg-butter">
+                <option>Onívora(o) querendo fazer a transição</option>
+                <option>Vegetariana(o)</option>
+                <option>Vegana(o)</option>
+                <option>Família inteira veg</option>
+                <option>Atleta veg</option>
+              </select>
+            </div>
+            <div>
+              <label for="r-msg" class="font-display text-sm font-extrabold">Me conta o que te trouxe aqui</label>
+              <textarea id="r-msg" rows="3" class="hard mt-2 w-full resize-none rounded-xl border-[3px] border-ink bg-bone px-4 py-3.5 outline-none focus:bg-butter"></textarea>
+            </div>
+            <button class="hard hard-hover w-full rounded-2xl border-[3px] border-ink bg-blush py-4 font-display text-lg font-extrabold">Enviar mensagem 🚀</button>
+          </div>
+        </template>
+        <template x-if="ok">
+          <div class="py-20 text-center">
+            <p class="text-6xl">🌿</p>
+            <h3 class="mt-6 font-display text-3xl font-extrabold">Recebido!</h3>
+            <p class="mt-3 leading-relaxed text-ink/70">Te respondo em até dois dias úteis.<br>Obrigada por confiar!</p>
+          </div>
+        </template>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t-[3px] border-ink bg-ink px-5 py-12 text-bone lg:px-8">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-7 lg:flex-row">
+    <div class="flex items-center gap-3">
+      <span class="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-bone bg-lime-l text-2xl">🌱</span>
+      <span class="font-display text-2xl font-extrabold">Raiz <span class="text-lime-l">&amp;</span> Folha</span>
+    </div>
+    <p class="text-center text-sm text-bone/60">Isa Peçanha · Nutricionista CRN-8 12.844 · Curitiba/PR</p>
+    <div class="flex gap-3">
+      <a href="#" aria-label="Instagram" class="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-bone bg-bone text-ink transition hover:bg-lime-l"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+      <a href="#" aria-label="TikTok" class="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-bone bg-bone text-ink transition hover:bg-blush"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></svg></a>
+      <a href="#" aria-label="WhatsApp" class="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-bone bg-bone text-ink transition hover:bg-sky-l"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+    </div>
+  </div>
+  <p class="mx-auto mt-9 max-w-7xl border-t-[3px] border-bone/20 pt-7 text-center text-xs text-bone/40">© 2026 Raiz &amp; Folha Nutrição · Todos os direitos reservados</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

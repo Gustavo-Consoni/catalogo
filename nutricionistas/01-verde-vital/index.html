@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verde Vital — Nutrição Funcional | Dra. Marina Vasques</title>
+<meta name="description" content="Nutrição funcional e integrativa. Emagrecimento com saúde, equilíbrio hormonal e saúde intestinal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --color-moss-50:  #f4f7f0;
+    --color-moss-100: #e6ecdd;
+    --color-moss-200: #ccd9bd;
+    --color-moss-300: #a9bf93;
+    --color-moss-400: #85a26b;
+    --color-moss-500: #67854e;
+    --color-moss-600: #4f693b;
+    --color-moss-700: #3e5230;
+    --color-moss-800: #34432a;
+    --color-moss-900: #2c3925;
+    --color-cream: #fbf9f4;
+    --color-sand:  #efe7d9;
+    --color-clay:  #c98a63;
+  }
+</style>
+<style>
+  [x-cloak]{display:none!important}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  .blob{border-radius:58% 42% 47% 53% / 46% 51% 49% 54%}
+  .blob2{border-radius:44% 56% 62% 38% / 57% 43% 57% 43%}
+</style>
+</head>
+<body class="bg-cream text-moss-900 font-sans antialiased selection:bg-moss-200">
+
+<!-- ============ NAV ============ -->
+<header x-data="{open:false, scrolled:false}"
+        @scroll.window="scrolled = window.scrollY > 40"
+        :class="scrolled ? 'bg-cream/85 backdrop-blur-xl border-moss-100 shadow-[0_1px_30px_-12px_rgba(44,57,37,.25)]' : 'bg-transparent border-transparent'"
+        class="fixed inset-x-0 top-0 z-50 border-b transition-all duration-500">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-moss-600 text-cream">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      </span>
+      <span class="font-display text-xl font-semibold tracking-tight">Verde&nbsp;Vital</span>
+    </a>
+
+    <ul class="hidden items-center gap-9 text-sm font-medium text-moss-700 lg:flex">
+      <li><a class="transition hover:text-moss-500" href="#sobre">Sobre</a></li>
+      <li><a class="transition hover:text-moss-500" href="#atendimento">Atendimento</a></li>
+      <li><a class="transition hover:text-moss-500" href="#metodo">Método</a></li>
+      <li><a class="transition hover:text-moss-500" href="#depoimentos">Resultados</a></li>
+      <li><a class="transition hover:text-moss-500" href="#faq">Dúvidas</a></li>
+    </ul>
+
+    <a href="#contato" class="hidden rounded-full bg-moss-800 px-6 py-3 text-sm font-semibold text-cream shadow-lg shadow-moss-800/20 transition hover:-translate-y-0.5 hover:bg-moss-700 lg:inline-block">Agendar consulta</a>
+
+    <button @click="open=true" class="grid h-11 w-11 place-items-center rounded-full border border-moss-200 lg:hidden" aria-label="Abrir menu">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+
+  <!-- mobile -->
+  <div x-cloak x-show="open" x-transition.opacity class="fixed inset-0 z-50 bg-moss-900/40 lg:hidden" @click="open=false"></div>
+  <div x-cloak x-show="open"
+       x-transition:enter="transition duration-400 ease-out" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
+       x-transition:leave="transition duration-300 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
+       class="fixed inset-y-0 right-0 z-50 w-80 max-w-[85vw] bg-cream p-8 lg:hidden">
+    <button @click="open=false" class="mb-10 ml-auto block rounded-full border border-moss-200 p-2.5" aria-label="Fechar menu">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <ul class="space-y-1 font-display text-2xl">
+      <li><a @click="open=false" href="#sobre" class="block py-2.5">Sobre</a></li>
+      <li><a @click="open=false" href="#atendimento" class="block py-2.5">Atendimento</a></li>
+      <li><a @click="open=false" href="#metodo" class="block py-2.5">Método</a></li>
+      <li><a @click="open=false" href="#depoimentos" class="block py-2.5">Resultados</a></li>
+      <li><a @click="open=false" href="#faq" class="block py-2.5">Dúvidas</a></li>
+    </ul>
+    <a @click="open=false" href="#contato" class="mt-8 block rounded-full bg-moss-800 px-6 py-4 text-center text-sm font-semibold text-cream">Agendar consulta</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative overflow-hidden pt-32 pb-20 lg:pt-44 lg:pb-32">
+  <div class="pointer-events-none absolute -left-40 -top-24 h-[34rem] w-[34rem] bg-moss-100/70 blob"></div>
+  <div class="pointer-events-none absolute -right-32 top-72 h-96 w-96 bg-sand/70 blob2"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-moss-200 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-moss-600">
+        <span class="h-1.5 w-1.5 rounded-full bg-clay"></span> CRN-3 · 12 anos de prática
+      </span>
+
+      <h1 class="mt-7 font-display text-[3.1rem] font-light leading-[1.02] tracking-tight text-moss-900 sm:text-6xl lg:text-[4.6rem]">
+        Comida de verdade,<br>
+        <em class="font-medium italic text-moss-600">corpo em equilíbrio.</em>
+      </h1>
+
+      <p class="mt-7 max-w-lg text-lg leading-relaxed text-moss-700/85">
+        Nutrição funcional e integrativa para quem já tentou de tudo. Sem dietas restritivas, sem contagem obsessiva de calorias — um plano construído a partir dos seus exames, da sua rotina e do que você realmente gosta de comer.
+      </p>
+
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <a href="#contato" class="group inline-flex items-center justify-center gap-2 rounded-full bg-moss-800 px-8 py-4 text-sm font-semibold text-cream shadow-xl shadow-moss-800/25 transition hover:-translate-y-0.5 hover:bg-moss-700">
+          Quero minha avaliação
+          <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a href="#metodo" class="inline-flex items-center justify-center gap-2 rounded-full border border-moss-300 px-8 py-4 text-sm font-semibold text-moss-800 transition hover:bg-moss-50">
+          Conhecer o método
+        </a>
+      </div>
+
+      <div class="mt-12 flex items-center gap-5">
+        <div class="flex -space-x-3">
+          <img class="h-11 w-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="">
+          <img class="h-11 w-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="">
+          <img class="h-11 w-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="">
+          <img class="h-11 w-11 rounded-full border-2 border-cream object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="">
+        </div>
+        <p class="text-sm leading-snug text-moss-700">
+          <strong class="font-semibold text-moss-900">+1.400 pacientes</strong> atendidas<br>
+          <span class="text-moss-600">nota 4,9/5 em avaliações</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- imagem -->
+    <div class="relative">
+      <div class="relative overflow-hidden rounded-[3rem] rounded-tr-[8rem] shadow-2xl shadow-moss-900/20">
+        <img src="https://images.unsplash.com/photo-1675270882554-ab6817fb44f3?auto=format&fit=crop&w=1000&q=80"
+             alt="Nutricionista Marina Vasques" class="h-[34rem] w-full object-cover lg:h-[38rem]">
+        <div class="absolute inset-0 bg-gradient-to-t from-moss-900/45 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="absolute -bottom-7 -left-4 w-60 rounded-3xl border border-moss-100 bg-white/95 p-5 shadow-xl backdrop-blur lg:-left-12">
+        <div class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-moss-100 text-moss-600">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <div>
+            <p class="font-display text-2xl font-semibold leading-none">92%</p>
+            <p class="mt-1 text-xs text-moss-600">mantêm o resultado após 1 ano</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute -right-3 top-10 hidden rounded-2xl bg-clay px-5 py-4 text-cream shadow-xl lg:block">
+        <p class="font-display text-sm italic leading-tight">“Você não precisa<br>de mais força de<br>vontade. Precisa de<br>um plano possível.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE / CONFIANÇA ============ -->
+<section class="border-y border-moss-100 bg-moss-50/60 py-7">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-12 gap-y-4 px-6 text-xs font-semibold uppercase tracking-[0.22em] text-moss-500">
+    <span>Nutrição Funcional</span><span class="text-moss-300">/</span>
+    <span>Saúde Intestinal</span><span class="text-moss-300">/</span>
+    <span>Equilíbrio Hormonal</span><span class="text-moss-300">/</span>
+    <span>Emagrecimento Sustentável</span><span class="text-moss-300">/</span>
+    <span>Nutrição Esportiva</span>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre" class="relative py-24 lg:py-36">
+  <div class="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2 lg:px-10">
+    <div class="reveal relative order-2 lg:order-1">
+      <div class="grid grid-cols-5 grid-rows-6 gap-4 h-[32rem]">
+        <img class="col-span-3 row-span-4 h-full w-full rounded-[2.5rem] object-cover shadow-lg" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Prato equilibrado">
+        <img class="col-span-2 row-span-3 h-full w-full rounded-[2rem] object-cover shadow-lg" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Salada colorida">
+        <img class="col-span-2 row-span-3 h-full w-full rounded-[2rem] object-cover shadow-lg" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=600&q=80" alt="Frutas frescas">
+        <div class="col-span-3 row-span-2 flex flex-col justify-center rounded-[2rem] bg-moss-800 p-6 text-cream shadow-lg">
+          <p class="font-display text-4xl font-light">12<span class="text-clay">+</span></p>
+          <p class="mt-1 text-sm text-moss-200">anos transformando a relação<br>de pessoas com a comida</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal order-1 lg:order-2">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Quem cuida de você</p>
+      <h2 class="mt-4 font-display text-4xl font-light leading-tight lg:text-5xl">
+        Dra. Marina Vasques,<br><em class="italic text-moss-600">nutricionista clínica funcional</em>
+      </h2>
+      <p class="mt-6 leading-relaxed text-moss-700/85">
+        Formada pela USP, com pós-graduação em Nutrição Clínica Funcional e Fitoterapia. Passei os últimos doze anos aprendendo uma coisa: nenhum plano alimentar funciona se ele não couber na vida real de quem vai segui-lo.
+      </p>
+      <p class="mt-4 leading-relaxed text-moss-700/85">
+        Por isso meu atendimento começa muito antes do cardápio — começa entendendo seu sono, seu estresse, seus exames e a história que você carrega com a comida.
+      </p>
+
+      <dl class="mt-10 grid gap-5 sm:grid-cols-2">
+        <div class="rounded-2xl border border-moss-100 bg-white/70 p-5">
+          <dt class="font-display text-lg font-semibold">Formação USP</dt>
+          <dd class="mt-1 text-sm text-moss-600">Graduação + residência em nutrição clínica</dd>
+        </div>
+        <div class="rounded-2xl border border-moss-100 bg-white/70 p-5">
+          <dt class="font-display text-lg font-semibold">Pós em Funcional</dt>
+          <dd class="mt-1 text-sm text-moss-600">VP Centro de Nutrição Funcional</dd>
+        </div>
+        <div class="rounded-2xl border border-moss-100 bg-white/70 p-5">
+          <dt class="font-display text-lg font-semibold">Fitoterapia</dt>
+          <dd class="mt-1 text-sm text-moss-600">Prescrição de fitoterápicos e suplementos</dd>
+        </div>
+        <div class="rounded-2xl border border-moss-100 bg-white/70 p-5">
+          <dt class="font-display text-lg font-semibold">Comportamento</dt>
+          <dd class="mt-1 text-sm text-moss-600">Abordagem em comer intuitivo</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATENDIMENTO ============ -->
+<section id="atendimento" class="bg-moss-900 py-24 text-cream lg:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="reveal max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-moss-300">Como posso te ajudar</p>
+      <h2 class="mt-4 font-display text-4xl font-light leading-tight lg:text-5xl">Programas desenhados para<br><em class="italic text-moss-300">objetivos diferentes</em></h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 lg:grid-cols-3">
+      <!-- card -->
+      <article class="reveal group relative overflow-hidden rounded-[2rem] border border-moss-700/60 bg-moss-800/50 p-8 transition duration-500 hover:border-moss-500 hover:bg-moss-800">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-moss-700/70 text-moss-200 transition group-hover:bg-clay group-hover:text-cream">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+        </span>
+        <h3 class="mt-6 font-display text-2xl">Emagrecimento com saúde</h3>
+        <p class="mt-3 text-sm leading-relaxed text-moss-200/80">Perda de gordura sustentável, preservando massa magra e sem o efeito sanfona. Reavaliação de bioimpedância a cada 30 dias.</p>
+        <ul class="mt-6 space-y-2.5 text-sm text-moss-200/90">
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Plano alimentar flexível</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Lista de substituições</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Suporte no WhatsApp</li>
+        </ul>
+      </article>
+
+      <article class="reveal group relative overflow-hidden rounded-[2rem] border border-clay/50 bg-gradient-to-b from-moss-800 to-moss-900 p-8 shadow-2xl lg:-mt-6 lg:mb-6">
+        <span class="absolute right-6 top-6 rounded-full bg-clay px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider">Mais procurado</span>
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-clay text-cream">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <h3 class="mt-6 font-display text-2xl">Saúde intestinal & inflamação</h3>
+        <p class="mt-3 text-sm leading-relaxed text-moss-200/80">Protocolo para disbiose, SIBO, intolerâncias e inchaço crônico. Investigação com exames e reintrodução guiada de alimentos.</p>
+        <ul class="mt-6 space-y-2.5 text-sm text-moss-200/90">
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Protocolo 5R completo</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Prescrição de probióticos</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Acompanhamento quinzenal</li>
+        </ul>
+      </article>
+
+      <article class="reveal group relative overflow-hidden rounded-[2rem] border border-moss-700/60 bg-moss-800/50 p-8 transition duration-500 hover:border-moss-500 hover:bg-moss-800">
+        <span class="grid h-14 w-14 place-items-center rounded-2xl bg-moss-700/70 text-moss-200 transition group-hover:bg-clay group-hover:text-cream">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+        </span>
+        <h3 class="mt-6 font-display text-2xl">Equilíbrio hormonal</h3>
+        <p class="mt-3 text-sm leading-relaxed text-moss-200/80">SOP, tireoide, TPM intensa e climatério. Nutrição orientada por ciclo, com foco em sintomas e não só em número na balança.</p>
+        <ul class="mt-6 space-y-2.5 text-sm text-moss-200/90">
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Nutrição ciclo-orientada</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Fitoterapia personalizada</li>
+          <li class="flex gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay"></span>Integração com ginecologista</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTODO (tabs Alpine) ============ -->
+<section id="metodo" class="py-24 lg:py-36" x-data="{tab:1}">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Método Verde Vital</p>
+      <h2 class="mt-4 font-display text-4xl font-light leading-tight lg:text-5xl">Quatro etapas, <em class="italic text-moss-600">zero achismo</em></h2>
+      <p class="mt-5 text-moss-700/85">Um caminho claro do primeiro contato até a autonomia — para você saber sempre onde está e o que vem depois.</p>
+    </div>
+
+    <div class="reveal mt-14 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
+      <!-- lista -->
+      <div class="flex flex-col gap-3">
+        <template x-for="(item, i) in [
+            {n:'01', t:'Escuta e investigação', d:'Uma consulta de 60 minutos onde a gente conversa sobre rotina, sono, humor, digestão, histórico e exames. Nada de questionário genérico.'},
+            {n:'02', t:'Avaliação corporal completa', d:'Bioimpedância, dobras cutâneas e circunferências. Registramos o ponto de partida real, não uma estimativa.'},
+            {n:'03', t:'Plano que cabe na sua vida', d:'Construímos juntas o cardápio a partir do que você já come, do seu orçamento e do tempo que você tem para cozinhar.'},
+            {n:'04', t:'Ajuste contínuo e autonomia', d:'Retornos a cada 30 dias com ajustes finos. O objetivo final é você não precisar mais de mim.'}
+          ]" :key="i">
+          <button @click="tab = i+1"
+                  :class="tab === i+1 ? 'border-moss-600 bg-moss-800 text-cream shadow-xl shadow-moss-800/20' : 'border-moss-100 bg-white/70 text-moss-800 hover:border-moss-300'"
+                  class="flex items-start gap-4 rounded-3xl border p-5 text-left transition duration-300">
+            <span class="font-display text-2xl font-light opacity-60" x-text="item.n"></span>
+            <span class="pt-1">
+              <span class="block font-semibold" x-text="item.t"></span>
+              <span x-show="tab === i+1" x-collapse class="mt-2 block text-sm leading-relaxed opacity-80" x-text="item.d"></span>
+            </span>
+          </button>
+        </template>
+      </div>
+
+      <!-- visual -->
+      <div class="relative min-h-[26rem] overflow-hidden rounded-[3rem] bg-moss-100">
+        <template x-for="(img, i) in [
+            'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=1200&q=80'
+          ]" :key="i">
+          <img x-show="tab === i+1" x-transition:enter="transition duration-700 ease-out" x-transition:enter-start="opacity-0 scale-105" x-transition:enter-end="opacity-100 scale-100"
+               :src="img" alt="" class="absolute inset-0 h-full w-full object-cover">
+        </template>
+        <div class="absolute inset-0 bg-gradient-to-t from-moss-900/60 to-transparent"></div>
+        <div class="absolute bottom-8 left-8 right-8 text-cream">
+          <p class="font-display text-3xl font-light" x-text="['Escuta e investigação','Avaliação corporal','Plano personalizado','Ajuste e autonomia'][tab-1]"></p>
+          <p class="mt-1 text-sm text-moss-100/80" x-text="['Consulta inicial de 60 min','Bioimpedância profissional','Cardápio flexível','Retorno mensal'][tab-1]"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS (carrossel Alpine) ============ -->
+<section id="depoimentos" class="bg-sand/50 py-24 lg:py-32"
+         x-data="{ i:0, items:[
+            {n:'Camila Ribeiro', r:'Perdeu 14kg em 7 meses', t:'Eu vinha de cinco anos de dietas malucas e efeito sanfona. Com a Marina, pela primeira vez, eu comi pão. E emagreci. A diferença é que agora eu entendo o porquê de cada escolha.', a:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80'},
+            {n:'Juliana Prado', r:'SOP — ciclo regulado', t:'Meu ciclo estava irregular há três anos. Em quatro meses de acompanhamento voltou a vir sozinho, a acne sumiu e minha energia é outra. Nenhum médico tinha olhado para a minha alimentação antes.', a:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80'},
+            {n:'Renata Almeida', r:'Intestino e inchaço', t:'Vivia estufada, com dor e sem entender o motivo. O protocolo intestinal mudou minha vida — parei de acordar com o abdômen inchado e voltei a usar as roupas que eu gostava.', a:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80'},
+            {n:'Patrícia Nunes', r:'Climatério', t:'Achei que ganhar peso na menopausa era destino. A Marina me mostrou que não era. Estou mais forte aos 52 do que estava aos 40, sem passar fome um único dia.', a:'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=80'}
+         ]}">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="reveal text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Histórias reais</p>
+      <h2 class="mt-4 font-display text-4xl font-light lg:text-5xl">Elas já passaram por aqui</h2>
+    </div>
+
+    <div class="reveal relative mt-14 rounded-[2.5rem] bg-white p-9 shadow-xl shadow-moss-900/5 lg:p-14">
+      <svg class="h-10 w-10 text-moss-200" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9 4.5C6.1 6.2 4 9.4 4 13.4c0 3.6 2 6.1 4.9 6.1 2.4 0 4.2-1.8 4.2-4.1 0-2.2-1.6-3.9-3.7-3.9-.4 0-.9.1-1.1.2.4-1.9 2.2-3.9 4.4-5l-2.8-2.2Zm9.1 0c-3.8 1.7-5.9 4.9-5.9 8.9 0 3.6 2 6.1 4.9 6.1 2.4 0 4.2-1.8 4.2-4.1 0-2.2-1.6-3.9-3.7-3.9-.4 0-.9.1-1.1.2.4-1.9 2.2-3.9 4.4-5L19 4.5Z"/></svg>
+
+      <template x-for="(t, idx) in items" :key="idx">
+        <div x-show="i === idx" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+          <p class="mt-6 font-display text-2xl font-light leading-relaxed text-moss-900 lg:text-[1.9rem]" x-text="'“' + t.t + '”'"></p>
+          <div class="mt-8 flex items-center gap-4">
+            <img :src="t.a" alt="" class="h-14 w-14 rounded-full object-cover">
+            <div>
+              <p class="font-semibold" x-text="t.n"></p>
+              <p class="text-sm text-clay" x-text="t.r"></p>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div class="mt-10 flex items-center justify-between border-t border-moss-100 pt-7">
+        <div class="flex gap-2">
+          <template x-for="(t, idx) in items" :key="idx">
+            <button @click="i = idx" :class="i === idx ? 'w-9 bg-moss-700' : 'w-2.5 bg-moss-200 hover:bg-moss-300'" class="h-2.5 rounded-full transition-all duration-300" :aria-label="'Depoimento ' + (idx+1)"></button>
+          </template>
+        </div>
+        <div class="flex gap-2">
+          <button @click="i = (i - 1 + items.length) % items.length" class="grid h-11 w-11 place-items-center rounded-full border border-moss-200 transition hover:bg-moss-50" aria-label="Anterior">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button @click="i = (i + 1) % items.length" class="grid h-11 w-11 place-items-center rounded-full border border-moss-200 transition hover:bg-moss-50" aria-label="Próximo">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24 lg:py-32" x-data="{open:1}">
+  <div class="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1.4fr]">
+    <div class="reveal">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Perguntas frequentes</p>
+      <h2 class="mt-4 font-display text-4xl font-light leading-tight">Ainda com<br><em class="italic text-moss-600">alguma dúvida?</em></h2>
+      <p class="mt-5 text-moss-700/85">Se a sua pergunta não estiver aqui, é só chamar no WhatsApp — respondo pessoalmente.</p>
+      <a href="#contato" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-moss-700 underline underline-offset-4 transition hover:text-clay">Falar comigo
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="reveal space-y-3">
+      <template x-for="(q, i) in [
+        {p:'O atendimento é presencial ou online?', r:'Ambos. Atendo presencialmente em Pinheiros (São Paulo) às terças e quintas, e online por videochamada nos demais dias. O plano alimentar e o acompanhamento são exatamente os mesmos nas duas modalidades.'},
+        {p:'Preciso levar exames na primeira consulta?', r:'Se você tiver exames dos últimos 12 meses, traga. Se não tiver, sem problema: eu avalio e, se necessário, solicito os exames que fizerem sentido para o seu caso na própria consulta.'},
+        {p:'Vou precisar cortar carboidrato, glúten ou lactose?', r:'Não como regra. Restrições só entram quando há indicação clínica clara — sintoma, exame ou teste de reintrodução. Dieta restritiva sem motivo é o caminho mais rápido para o abandono.'},
+        {p:'Em quanto tempo vejo resultado?', r:'A maioria das pacientes relata melhora de energia, sono e digestão já nas duas primeiras semanas. Mudanças de composição corporal aparecem de forma consistente a partir do segundo mês.'},
+        {p:'Atende convênio?', r:'Não atendo por convênio, mas emito recibo com CRN para reembolso. A maioria dos planos com cobertura de nutrição reembolsa entre 50% e 100% do valor.'},
+        {p:'Como funciona o suporte entre as consultas?', r:'Você tem um canal direto comigo no WhatsApp em horário comercial para dúvidas pontuais — leitura de rótulo, dúvida de substituição, situação de viagem ou evento.'}
+      ]" :key="i">
+        <div class="overflow-hidden rounded-2xl border border-moss-100 bg-white/70 transition" :class="open === i+1 && 'border-moss-300 shadow-lg shadow-moss-900/5'">
+          <button @click="open = open === i+1 ? null : i+1" class="flex w-full items-center justify-between gap-6 p-6 text-left">
+            <span class="font-semibold text-moss-900" x-text="q.p"></span>
+            <span :class="open === i+1 ? 'rotate-45 bg-moss-800 text-cream' : 'bg-moss-100 text-moss-600'" class="grid h-8 w-8 shrink-0 place-items-center rounded-full transition duration-300">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </button>
+          <div x-show="open === i+1" x-collapse>
+            <p class="px-6 pb-6 leading-relaxed text-moss-700/85" x-text="q.r"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CONTATO ============ -->
+<section id="contato" class="px-6 pb-24 lg:pb-32">
+  <div class="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[3rem] bg-moss-800 px-8 py-16 lg:px-16 lg:py-20">
+    <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1600&q=80" alt="" class="absolute inset-0 h-full w-full object-cover opacity-[0.15]">
+    <div class="absolute -right-24 -top-24 h-96 w-96 bg-clay/25 blob"></div>
+
+    <div class="relative grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="text-cream">
+        <h2 class="font-display text-4xl font-light leading-tight lg:text-5xl">Vamos começar pelo<br><em class="italic text-moss-200">seu primeiro passo?</em></h2>
+        <p class="mt-6 max-w-md leading-relaxed text-moss-100/80">Preencha ao lado e minha secretária entra em contato em até 24 horas úteis com os horários disponíveis e todas as informações.</p>
+
+        <ul class="mt-10 space-y-5 text-sm">
+          <li class="flex items-center gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-moss-700/60"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="text-moss-100/90">Rua dos Pinheiros, 1240 — cj. 82<br>Pinheiros, São Paulo — SP</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-moss-700/60"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.8a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <span class="text-moss-100/90">(11) 98844-2100<br><span class="text-moss-300">seg a sex, 9h às 18h</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <form x-data="{sent:false}" @submit.prevent="sent = true" class="rounded-[2rem] bg-cream p-7 shadow-2xl lg:p-9">
+        <template x-if="!sent">
+          <div class="space-y-4">
+            <h3 class="font-display text-2xl">Agendar avaliação</h3>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-moss-600" for="v-nome">Nome completo</label>
+              <input id="v-nome" required type="text" placeholder="Como você se chama?" class="w-full rounded-xl border border-moss-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-moss-300 focus:border-moss-500 focus:ring-4 focus:ring-moss-100">
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-moss-600" for="v-tel">WhatsApp</label>
+                <input id="v-tel" required type="tel" placeholder="(11) 90000-0000" class="w-full rounded-xl border border-moss-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-moss-300 focus:border-moss-500 focus:ring-4 focus:ring-moss-100">
+              </div>
+              <div>
+                <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-moss-600" for="v-mail">E-mail</label>
+                <input id="v-mail" required type="email" placeholder="voce@email.com" class="w-full rounded-xl border border-moss-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-moss-300 focus:border-moss-500 focus:ring-4 focus:ring-moss-100">
+              </div>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-moss-600" for="v-obj">Seu principal objetivo</label>
+              <select id="v-obj" class="w-full rounded-xl border border-moss-200 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-moss-500 focus:ring-4 focus:ring-moss-100">
+                <option>Emagrecimento com saúde</option>
+                <option>Saúde intestinal e inflamação</option>
+                <option>Equilíbrio hormonal / SOP</option>
+                <option>Nutrição esportiva</option>
+                <option>Ainda não sei, quero orientação</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-moss-600" for="v-msg">Conte um pouco (opcional)</label>
+              <textarea id="v-msg" rows="3" placeholder="O que te trouxe até aqui?" class="w-full resize-none rounded-xl border border-moss-200 bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-moss-300 focus:border-moss-500 focus:ring-4 focus:ring-moss-100"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-moss-800 py-4 text-sm font-semibold text-cream transition hover:bg-moss-700">Enviar solicitação</button>
+            <p class="text-center text-xs text-moss-500">Seus dados estão seguros e não são compartilhados.</p>
+          </div>
+        </template>
+
+        <template x-if="sent">
+          <div class="py-12 text-center">
+            <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-moss-100 text-moss-600">
+              <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <h3 class="mt-6 font-display text-2xl">Recebido!</h3>
+            <p class="mt-2 text-sm text-moss-600">Entramos em contato em até 24 horas úteis.</p>
+          </div>
+        </template>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-moss-100 bg-moss-50/50 py-14">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-4 lg:px-10">
+    <div class="lg:col-span-2">
+      <div class="flex items-center gap-2.5">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-moss-600 text-cream">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="font-display text-xl font-semibold">Verde Vital</span>
+      </div>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-moss-600">Nutrição funcional e integrativa em São Paulo. Dra. Marina Vasques — CRN-3 24801.</p>
+      <div class="mt-6 flex gap-3">
+        <a href="#" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-moss-200 text-moss-600 transition hover:bg-moss-800 hover:text-cream"><svg class="h-[1.125rem] w-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-moss-200 text-moss-600 transition hover:bg-moss-800 hover:text-cream"><svg class="h-[1.125rem] w-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></a>
+        <a href="#" aria-label="WhatsApp" class="grid h-10 w-10 place-items-center rounded-full border border-moss-200 text-moss-600 transition hover:bg-moss-800 hover:text-cream"><svg class="h-[1.125rem] w-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-moss-500">Navegação</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-moss-700">
+        <li><a class="transition hover:text-clay" href="#sobre">Sobre</a></li>
+        <li><a class="transition hover:text-clay" href="#atendimento">Atendimento</a></li>
+        <li><a class="transition hover:text-clay" href="#metodo">Método</a></li>
+        <li><a class="transition hover:text-clay" href="#faq">Dúvidas</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-moss-500">Contato</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-moss-700">
+        <li>(11) 98844-2100</li>
+        <li>contato@verdevital.com.br</li>
+        <li>Pinheiros — São Paulo/SP</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto mt-12 max-w-7xl border-t border-moss-100 px-6 pt-7 text-xs text-moss-500 lg:px-10">
+    © 2026 Verde Vital Nutrição. Todos os direitos reservados.
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

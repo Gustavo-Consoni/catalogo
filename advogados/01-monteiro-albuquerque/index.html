@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monteiro & Albuquerque — Sociedade de Advogados</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-navy:   #0F1E33;
+  --color-navy2:  #1B2E4B;
+  --color-brass:  #B8925A;
+  --color-lbrass: #D8BC8C;
+  --color-cream:  #F5F1EA;
+  --color-paper:  #FBF9F5;
+  --color-slate:  #5B6676;
+
+  --font-display: "Libre Caslon Display", Georgia, serif;
+  --font-serif:   "Libre Caslon Text", Georgia, serif;
+  --font-sans:    Manrope, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+  body{background:#FBF9F5}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+  .rule{display:inline-block;width:2.5rem;height:1px;background:currentColor;vertical-align:middle}
+  .fade{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .fade.in{opacity:1;transform:none}
+  .field{width:100%;border:1px solid rgb(15 30 51 / .14);background:#fff;padding:.9rem 1rem;font-size:15px;outline:none;transition:border-color .3s,box-shadow .3s}
+  .field:focus{border-color:#B8925A;box-shadow:0 0 0 3px rgb(184 146 90 / .15)}
+}
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans text-navy antialiased selection:bg-brass selection:text-white">
+
+<!-- ========= TOPBAR ========= -->
+<div class="hidden bg-navy text-[12px] text-white/60 md:block">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2.5">
+    <p>Sociedade de Advogados inscrita na OAB/SP sob nº 00.000</p>
+    <div class="flex items-center gap-7">
+      <a href="tel:+551130000000" class="transition hover:text-lbrass">(11) 3000-0000</a>
+      <a href="mailto:contato@monteiroalbuquerque.adv.br" class="transition hover:text-lbrass">contato@monteiroalbuquerque.adv.br</a>
+      <span>Seg–Sex · 9h às 18h</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========= HEADER ========= -->
+<div x-data="{ open:false, scrolled:false }" x-init="addEventListener('scroll',()=>scrolled=scrollY>40)" class="sticky top-0 z-50">
+  <header :class="scrolled ? 'shadow-[0_8px_30px_-12px_rgba(15,30,51,.25)]' : ''" class="border-b border-navy/8 bg-paper/95 backdrop-blur transition-shadow duration-500">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="#" class="flex items-center gap-3.5">
+        <span class="grid h-11 w-11 shrink-0 place-items-center whitespace-nowrap border border-brass font-display text-[15px] text-brass"><span>M<span class="text-navy/30">·</span>A</span></span>
+        <span class="leading-tight">
+          <span class="block font-display text-[1.35rem]">Monteiro & Albuquerque</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[.3em] text-slate">Advogados · desde 1987</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-9 text-[13px] font-medium text-navy/75 lg:flex">
+        <a href="#escritorio" class="transition hover:text-brass">O Escritório</a>
+        <a href="#areas" class="transition hover:text-brass">Áreas de Atuação</a>
+        <a href="#equipe" class="transition hover:text-brass">Equipe</a>
+        <a href="#publicacoes" class="transition hover:text-brass">Publicações</a>
+        <a href="#contato" class="bg-navy px-6 py-3 text-white transition hover:bg-brass">Agendar consulta</a>
+      </nav>
+      <button @click="open=!open" class="lg:hidden" aria-label="Menu">
+        <svg x-show="!open" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-cloak x-show="open" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav x-cloak x-show="open" x-collapse class="border-t border-navy/8 lg:hidden">
+      <div class="flex flex-col px-6 py-4 text-[15px]">
+        <a @click="open=false" href="#escritorio" class="border-b border-navy/6 py-3.5">O Escritório</a>
+        <a @click="open=false" href="#areas" class="border-b border-navy/6 py-3.5">Áreas de Atuação</a>
+        <a @click="open=false" href="#equipe" class="border-b border-navy/6 py-3.5">Equipe</a>
+        <a @click="open=false" href="#publicacoes" class="border-b border-navy/6 py-3.5">Publicações</a>
+        <a @click="open=false" href="#contato" class="mt-4 bg-navy py-3.5 text-center text-white">Agendar consulta</a>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<!-- ========= HERO ========= -->
+<section class="relative overflow-hidden bg-navy text-white">
+  <img src="https://images.unsplash.com/photo-1436450412740-6b988f486c6b?auto=format&fit=crop&w=2000&q=80" alt="Colunas de um tribunal" class="absolute inset-0 h-full w-full object-cover opacity-30">
+  <div class="absolute inset-0 bg-linear-to-r from-navy via-navy/90 to-navy/40"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:py-36">
+    <div class="lg:col-span-7">
+      <p class="eyebrow text-lbrass"><span class="rule mr-4"></span>Advocacia empresarial e patrimonial</p>
+      <h1 class="mt-8 font-display text-5xl leading-[1.05] sm:text-6xl lg:text-[4.6rem]">
+        Tradição que <em class="font-serif italic text-lbrass">orienta</em><br class="hidden sm:block"> decisões importantes.
+      </h1>
+      <p class="mt-8 max-w-xl text-[17px] leading-[1.8] text-white/70">
+        Há quase quatro décadas assessoramos empresas, famílias e investidores em questões
+        societárias, tributárias, contratuais e sucessórias, com atendimento próximo e técnico.
+      </p>
+      <div class="mt-11 flex flex-wrap gap-4">
+        <a href="#contato" class="group inline-flex items-center gap-3 bg-brass px-8 py-4 text-[14px] font-semibold text-navy transition hover:bg-lbrass">
+          Agendar uma consulta
+          <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#areas" class="inline-flex items-center border border-white/25 px-8 py-4 text-[14px] font-medium transition hover:border-lbrass hover:text-lbrass">Conhecer as áreas</a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-4 lg:col-start-9 lg:self-end">
+      <div class="border border-white/12 bg-white/[.04] p-8 backdrop-blur-sm">
+        <p class="font-serif text-xl italic leading-relaxed text-white/85">“A boa advocacia começa muito antes do processo: está no conselho dado no momento certo.”</p>
+        <div class="mt-7 flex items-center gap-4 border-t border-white/10 pt-6">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Dr. Ricardo Monteiro" class="h-12 w-12 rounded-full object-cover grayscale">
+          <div>
+            <p class="text-[14px] font-semibold">Dr. Ricardo Monteiro</p>
+            <p class="text-[12px] text-white/50">Sócio fundador</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <div class="relative border-t border-white/10">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 px-6 md:grid-cols-4"
+         x-data="{ go:false }" x-intersect.once="go=true">
+      <template x-for="(s,i) in [{n:38,suf:'',l:'anos de atuação'},{n:24,suf:'',l:'advogados'},{n:9,suf:'',l:'áreas do direito'},{n:3,suf:'',l:'unidades'}]" :key="i">
+        <div :class="i>0 ? 'md:border-l md:border-white/10' : ''" class="py-8 md:px-8"
+             x-data="{ v:0 }" x-effect="if(go){ let t=0; const id=setInterval(()=>{ t++; v=Math.round(s.n*Math.min(t/40,1)); if(t>=40) clearInterval(id) },30) }">
+          <p class="font-display text-4xl text-lbrass" x-text="v+s.suf"></p>
+          <p class="mt-1 text-[13px] text-white/55" x-text="s.l"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= O ESCRITÓRIO ========= -->
+<section id="escritorio" class="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+  <div class="grid items-center gap-16 lg:grid-cols-2">
+    <div class="fade relative">
+      <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=80" alt="Biblioteca do escritório" class="aspect-[4/5] w-full object-cover">
+      <div class="absolute -bottom-8 -right-4 hidden w-64 bg-navy p-7 text-white sm:block lg:-right-10">
+        <p class="font-display text-5xl text-lbrass">1987</p>
+        <p class="mt-2 text-[13px] leading-relaxed text-white/65">Fundado em São Paulo, com unidades em Campinas e Ribeirão Preto.</p>
+      </div>
+    </div>
+    <div class="fade">
+      <p class="eyebrow text-brass"><span class="rule mr-4"></span>O escritório</p>
+      <h2 class="mt-6 font-display text-4xl leading-tight lg:text-5xl">Uma banca construída sobre relações de longo prazo.</h2>
+      <p class="mt-7 text-[16px] leading-[1.9] text-slate">
+        Nascemos como um escritório de família e crescemos sem perder o que nos trouxe até aqui:
+        conhecer a fundo cada cliente. Muitos dos que nos procuraram nos anos 1990 seguem conosco,
+        agora acompanhados de filhos e netos à frente dos negócios.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        <div class="border-l-2 border-brass pl-5">
+          <h3 class="font-serif text-lg font-bold">Sócio responsável</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-slate">Todo caso tem um sócio que acompanha do primeiro contato ao encerramento.</p>
+        </div>
+        <div class="border-l-2 border-brass pl-5">
+          <h3 class="font-serif text-lg font-bold">Visão preventiva</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-slate">Priorizamos contratos e estruturas que evitam litígios futuros.</p>
+        </div>
+        <div class="border-l-2 border-brass pl-5">
+          <h3 class="font-serif text-lg font-bold">Relatórios claros</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-slate">Andamento dos casos em linguagem objetiva, sem juridiquês.</p>
+        </div>
+        <div class="border-l-2 border-brass pl-5">
+          <h3 class="font-serif text-lg font-bold">Sigilo absoluto</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-slate">Protocolos de confidencialidade em todas as etapas do atendimento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ÁREAS (tabs) ========= -->
+<section id="areas" class="bg-cream py-24 lg:py-32"
+  x-data="{ a:0, areas:[
+    {t:'Direito Empresarial', d:'Assessoria contínua para empresas de médio e grande porte, da constituição à reorganização societária.', i:['Constituição e reestruturação de sociedades','Acordos de sócios e quotistas','Fusões, aquisições e due diligence','Governança corporativa']},
+    {t:'Direito Tributário',  d:'Planejamento tributário lícito e defesa em autuações nas esferas administrativa e judicial.', i:['Planejamento tributário','Defesa em autos de infração','Recuperação de créditos','Consultoria em regimes especiais']},
+    {t:'Contratos',           d:'Elaboração, revisão e negociação de contratos civis e comerciais com foco na prevenção de riscos.', i:['Contratos comerciais e de distribuição','Locações comerciais','Contratos de prestação de serviços','Negociação e renegociação']},
+    {t:'Família e Sucessões', d:'Planejamento sucessório e patrimonial com sensibilidade para questões familiares.', i:['Holding familiar','Testamentos e inventários','Pactos antenupciais','Doações com reserva de usufruto']},
+    {t:'Direito Imobiliário', d:'Segurança jurídica em operações imobiliárias residenciais, comerciais e rurais.', i:['Due diligence imobiliária','Incorporação e loteamento','Regularização de imóveis','Usucapião']},
+    {t:'Contencioso Cível',   d:'Atuação estratégica em litígios cíveis e empresariais em todas as instâncias.', i:['Ações de cobrança e execução','Responsabilidade civil','Recuperação judicial','Arbitragem e mediação']}
+  ] }">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="fade flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow text-brass"><span class="rule mr-4"></span>Áreas de atuação</p>
+        <h2 class="mt-6 max-w-xl font-display text-4xl leading-tight lg:text-5xl">Atuação integrada em seis frentes.</h2>
+      </div>
+      <p class="max-w-sm text-[15px] leading-relaxed text-slate">Equipes dedicadas que trabalham em conjunto quando o caso exige uma visão completa.</p>
+    </div>
+
+    <div class="fade mt-14 grid gap-8 lg:grid-cols-12">
+      <div class="flex gap-2 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
+        <template x-for="(ar,k) in areas" :key="k">
+          <button @click="a=k" :class="a===k ? 'bg-navy text-white lg:border-brass' : 'bg-white/60 text-navy/70 hover:text-navy lg:bg-transparent lg:border-navy/10'"
+                  class="group flex shrink-0 items-center justify-between gap-6 px-5 py-4 text-left text-[15px] font-medium transition-all duration-300 lg:border-l-2 lg:py-5">
+            <span><span class="mr-3 font-display text-brass" x-text="String(k+1).padStart(2,'0')"></span><span x-text="ar.t"></span></span>
+            <svg :class="a===k ? 'opacity-100' : 'opacity-0'" class="hidden h-4 w-4 transition lg:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </template>
+      </div>
+
+      <div class="relative bg-white p-8 shadow-[0_30px_60px_-30px_rgba(15,30,51,.25)] sm:p-12 lg:col-span-8">
+        <template x-for="(ar,k) in areas" :key="k">
+          <div x-show="a===k" x-transition:enter="transition duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+            <p class="font-display text-7xl text-brass/20" x-text="String(k+1).padStart(2,'0')"></p>
+            <h3 class="mt-2 font-display text-3xl" x-text="ar.t"></h3>
+            <p class="mt-5 max-w-xl text-[16px] leading-[1.85] text-slate" x-text="ar.d"></p>
+            <ul class="mt-9 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+              <template x-for="it in ar.i" :key="it">
+                <li class="flex items-start gap-3 border-b border-navy/8 pb-4 text-[15px]">
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                  <span x-text="it"></span>
+                </li>
+              </template>
+            </ul>
+            <a href="#contato" class="mt-10 inline-flex items-center gap-2 text-[14px] font-semibold text-brass transition hover:gap-4">Falar com um especialista <span>→</span></a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= COMO TRABALHAMOS ========= -->
+<section class="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+  <div class="fade text-center">
+    <p class="eyebrow text-brass">Como trabalhamos</p>
+    <h2 class="mx-auto mt-6 max-w-2xl font-display text-4xl leading-tight lg:text-5xl">Do primeiro contato à solução, com transparência.</h2>
+  </div>
+  <div class="mt-16 grid gap-px bg-navy/10 md:grid-cols-4">
+    <div class="fade bg-paper p-8">
+      <p class="font-display text-5xl text-brass/40">I</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">Escuta inicial</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Reunião para entender o contexto, os objetivos e a urgência do caso.</p>
+    </div>
+    <div class="fade bg-paper p-8">
+      <p class="font-display text-5xl text-brass/40">II</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">Análise técnica</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Estudo de documentos, jurisprudência e alternativas possíveis.</p>
+    </div>
+    <div class="fade bg-paper p-8">
+      <p class="font-display text-5xl text-brass/40">III</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">Proposta clara</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Estratégia apresentada por escrito, com etapas, prazos estimados e honorários.</p>
+    </div>
+    <div class="fade bg-paper p-8">
+      <p class="font-display text-5xl text-brass/40">IV</p>
+      <h3 class="mt-6 font-serif text-xl font-bold">Acompanhamento</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Atualizações periódicas e um canal direto com o advogado responsável.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= EQUIPE (modal) ========= -->
+<section id="equipe" class="bg-navy py-24 text-white lg:py-32"
+  x-data="{ sel:null, time:[
+    {n:'Dr. Ricardo Monteiro',    c:'Sócio fundador',  a:'Empresarial e Societário', oab:'OAB/SP 000.001', f:'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80', b:'Graduado pela Faculdade de Direito do Largo São Francisco, mestre em Direito Comercial. Atua há mais de 35 anos em operações societárias e reorganizações empresariais.'},
+    {n:'Dra. Beatriz Albuquerque',c:'Sócia fundadora', a:'Família e Sucessões',      oab:'OAB/SP 000.002', f:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80', b:'Especialista em Direito de Família pela PUC-SP. Coordena a área de planejamento patrimonial e sucessório, com foco em holdings familiares.'},
+    {n:'Dr. Eduardo Vasques',     c:'Sócio',           a:'Tributário',               oab:'OAB/SP 000.003', f:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80', b:'Doutor em Direito Tributário, professor convidado em cursos de pós-graduação. Lidera a defesa em processos administrativos fiscais.'},
+    {n:'Dra. Camila Rezende',     c:'Sócia',           a:'Contencioso Cível',        oab:'OAB/SP 000.004', f:'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80', b:'Atua em litígios empresariais complexos e arbitragens. Membro de comissões de mediação e arbitragem da OAB/SP.'}
+  ] }" @keydown.window.escape="sel=null">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="fade flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow text-lbrass"><span class="rule mr-4"></span>Equipe</p>
+        <h2 class="mt-6 font-display text-4xl leading-tight lg:text-5xl">Sócios</h2>
+      </div>
+      <p class="max-w-sm text-[15px] leading-relaxed text-white/55">Clique em um perfil para conhecer a formação e a atuação de cada sócio.</p>
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <template x-for="(p,k) in time" :key="k">
+        <button @click="sel=p" class="group text-left">
+          <div class="relative overflow-hidden">
+            <img :src="p.f" :alt="p.n" class="aspect-[3/4] w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0">
+            <div class="absolute inset-0 bg-linear-to-t from-navy via-transparent to-transparent opacity-80"></div>
+            <span class="absolute bottom-4 right-4 grid h-10 w-10 place-items-center border border-white/30 text-white transition group-hover:border-brass group-hover:bg-brass">+</span>
+          </div>
+          <h3 class="mt-5 font-serif text-xl" x-text="p.n"></h3>
+          <p class="mt-1 text-[13px] text-lbrass" x-text="p.c + ' · ' + p.a"></p>
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <div x-cloak x-show="sel" x-transition.opacity class="fixed inset-0 z-[70] flex items-center justify-center bg-navy/85 p-5 backdrop-blur-sm" @click.self="sel=null">
+    <div x-show="sel" x-transition.scale.95 class="grid max-h-[90vh] w-full max-w-3xl overflow-auto bg-paper text-navy md:grid-cols-2">
+      <img :src="sel?.f" :alt="sel?.n" class="h-72 w-full object-cover md:h-full">
+      <div class="relative p-9">
+        <button @click="sel=null" class="absolute right-5 top-5 text-navy/50 hover:text-navy" aria-label="Fechar"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <p class="eyebrow text-brass" x-text="sel?.c"></p>
+        <h3 class="mt-4 font-display text-3xl" x-text="sel?.n"></h3>
+        <p class="mt-1 text-[13px] text-slate" x-text="sel?.oab"></p>
+        <p class="mt-6 text-[15px] leading-[1.85] text-slate" x-text="sel?.b"></p>
+        <div class="mt-8 border-t border-navy/10 pt-6">
+          <p class="text-[12px] font-semibold uppercase tracking-[.2em] text-navy/50">Área principal</p>
+          <p class="mt-1 font-serif text-lg" x-text="sel?.a"></p>
+        </div>
+        <a href="#contato" @click="sel=null" class="mt-8 inline-block bg-navy px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-brass">Agendar com este sócio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= PUBLICAÇÕES ========= -->
+<section id="publicacoes" class="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+  <div class="fade flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <p class="eyebrow text-brass"><span class="rule mr-4"></span>Publicações</p>
+      <h2 class="mt-6 font-display text-4xl leading-tight lg:text-5xl">Artigos e análises</h2>
+    </div>
+    <a href="#" class="text-[14px] font-semibold text-brass">Ver todas →</a>
+  </div>
+  <div class="mt-14 grid gap-10 md:grid-cols-3">
+    <article class="fade group">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"></div>
+      <p class="mt-6 text-[12px] font-semibold uppercase tracking-[.2em] text-brass">Sucessões · 12 nov 2026</p>
+      <h3 class="mt-3 font-serif text-xl leading-snug transition group-hover:text-brass">Holding familiar: quando ela faz sentido e quando não faz</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Os critérios que avaliamos antes de recomendar a estrutura a uma família empresária.</p>
+    </article>
+    <article class="fade group">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"></div>
+      <p class="mt-6 text-[12px] font-semibold uppercase tracking-[.2em] text-brass">Tributário · 28 out 2026</p>
+      <h3 class="mt-3 font-serif text-xl leading-snug transition group-hover:text-brass">O que muda para as empresas com a transição da reforma tributária</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Um guia prático sobre o período de convivência entre os sistemas.</p>
+    </article>
+    <article class="fade group">
+      <div class="overflow-hidden"><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=900&q=80" alt="" class="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105"></div>
+      <p class="mt-6 text-[12px] font-semibold uppercase tracking-[.2em] text-brass">Contratos · 09 out 2026</p>
+      <h3 class="mt-3 font-serif text-xl leading-snug transition group-hover:text-brass">Cláusulas que todo acordo de sócios deveria ter</h3>
+      <p class="mt-3 text-[14px] leading-relaxed text-slate">Saída, sucessão, não concorrência e resolução de impasses.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section class="bg-cream py-24 lg:py-32">
+  <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
+    <div class="fade lg:col-span-4">
+      <p class="eyebrow text-brass"><span class="rule mr-4"></span>Dúvidas frequentes</p>
+      <h2 class="mt-6 font-display text-4xl leading-tight">Antes da primeira reunião</h2>
+      <p class="mt-5 text-[15px] leading-relaxed text-slate">Não encontrou sua dúvida? Nossa equipe responde em até um dia útil.</p>
+    </div>
+    <div class="fade lg:col-span-8" x-data="{ q:0 }">
+      <template x-for="(f,k) in [
+        {p:'Como funciona a primeira consulta?', r:'A primeira reunião pode ser presencial ou por videoconferência. Nela, entendemos o caso, analisamos documentos iniciais e indicamos os caminhos possíveis.'},
+        {p:'Como são definidos os honorários?', r:'Os honorários são apresentados por escrito após a análise do caso, observando a Tabela de Honorários da OAB/SP e a complexidade do trabalho.'},
+        {p:'Vocês atendem clientes de outras cidades?', r:'Sim. Além das três unidades, atendemos clientes de todo o Brasil por meio de reuniões virtuais e correspondentes.'},
+        {p:'Quais documentos devo levar?', r:'Recomendamos levar documentos pessoais, contratos relacionados ao caso e qualquer notificação ou correspondência recebida.'},
+        {p:'Como acompanho o andamento do meu caso?', r:'Cada cliente recebe relatórios periódicos e tem um canal direto com o advogado responsável pelo caso.'}
+      ]" :key="k">
+        <div class="border-b border-navy/12">
+          <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-6 py-6 text-left">
+            <span class="font-serif text-lg" x-text="f.p"></span>
+            <span :class="q===k ? 'rotate-45 bg-navy text-white' : 'text-navy'" class="grid h-9 w-9 shrink-0 place-items-center border border-navy/20 text-xl transition duration-300">+</span>
+          </button>
+          <div x-show="q===k" x-collapse><p class="max-w-2xl pb-7 text-[15px] leading-[1.85] text-slate" x-text="f.r"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTATO ========= -->
+<section id="contato" class="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+  <div class="grid gap-16 lg:grid-cols-12">
+    <div class="fade lg:col-span-5">
+      <p class="eyebrow text-brass"><span class="rule mr-4"></span>Contato</p>
+      <h2 class="mt-6 font-display text-4xl leading-tight lg:text-5xl">Agende uma consulta</h2>
+      <p class="mt-6 text-[16px] leading-[1.85] text-slate">Preencha o formulário e um de nossos advogados entrará em contato para entender sua necessidade.</p>
+
+      <div class="mt-12 space-y-8" x-data="{ u:0 }">
+        <div class="flex gap-2">
+          <template x-for="(c,k) in ['São Paulo','Campinas','Ribeirão Preto']" :key="k">
+            <button @click="u=k" :class="u===k ? 'bg-navy text-white' : 'border border-navy/15 text-navy/70'" class="px-4 py-2 text-[13px] font-medium transition" x-text="c"></button>
+          </template>
+        </div>
+        <template x-for="(e,k) in [
+          {end:'Av. Brigadeiro Faria Lima, 0000 — 12º andar, Itaim Bibi', tel:'(11) 3000-0000'},
+          {end:'Rua José Paulino, 0000 — Sala 804, Centro', tel:'(19) 3000-0000'},
+          {end:'Av. Presidente Vargas, 0000 — 5º andar, Jardim Santa Ângela', tel:'(16) 3000-0000'}
+        ]" :key="k">
+          <div x-show="u===k" class="space-y-5">
+            <div class="flex gap-4"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p class="text-[15px]" x-text="e.end"></p></div>
+            <div class="flex gap-4"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><p class="text-[15px]" x-text="e.tel"></p></div>
+            <div class="flex gap-4"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brass" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p class="text-[15px]">Segunda a sexta, das 9h às 18h</p></div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <form x-data="{ ok:false, area:'' }" @submit.prevent="ok=true" class="fade bg-cream p-8 sm:p-12 lg:col-span-7">
+      <div x-show="!ok" class="grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label class="mb-2 block text-[13px] font-semibold">Nome completo</label>
+          <input required class="field" type="text" placeholder="Seu nome">
+        </div>
+        <div>
+          <label class="mb-2 block text-[13px] font-semibold">E-mail</label>
+          <input required class="field" type="email" placeholder="voce@email.com">
+        </div>
+        <div>
+          <label class="mb-2 block text-[13px] font-semibold">Telefone</label>
+          <input required class="field" type="tel" placeholder="(00) 00000-0000">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="mb-3 block text-[13px] font-semibold">Área de interesse</label>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="t in ['Empresarial','Tributário','Contratos','Família','Imobiliário','Contencioso']" :key="t">
+              <button type="button" @click="area=t" :class="area===t ? 'border-navy bg-navy text-white' : 'border-navy/15 bg-white text-navy/70 hover:border-brass'" class="border px-4 py-2 text-[13px] transition" x-text="t"></button>
+            </template>
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="mb-2 block text-[13px] font-semibold">Descreva brevemente sua necessidade</label>
+          <textarea rows="4" class="field resize-none" placeholder="Não inclua informações sigilosas neste formulário."></textarea>
+        </div>
+        <label class="flex items-start gap-3 text-[13px] text-slate sm:col-span-2">
+          <input required type="checkbox" class="mt-1 accent-[#0F1E33]">
+          Concordo com o tratamento dos meus dados conforme a Política de Privacidade (LGPD).
+        </label>
+        <button class="bg-navy py-4 text-[14px] font-semibold text-white transition hover:bg-brass sm:col-span-2">Enviar solicitação</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-16 text-center">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-full border border-brass text-brass"><svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 class="mt-7 font-display text-3xl">Solicitação recebida</h3>
+        <p class="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-slate">Entraremos em contato em até um dia útil para agendar sua consulta.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="bg-navy text-white/60">
+  <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <p class="font-display text-2xl text-white">Monteiro & Albuquerque</p>
+      <p class="mt-2 text-[11px] uppercase tracking-[.3em] text-lbrass">Sociedade de Advogados</p>
+      <p class="mt-6 max-w-sm text-[14px] leading-relaxed">Advocacia empresarial e patrimonial em São Paulo, Campinas e Ribeirão Preto desde 1987.</p>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold uppercase tracking-[.2em] text-white">Navegação</p>
+      <ul class="mt-5 space-y-3 text-[14px]">
+        <li><a href="#escritorio" class="hover:text-lbrass">O Escritório</a></li>
+        <li><a href="#areas" class="hover:text-lbrass">Áreas de Atuação</a></li>
+        <li><a href="#equipe" class="hover:text-lbrass">Equipe</a></li>
+        <li><a href="#publicacoes" class="hover:text-lbrass">Publicações</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-[12px] font-semibold uppercase tracking-[.2em] text-white">Contato</p>
+      <ul class="mt-5 space-y-3 text-[14px]">
+        <li>(11) 3000-0000</li>
+        <li>contato@monteiroalbuquerque.adv.br</li>
+        <li><a href="#" class="hover:text-lbrass">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-[12px] md:flex-row md:justify-between">
+      <p>© 2026 Monteiro & Albuquerque Sociedade de Advogados · OAB/SP 00.000</p>
+      <p>Conteúdo informativo, em conformidade com o Provimento 205/2021 do CFOAB.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.12});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

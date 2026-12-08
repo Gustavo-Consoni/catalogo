@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marina Sales — Psicóloga</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF7F2;
+  --color-plum:  #3E2A47;
+  --color-plum2: #5B4466;
+  --color-lav:   #B9A7D9;
+  --color-lav2:  #E7DFF3;
+  --color-blush: #F1C9BD;
+  --color-peach: #F7E4DA;
+  --color-mute:  #7B6B80;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans:  Karla, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#FBF7F2;color:#3E2A47}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  [x-cloak]{display:none!important}
+}
+
+@layer components {
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .eyebrow{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#7B6B80}
+  .inp{width:100%;border-bottom:1.5px solid rgb(62 42 71 / .2);background:transparent;padding:.8rem .1rem;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#3E2A47}
+  .arch{border-radius:999px 999px 1.5rem 1.5rem}
+}
+
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}50%{border-radius:58% 42% 38% 62%/55% 60% 40% 45%}}
+.blob{animation:morph 14s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 40s linear infinite}
+</style>
+<script>
+function marina(){
+  return {
+    scrolled:false, menu:false,
+    // respiração
+    padroes:{
+      quadrada:{nome:'Respiração quadrada',desc:'4 tempos para inspirar, segurar, soltar e segurar. Ajuda a desacelerar.',fases:[['Inspire',4],['Segure',4],['Expire',4],['Segure',4]]},
+      p478:{nome:'4 · 7 · 8',desc:'Expiração longa, que ajuda a relaxar o corpo antes de dormir.',fases:[['Inspire',4],['Segure',7],['Expire',8]]},
+      coerencia:{nome:'Coerência',desc:'Ritmo suave de 5 segundos para inspirar e 5 para soltar.',fases:[['Inspire',5],['Expire',5]]}
+    },
+    p:'quadrada', rodando:false, fim:false, fi:0, t:0, total:0, ciclos:0, timer:null, DUR:60,
+    get fase(){ return this.padroes[this.p].fases[this.fi] },
+    get escala(){
+      if(!this.rodando&&!this.fim) return .62;
+      const [n,d]=this.fase, k=Math.min(this.t/d,1), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      if(n==='Inspire') return .55+.45*e;
+      if(n==='Expire') return 1-.45*e;
+      const ant=this.padroes[this.p].fases[(this.fi+this.padroes[this.p].fases.length-1)%this.padroes[this.p].fases.length][0];
+      return ant==='Inspire'?1:.55;
+    },
+    iniciar(){
+      this.parar(); this.fim=false; this.rodando=true; this.fi=0; this.t=0; this.total=0; this.ciclos=0;
+      let last=performance.now();
+      this.timer=setInterval(()=>{
+        const now=performance.now(), dt=(now-last)/1000; last=now;
+        this.t+=dt; this.total+=dt;
+        if(this.t>=this.fase[1]){
+          this.t=0; this.fi=(this.fi+1)%this.padroes[this.p].fases.length;
+          if(this.fi===0){ this.ciclos++; if(this.total>=this.DUR){ this.parar(); this.fim=true } }
+        }
+      },40);
+    },
+    parar(){ clearInterval(this.timer); this.rodando=false },
+    trocar(k){ this.p=k; this.parar(); this.fim=false },
+    // contato
+    form:{nome:'',email:'',tel:'',formato:'Online',msg:''}, ok:false, news:'', newsOk:false
+  }
+}
+</script>
+</head>
+<body x-data="marina()" @scroll.window="scrolled=scrollY>20" class="font-sans antialiased">
+
+<!-- NAV -->
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-500" :class="scrolled?'bg-cream/85 backdrop-blur-md py-3':'py-5'">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 lg:px-8">
+    <a href="#" class="leading-none">
+      <span class="font-serif text-[1.7rem] italic">Marina Sales</span>
+      <span class="ml-2 hidden text-xs tracking-[.2em] text-mute uppercase sm:inline">Psicóloga · CRP 06/000000</span>
+    </a>
+    <nav class="hidden items-center gap-8 text-[.95rem] md:flex">
+      <a href="#sobre" class="hover:text-plum2">Sobre</a>
+      <a href="#pausa" class="hover:text-plum2">Pausa</a>
+      <a href="#temas" class="hover:text-plum2">Temas</a>
+      <a href="#primeira" class="hover:text-plum2">Primeira sessão</a>
+      <a href="#contato" class="rounded-full border border-plum/25 px-5 py-2 transition hover:bg-plum hover:text-cream">Agendar</a>
+    </nav>
+    <button class="md:hidden" @click="menu=!menu" aria-label="Menu"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></button>
+  </div>
+  <div x-cloak x-show="menu" x-collapse class="md:hidden">
+    <nav class="flex flex-col gap-1 px-5 pt-4 pb-2 font-serif text-2xl" @click="menu=false">
+      <a href="#sobre" class="py-1.5">Sobre</a><a href="#pausa" class="py-1.5">Pausa de 1 minuto</a><a href="#temas" class="py-1.5">Temas</a><a href="#primeira" class="py-1.5">Primeira sessão</a><a href="#contato" class="py-1.5 italic">Agendar →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-32 pb-24 lg:pt-40 lg:pb-32">
+  <div class="blob absolute -right-40 -top-20 h-[34rem] w-[34rem] bg-lav2"></div>
+  <div class="blob absolute -left-48 bottom-0 h-96 w-96 bg-peach" style="animation-delay:-6s"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
+    <div class="reveal order-2 lg:order-1">
+      <p class="eyebrow">Psicoterapia para adultos · online e presencial</p>
+      <h1 class="mt-6 font-serif text-[clamp(3rem,7vw,5.8rem)] leading-[.95] font-normal">Ninguém deveria carregar tudo <em class="text-plum2">em silêncio</em>.</h1>
+      <p class="mt-8 max-w-lg text-lg leading-relaxed text-mute">Sou psicóloga e acompanho pessoas em momentos de ansiedade, cansaço e mudança. Um espaço sem pressa para você se escutar com mais gentileza.</p>
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a href="#contato" class="rounded-full bg-plum px-8 py-4 text-cream transition hover:bg-plum2">Agendar uma conversa</a>
+        <a href="#pausa" class="group flex items-center gap-3 text-plum">
+          <span class="grid h-12 w-12 place-items-center rounded-full border border-plum/25 transition group-hover:bg-lav2"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          Fazer uma pausa de 1 minuto
+        </a>
+      </div>
+    </div>
+    <div class="reveal relative order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none" style="transition-delay:.15s">
+      <div class="arch relative aspect-[3/4] overflow-hidden bg-lav2">
+        <img src="https://images.unsplash.com/photo-1484863137850-59afcfe05386?w=900&q=80&auto=format&fit=crop" alt="Marina Sales sorrindo em seu consultório" class="h-full w-full object-cover">
+      </div>
+      <svg class="spin absolute -bottom-10 -left-10 h-36 w-36" viewBox="0 0 200 200">
+        <defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#FBF7F2"/>
+        <text font-family="Karla" font-size="15" letter-spacing="5" fill="#3E2A47"><textPath href="#c">ESCUTA · ACOLHIMENTO · CUIDADO · </textPath></text>
+        <path d="M100 82c6-10 22-8 22 5 0 12-22 26-22 26S78 99 78 87c0-13 16-15 22-5Z" fill="#F1C9BD"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="py-24 lg:py-32">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+    <div class="reveal">
+      <p class="eyebrow">Sobre mim</p>
+      <div class="mt-8 grid grid-cols-2 gap-4">
+        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&q=80&auto=format&fit=crop" alt="Caderno e óculos" class="aspect-square rounded-3xl object-cover">
+        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600&q=80&auto=format&fit=crop" alt="Planta" class="mt-10 aspect-square rounded-3xl object-cover">
+      </div>
+    </div>
+    <div class="reveal">
+      <h2 class="font-serif text-[clamp(2.3rem,4.8vw,3.8rem)] leading-[1.05]">Oi, eu sou a Marina.</h2>
+      <div class="mt-8 space-y-5 text-[1.08rem] leading-[1.8] text-mute">
+        <p>Sou psicóloga clínica há nove anos. Comecei atendendo em um serviço-escola e, desde então, acompanho principalmente adultos e jovens adultos que chegam dizendo coisas como <em class="font-serif text-xl text-plum">"eu sei que deveria estar bem, mas não estou"</em>.</p>
+        <p>Trabalho com a Terapia Cognitivo-Comportamental e a Terapia de Aceitação e Compromisso. Na prática, isso significa um processo colaborativo: entendemos juntos o que está acontecendo e construímos, no seu ritmo, outras formas de lidar.</p>
+      </div>
+      <dl class="mt-10 grid gap-6 border-t border-plum/10 pt-8 sm:grid-cols-3">
+        <div><dt class="eyebrow">Formação</dt><dd class="mt-2 font-serif text-xl">Psicologia — USP</dd></div>
+        <div><dt class="eyebrow">Especialização</dt><dd class="mt-2 font-serif text-xl">TCC e ACT</dd></div>
+        <div><dt class="eyebrow">Registro</dt><dd class="mt-2 font-serif text-xl">CRP 06/000000</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- PAUSA / RESPIRAÇÃO -->
+<section id="pausa" class="relative overflow-hidden bg-plum py-24 text-cream lg:py-32">
+  <div class="absolute inset-0 opacity-30" style="background:radial-gradient(circle at 70% 40%,#5B4466,transparent 55%)"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <p class="eyebrow !text-lav">Uma pausa de 1 minuto</p>
+      <h2 class="mt-5 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.02]">Antes de qualquer coisa, <em class="text-blush">respire</em>.</h2>
+      <p class="mt-6 max-w-md leading-relaxed text-cream/70">Escolha um ritmo e acompanhe o círculo. É um pequeno exercício de autocuidado que você pode repetir sempre que precisar.</p>
+      <div class="mt-10 space-y-3">
+        <template x-for="(v,k) in padroes" :key="k">
+          <button @click="trocar(k)" class="flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition" :class="p===k?'border-lav bg-cream/10':'border-cream/15 hover:border-cream/35'">
+            <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border" :class="p===k?'border-blush':'border-cream/40'"><span x-show="p===k" class="h-2.5 w-2.5 rounded-full bg-blush"></span></span>
+            <span><span class="block font-serif text-xl" x-text="v.nome"></span><span class="mt-0.5 block text-sm text-cream/60" x-text="v.desc"></span></span>
+          </button>
+        </template>
+      </div>
+      <p class="mt-6 text-xs text-cream/45">Exercício de bem-estar. Não substitui acompanhamento psicológico.</p>
+    </div>
+
+    <div class="reveal flex flex-col items-center">
+      <div class="relative grid h-[min(80vw,26rem)] w-[min(80vw,26rem)] place-items-center">
+        <div class="absolute inset-0 rounded-full border border-cream/10"></div>
+        <div class="absolute inset-[8%] rounded-full border border-dashed border-cream/15"></div>
+        <div class="blob absolute inset-[6%] bg-lav/25" :style="'transform:scale('+escala+')'"></div>
+        <div class="blob absolute inset-[14%] bg-lav/45" :style="'transform:scale('+escala+');animation-delay:-4s'"></div>
+        <div class="absolute inset-[24%] rounded-full bg-gradient-to-br from-blush to-lav shadow-[0_0_80px_rgba(241,201,189,.35)]" :style="'transform:scale('+escala+')'"></div>
+        <div class="relative text-center text-plum">
+          <template x-if="!rodando && !fim"><p class="font-serif text-3xl italic">Pronto?</p></template>
+          <template x-if="rodando">
+            <div><p class="font-serif text-4xl italic" x-text="fase[0]"></p><p class="mt-1 text-5xl font-light tabular-nums" x-text="Math.ceil(fase[1]-t)"></p></div>
+          </template>
+          <template x-if="fim"><p class="px-6 font-serif text-2xl italic leading-tight">Obrigada por se dar esse minuto.</p></template>
+        </div>
+      </div>
+      <div class="mt-10 flex items-center gap-4">
+        <button x-show="!rodando" @click="iniciar()" class="rounded-full bg-cream px-8 py-3.5 text-plum transition hover:bg-blush" x-text="fim?'Repetir':'Começar'"></button>
+        <button x-cloak x-show="rodando" @click="parar()" class="rounded-full border border-cream/30 px-8 py-3.5 transition hover:bg-cream/10">Pausar</button>
+      </div>
+      <div class="mt-6 h-1 w-56 overflow-hidden rounded-full bg-cream/10"><div class="h-full bg-blush transition-[width] duration-200" :style="'width:'+Math.min(total/DUR*100,100)+'%'"></div></div>
+      <p class="mt-3 text-sm text-cream/50"><span x-text="ciclos"></span> ciclos · <span x-text="Math.min(Math.floor(total),DUR)"></span>s de 60s</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMAS -->
+<section id="temas" class="py-24 lg:py-32">
+  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow">O que costuma chegar ao consultório</p>
+      <h2 class="mt-5 font-serif text-[clamp(2.3rem,4.8vw,3.8rem)] leading-[1.05]">Temas que acompanho com mais frequência.</h2>
+    </div>
+    <div class="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-plum/10 sm:grid-cols-2 lg:grid-cols-3">
+      <template x-for="(t,i) in [
+        ['Ansiedade','Preocupação constante, aperto no peito, pensamentos acelerados.'],
+        ['Esgotamento','Quando o trabalho ocupa tudo e o descanso não descansa.'],
+        ['Autoestima','A voz interna crítica que nunca acha que está bom.'],
+        ['Transições','Mudança de cidade, carreira, fim de ciclo, maternidade.'],
+        ['Luto','Perdas de pessoas, de relações, de planos.'],
+        ['Relacionamentos','Padrões que se repetem e limites difíceis de colocar.']
+      ]">
+        <div class="group relative bg-cream p-8 transition-colors duration-500 hover:bg-lav2">
+          <span class="font-serif text-lg italic text-mute" x-text="'0'+(i+1)"></span>
+          <h3 class="mt-6 font-serif text-3xl" x-text="t[0]"></h3>
+          <p class="mt-3 leading-relaxed text-mute" x-text="t[1]"></p>
+          <svg class="absolute right-8 top-8 h-6 w-6 -rotate-45 opacity-0 transition duration-500 group-hover:rotate-0 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- PRIMEIRA SESSÃO -->
+<section id="primeira" class="bg-peach/60 py-24 lg:py-32">
+  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+    <div class="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
+      <div><p class="eyebrow">Primeira sessão</p><h2 class="mt-5 font-serif text-[clamp(2.3rem,4.8vw,3.8rem)] leading-[1.05]">Não precisa chegar sabendo o que dizer.</h2></div>
+      <p class="max-w-md leading-relaxed text-mute lg:justify-self-end">É normal sentir um friozinho na barriga. Por isso, aqui vai o que acontece antes, durante e depois do nosso primeiro encontro.</p>
+    </div>
+    <div class="mt-16 grid gap-10 md:grid-cols-3">
+      <div class="reveal"><div class="flex items-center gap-4"><span class="grid h-14 w-14 place-items-center rounded-full bg-cream font-serif text-2xl italic">a</span><span class="h-px flex-1 bg-plum/15"></span></div><h3 class="mt-6 font-serif text-2xl">Antes</h3><p class="mt-3 leading-relaxed text-mute">Você me chama no WhatsApp ou pelo formulário. Respondo pessoalmente, tiro dúvidas e combinamos dia e formato.</p></div>
+      <div class="reveal" style="transition-delay:.1s"><div class="flex items-center gap-4"><span class="grid h-14 w-14 place-items-center rounded-full bg-cream font-serif text-2xl italic">b</span><span class="h-px flex-1 bg-plum/15"></span></div><h3 class="mt-6 font-serif text-2xl">Durante</h3><p class="mt-3 leading-relaxed text-mute">50 minutos para você contar o que te trouxe, do jeito que conseguir. Eu explico como trabalho e respondo o que quiser saber.</p></div>
+      <div class="reveal" style="transition-delay:.2s"><div class="flex items-center gap-4"><span class="grid h-14 w-14 place-items-center rounded-full bg-cream font-serif text-2xl italic">c</span><span class="h-px flex-1 bg-plum/15"></span></div><h3 class="mt-6 font-serif text-2xl">Depois</h3><p class="mt-3 leading-relaxed text-mute">Você decide se quer seguir. Se sim, combinamos a frequência, geralmente semanal, e um horário fixo para você.</p></div>
+    </div>
+    <div class="reveal mt-16 grid gap-4 sm:grid-cols-2">
+      <div class="flex items-center gap-5 rounded-3xl bg-cream p-6">
+        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lav2"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+        <div><h3 class="font-serif text-2xl">Online</h3><p class="text-sm text-mute">Por vídeo, em plataforma segura. Cadastro ativo no e-Psi.</p></div>
+      </div>
+      <div class="flex items-center gap-5 rounded-3xl bg-cream p-6">
+        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-blush/60"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><h3 class="font-serif text-2xl">Presencial</h3><p class="text-sm text-mute">Consultório na Vila Madalena, São Paulo. Às terças e quintas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTAS / BLOG -->
+<section class="py-24 lg:py-32">
+  <div class="mx-auto max-w-6xl px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div><p class="eyebrow">Cartas</p><h2 class="mt-5 font-serif text-[clamp(2.3rem,4.8vw,3.8rem)] leading-[1.05]">Textos para ler com calma.</h2></div>
+      <a href="#" class="border-b border-plum/30 pb-1 text-sm hover:border-plum">Ver todos os textos</a>
+    </div>
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      <a href="#" class="reveal group"><div class="overflow-hidden rounded-3xl"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800&q=80&auto=format&fit=crop" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"></div><p class="mt-5 text-sm text-mute">Ansiedade · 6 min</p><h3 class="mt-2 font-serif text-2xl leading-snug group-hover:italic">Por que a ansiedade aparece justo quando você deita para dormir</h3></a>
+      <a href="#" class="reveal group" style="transition-delay:.1s"><div class="overflow-hidden rounded-3xl"><img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=800&q=80&auto=format&fit=crop" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"></div><p class="mt-5 text-sm text-mute">Autocuidado · 4 min</p><h3 class="mt-2 font-serif text-2xl leading-snug group-hover:italic">Descansar não é prêmio: é parte do caminho</h3></a>
+      <a href="#" class="reveal group" style="transition-delay:.2s"><div class="overflow-hidden rounded-3xl"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80&auto=format&fit=crop" alt="" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"></div><p class="mt-5 text-sm text-mute">Terapia · 5 min</p><h3 class="mt-2 font-serif text-2xl leading-snug group-hover:italic">Cinco dúvidas comuns de quem nunca fez terapia</h3></a>
+    </div>
+    <form @submit.prevent="newsOk=true" class="reveal mt-20 flex flex-col items-start gap-6 rounded-[2rem] bg-lav2 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+      <div><h3 class="font-serif text-3xl">Uma carta por mês, sem spam.</h3><p class="mt-2 text-mute">Reflexões curtas e exercícios simples para o dia a dia.</p></div>
+      <div x-show="!newsOk" class="flex w-full max-w-md gap-2">
+        <input required type="email" x-model="news" placeholder="seu@email.com" class="min-w-0 flex-1 rounded-full bg-cream px-5 py-3.5 outline-none focus:ring-2 focus:ring-plum/30">
+        <button class="shrink-0 rounded-full bg-plum px-6 py-3.5 text-cream hover:bg-plum2">Assinar</button>
+      </div>
+      <p x-cloak x-show="newsOk" class="font-serif text-2xl italic">Pronto! A próxima carta chega no seu e-mail. ✉</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pb-24 lg:pb-32" x-data="{f:-1}">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[.7fr_1.3fr] lg:px-8">
+    <div class="reveal"><p class="eyebrow">Dúvidas</p><h2 class="mt-5 font-serif text-[clamp(2.3rem,4.8vw,3.8rem)] leading-[1.05]">Perguntas que muita gente faz.</h2></div>
+    <div class="reveal">
+      <template x-for="(it,i) in [
+        ['Como sei se preciso de terapia?','Não é preciso estar em crise para começar. Se algo tem ocupado muito espaço na sua cabeça ou atrapalhado sua rotina, já é um bom motivo para conversar.'],
+        ['Quanto tempo dura o processo?','Cada processo tem seu tempo. Combinamos objetivos juntos e conversamos de tempos em tempos sobre como você está e se faz sentido continuar.'],
+        ['Você emite recibo para reembolso?','Sim. Emito recibo para você solicitar reembolso ao seu plano de saúde, quando ele oferece essa opção.'],
+        ['E se eu precisar remarcar?','Basta avisar com 24 horas de antecedência para remarcarmos dentro da mesma semana, sempre que possível.']
+      ]">
+        <div class="border-b border-plum/10">
+          <button @click="f=f===i?-1:i" class="flex w-full items-center justify-between gap-6 py-6 text-left font-serif text-2xl"><span x-text="it[0]"></span><span class="text-3xl font-light transition" :class="f===i&&'rotate-45'">+</span></button>
+          <div x-show="f===i" x-collapse><p class="pb-6 leading-relaxed text-mute" x-text="it[1]"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="relative overflow-hidden bg-lav2/60 py-24 lg:py-32">
+  <div class="blob absolute -right-32 -bottom-32 h-96 w-96 bg-blush/50"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-2 lg:px-8">
+    <div class="reveal">
+      <p class="eyebrow">Contato</p>
+      <h2 class="mt-5 font-serif text-[clamp(2.6rem,5.5vw,4.4rem)] leading-[1]">Vamos conversar?</h2>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-mute">Escreva quando se sentir pronto. Eu mesma respondo, normalmente no mesmo dia.</p>
+      <a href="#" class="mt-10 inline-flex items-center gap-3 rounded-full bg-[#25D366] px-7 py-4 font-medium text-white transition hover:brightness-95">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        Conversar no WhatsApp
+      </a>
+      <p class="mt-6 text-sm text-mute">(XX) 90000-0000 · contato@marinasales.com.br</p>
+    </div>
+    <form @submit.prevent="ok=true" class="reveal rounded-[2rem] bg-cream p-8 sm:p-10">
+      <div x-show="!ok" class="space-y-5">
+        <input required x-model="form.nome" class="inp" placeholder="Seu nome">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <input required type="email" x-model="form.email" class="inp" placeholder="E-mail">
+          <input x-model="form.tel" class="inp" placeholder="WhatsApp">
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <template x-for="f in ['Online','Presencial','Ainda não sei']"><button type="button" @click="form.formato=f" class="rounded-full border px-4 py-2 text-sm transition" :class="form.formato===f?'border-plum bg-plum text-cream':'border-plum/20'" x-text="f"></button></template>
+        </div>
+        <textarea x-model="form.msg" rows="3" class="inp resize-none" placeholder="Se quiser, conte brevemente o que te trouxe"></textarea>
+        <label class="flex items-start gap-3 text-sm text-mute"><input required type="checkbox" class="mt-1 accent-[#3E2A47]">Autorizo o uso dos meus dados para retorno do contato, conforme a LGPD.</label>
+        <button class="w-full rounded-full bg-plum py-4 text-cream transition hover:bg-plum2">Enviar mensagem</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-12 text-center">
+        <p class="font-serif text-5xl italic">Obrigada, <span x-text="form.nome.split(' ')[0]"></span>.</p>
+        <p class="mx-auto mt-4 max-w-xs text-mute">Recebi sua mensagem e respondo em breve. Cuide-se até lá.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-plum text-cream/60">
+  <div class="mx-auto max-w-6xl px-5 py-12 lg:px-8">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <p class="font-serif text-2xl italic text-cream">Marina Sales</p>
+      <p class="text-sm">Psicóloga · CRP 06/000000 · Cadastro e-Psi ativo · © 2026</p>
+    </div>
+    <p class="mt-8 border-t border-cream/10 pt-6 text-xs leading-relaxed text-cream/45">Este site não é um serviço de emergência. Em situação de crise, ligue 188 (CVV, 24 horas, gratuito) ou 192 (SAMU).</p>
+  </div>
+</footer>
+
+<a href="#contato" class="fixed right-5 bottom-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105" aria-label="WhatsApp">
+  <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

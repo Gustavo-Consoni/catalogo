@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaiser Club — Barbearia por assinatura</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-abyss:  #05060D;
+  --color-carbon: #0A0D1A;
+  --color-iris:   #8B5CF6;
+  --color-aqua:   #22D3EE;
+  --color-fuchs:  #E879F9;
+  --color-glow:   #EEF0FF;
+
+  --font-display: Sora, system-ui, sans-serif;
+  --font-sans:    Outfit, system-ui, sans-serif;
+}
+
+@layer base {
+  [x-cloak]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:7rem}
+  body{background:#05060D;color:#EEF0FF;font-family:var(--font-sans);overflow-x:hidden}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  ::selection{background:#8B5CF6;color:#fff}
+}
+
+@layer components {
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.42;will-change:transform}
+  .b1{width:46vw;height:46vw;left:-10vw;top:-12vw;background:radial-gradient(circle at 35% 35%,#8B5CF6,#3B1D8F 68%);animation:d1 28s ease-in-out infinite}
+  .b2{width:40vw;height:40vw;right:-8vw;top:14vh;background:radial-gradient(circle at 55% 45%,#22D3EE,#0B4E63 70%);animation:d2 34s ease-in-out infinite}
+  .b3{width:38vw;height:38vw;left:26vw;bottom:-14vw;background:radial-gradient(circle at 45% 55%,#E879F9,#6B1E70 70%);opacity:.3;animation:d3 30s ease-in-out infinite}
+  @keyframes d1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(9vw,7vh,0) scale(1.16)}}
+  @keyframes d2{0%,100%{transform:translate3d(0,0,0) scale(1.06)}50%{transform:translate3d(-8vw,11vh,0) scale(.9)}}
+  @keyframes d3{0%,100%{transform:translate3d(0,0,0) scale(.95)}50%{transform:translate3d(7vw,-9vh,0) scale(1.2)}}
+
+  .glass{
+    background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.028) 45%,rgba(255,255,255,.045));
+    -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 1px 0 0 rgba(255,255,255,.14) inset,0 24px 60px -32px rgba(0,0,0,.85);
+  }
+  .glow-ring{position:relative}
+  .glow-ring::before{
+    content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+    background:linear-gradient(130deg,#8B5CF6,#22D3EE,#E879F9);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;
+  }
+  .glow-ring:hover::before{opacity:1}
+  .grad{background:linear-gradient(105deg,#22D3EE,#8B5CF6 45%,#E879F9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn-glow{box-shadow:0 12px 40px -12px #8B5CF6,0 0 0 1px rgba(255,255,255,.10) inset}
+  .rail{scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .noise::after{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+</style>
+</head>
+
+<body x-data="{ menu:false, modal:false }" class="antialiased">
+
+<div class="aurora"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="fixed inset-x-0 top-4 z-50 px-4">
+  <div class="glass mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 pl-6">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-iris to-aqua font-display text-sm font-bold text-abyss">K</span>
+      <span class="font-display text-lg font-semibold tracking-tight">Kaiser<span class="text-aqua">.</span>club</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex">
+      <template x-for="l in [['O clube','#clube'],['Serviços','#servicos'],['Planos','#planos'],['Mestres','#mestres'],['Unidades','#unidades']]">
+        <a :href="l[1]" x-text="l[0]" class="text-sm text-glow/65 transition hover:text-glow"></a>
+      </template>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button @click="modal=true" class="btn-glow hidden rounded-xl bg-gradient-to-r from-iris to-aqua px-6 py-3 text-sm font-semibold text-abyss transition hover:brightness-110 sm:block">Assinar agora</button>
+      <button @click="menu=!menu" class="glass grid h-11 w-11 place-items-center rounded-xl lg:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path x-show="!menu" d="M2 6h16M2 12h16M2 18h16" stroke-linecap="round"/><path x-show="menu" x-cloak d="M4 4l12 12M16 4L4 16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav x-show="menu" x-cloak x-transition class="glass mx-auto mt-2 max-w-6xl rounded-2xl p-4 lg:hidden">
+    <template x-for="l in [['O clube','#clube'],['Serviços','#servicos'],['Planos','#planos'],['Mestres','#mestres'],['Unidades','#unidades']]">
+      <a :href="l[1]" x-text="l[0]" @click="menu=false" class="block rounded-xl px-4 py-3 transition hover:bg-white/5"></a>
+    </template>
+  </nav>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="noise relative z-10 px-6 pb-24 pt-36 lg:pt-44">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div>
+        <span class="glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[13px] text-glow/75">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-aqua"></span>
+          </span>
+          412 membros ativos · 3 vagas nesta semana
+        </span>
+
+        <h1 class="font-display mt-7 text-[clamp(2.7rem,6.5vw,4.8rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+          Sua barbearia<br>virou <span class="grad">assinatura</span>.
+        </h1>
+
+        <p class="mt-7 max-w-lg text-lg leading-relaxed text-glow/60">
+          Corte quando quiser, em qualquer uma das cinco unidades, pagando um valor fixo por mês.
+          Sem fila, sem carteira, sem combinar horário no grupo do WhatsApp.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <button @click="modal=true" class="btn-glow rounded-2xl bg-gradient-to-r from-iris to-aqua px-8 py-4 font-semibold text-abyss transition hover:brightness-110">Começar assinatura</button>
+          <a href="#planos" class="glass glow-ring rounded-2xl px-8 py-4 font-semibold transition hover:bg-white/5">Ver planos</a>
+        </div>
+
+        <div class="mt-14 grid grid-cols-3 gap-4">
+          <template x-for="s in [[412,'membros'],[5,'unidades'],[38,'mestres']]">
+            <div x-data="{ n:0, alvo:s[0] }"
+                 x-intersect.once="let t=setInterval(()=>{ n+=Math.ceil(alvo/26); if(n>=alvo){ n=alvo; clearInterval(t) } }, 30)"
+                 class="glass rounded-2xl px-5 py-5">
+              <p class="font-display grad text-3xl font-bold" x-text="n"></p>
+              <p class="mt-1 text-[13px] text-glow/45" x-text="s[1]"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="glass relative overflow-hidden rounded-3xl p-2">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=1000" alt="Barbearia Kaiser" class="aspect-4/5 w-full rounded-[1.35rem] object-cover">
+          <div class="absolute inset-2 rounded-[1.35rem] bg-gradient-to-t from-abyss via-abyss/25 to-transparent"></div>
+
+          <div class="absolute inset-x-6 bottom-6">
+            <p class="text-xs uppercase tracking-[.22em] text-aqua">Próximos horários</p>
+            <div class="mt-3 space-y-2">
+              <template x-for="h in [['Hoje · 18h30','Vila Olímpia','livre'],['Hoje · 20h00','Pinheiros','livre'],['Amanhã · 09h30','Itaim','2 vagas']]">
+                <div class="glass flex items-center justify-between rounded-xl px-4 py-2.5 text-sm">
+                  <span x-text="h[0]"></span>
+                  <span class="text-glow/45" x-text="h[1]"></span>
+                  <span class="rounded-md bg-aqua/15 px-2 py-0.5 text-xs text-aqua" x-text="h[2]"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass absolute -left-5 top-10 hidden rounded-2xl px-5 py-4 sm:block">
+          <p class="font-display text-2xl font-bold">★ 4.9</p>
+          <p class="text-xs text-glow/45">2.140 avaliações</p>
+        </div>
+        <div class="glass absolute -right-4 bottom-24 hidden rounded-2xl px-5 py-4 sm:block">
+          <p class="font-display text-2xl font-bold grad">-38%</p>
+          <p class="text-xs text-glow/45">vs. corte avulso</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ O CLUBE (BENTO) ══════════ -->
+<section id="clube" class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 max-w-2xl">
+      <p class="text-xs uppercase tracking-[.28em] text-aqua">O clube</p>
+      <h2 class="font-display mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-bold leading-tight tracking-tight">
+        Tudo que uma <span class="grad">assinatura</span> deveria ter
+      </h2>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      <div class="glass glow-ring rounded-3xl p-8 lg:col-span-2">
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div class="max-w-sm">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-iris/18 text-2xl">⚡</span>
+            <h3 class="font-display mt-5 text-2xl font-semibold">Agendamento em 8 segundos</h3>
+            <p class="mt-3 leading-relaxed text-glow/55">Abre o app, escolhe unidade e horário, pronto. Cancelamento livre até 2 horas antes, sem multa e sem drama.</p>
+          </div>
+          <div class="glass w-full max-w-[13rem] rounded-2xl p-4">
+            <div class="mb-3 flex items-center justify-between text-xs text-glow/40"><span>Setembro</span><span>2026</span></div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px]">
+              <template x-for="d in 28">
+                <span class="rounded-md py-1.5" :class="[8,14,22].includes(d) ? 'bg-gradient-to-br from-iris to-aqua font-semibold text-abyss' : 'text-glow/35'" x-text="d"></span>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass glow-ring rounded-3xl p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-aqua/18 text-2xl">🗺️</span>
+        <h3 class="font-display mt-5 text-2xl font-semibold">Cinco unidades</h3>
+        <p class="mt-3 leading-relaxed text-glow/55">Vila Olímpia, Pinheiros, Itaim, Moema e Alphaville. Seu plano vale em todas.</p>
+      </div>
+
+      <div class="glass glow-ring rounded-3xl p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-fuchs/18 text-2xl">🧴</span>
+        <h3 class="font-display mt-5 text-2xl font-semibold">Linha própria</h3>
+        <p class="mt-3 leading-relaxed text-glow/55">Pomada, óleo de barba e shampoo Kaiser com 30% off para membros, entregues em casa.</p>
+      </div>
+
+      <div class="glass glow-ring relative overflow-hidden rounded-3xl p-8 lg:col-span-2">
+        <div class="relative z-10 max-w-sm">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-iris/18 text-2xl">🥃</span>
+          <h3 class="font-display mt-5 text-2xl font-semibold">Lounge e bar liberados</h3>
+          <p class="mt-3 leading-relaxed text-glow/55">Chegou cedo? Sinuca, café espresso e uma dose por visita, por conta do clube.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?q=80&w=900" alt="Lounge"
+             class="absolute -right-6 -top-6 hidden h-[130%] w-1/2 rounded-3xl object-cover opacity-25 md:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVIÇOS ══════════ -->
+<section id="servicos" class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-xs uppercase tracking-[.28em] text-aqua">Serviços</p>
+        <h2 class="font-display mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-bold tracking-tight">Inclusos no plano</h2>
+      </div>
+      <p class="max-w-sm text-glow/50">Todos os serviços abaixo estão liberados conforme o seu plano — sem cobrança adicional no balcão.</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <template x-for="(s,i) in [
+        ['Corte executivo','Máquina e tesoura com finalização em pomada matte.','Todos os planos','✂'],
+        ['Barba premium','Toalha quente, navalha e hidratação com óleo de argan.','Prata e Black','🪒'],
+        ['Sobrancelha','Alinhamento na navalha ou na pinça, como preferir.','Todos os planos','◆'],
+        ['Spa facial','Limpeza profunda, esfoliação e máscara de carvão.','Black','✨'],
+        ['Camuflagem','Pigmentação de grisalhos com efeito natural.','Prata e Black','◐'],
+        ['Consultoria de estilo','30 min com um dos mestres para planejar o visual.','Black','☰']
+      ]">
+        <article class="glass glow-ring group rounded-3xl p-7 transition hover:-translate-y-1">
+          <div class="flex items-start justify-between">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/6 text-xl" x-text="s[3]"></span>
+            <span class="rounded-full border border-white/10 px-3 py-1 text-[11px] text-glow/45" x-text="s[2]"></span>
+          </div>
+          <h3 class="font-display mt-6 text-xl font-semibold" x-text="s[0]"></h3>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-glow/55" x-text="s[1]"></p>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PLANOS ══════════ -->
+<section id="planos" x-data="{ anual:true }" class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 text-center">
+      <p class="text-xs uppercase tracking-[.28em] text-aqua">Planos</p>
+      <h2 class="font-display mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-bold tracking-tight">Escolha o seu <span class="grad">nível</span></h2>
+
+      <div class="glass mx-auto mt-9 inline-flex items-center gap-1 rounded-2xl p-1.5">
+        <button @click="anual=false" :class="!anual ? 'bg-gradient-to-r from-iris to-aqua text-abyss' : 'text-glow/55'" class="rounded-xl px-6 py-2.5 text-sm font-semibold transition">Mensal</button>
+        <button @click="anual=true" :class="anual ? 'bg-gradient-to-r from-iris to-aqua text-abyss' : 'text-glow/55'" class="rounded-xl px-6 py-2.5 text-sm font-semibold transition">
+          Anual <span class="ml-1 text-xs opacity-75">−20%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-5 lg:grid-cols-3">
+      <template x-for="(p,i) in [
+        ['Bronze',119,95,'Para quem corta uma vez por mês.',['1 corte executivo por mês','Sobrancelha inclusa','Agendamento no app','Válido em 2 unidades'],false],
+        ['Prata',219,175,'O plano da maioria dos membros.',['2 cortes + 2 barbas por mês','Camuflagem inclusa','Lounge e bar liberados','Válido nas 5 unidades','30% off na linha Kaiser'],true],
+        ['Black',389,311,'Uso ilimitado e prioridade total.',['Cortes e barbas ilimitados','Spa facial mensal','Consultoria de estilo','Horário prioritário','Convidado 1x por mês'],false]
+      ]">
+        <article class="glass relative rounded-3xl p-8" :class="p[5] && 'lg:-mt-4 lg:mb-4'"
+                 :style="p[5] ? 'box-shadow:0 0 0 1px rgba(139,92,246,.5),0 30px 80px -40px #8B5CF6' : ''">
+          <span x-show="p[5]" class="absolute -top-3 left-8 rounded-full bg-gradient-to-r from-iris to-aqua px-4 py-1.5 text-xs font-semibold text-abyss">Mais escolhido</span>
+
+          <h3 class="font-display text-2xl font-semibold" x-text="p[0]"></h3>
+          <p class="mt-2 text-[15px] text-glow/50" x-text="p[3]"></p>
+
+          <div class="mt-7 flex items-end gap-2">
+            <span class="text-lg text-glow/45">R$</span>
+            <span class="font-display text-5xl font-bold leading-none" x-text="anual ? p[2] : p[1]"></span>
+            <span class="pb-1 text-glow/45">/mês</span>
+          </div>
+          <p class="mt-2 h-5 text-[13px] text-aqua" x-text="anual ? ('economia de R$ '+((p[1]-p[2])*12)+' por ano') : ''"></p>
+
+          <button @click="modal=true" class="mt-7 w-full rounded-2xl py-4 font-semibold transition"
+                  :class="p[5] ? 'btn-glow bg-gradient-to-r from-iris to-aqua text-abyss hover:brightness-110' : 'border border-white/12 hover:bg-white/6'">
+            Assinar <span x-text="p[0]"></span>
+          </button>
+
+          <ul class="mt-8 space-y-3.5 border-t border-white/8 pt-7 text-[15px]">
+            <template x-for="f in p[4]">
+              <li class="flex items-start gap-3 text-glow/65">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-aqua" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 8l4 4 8-9"/></svg>
+                <span x-text="f"></span>
+              </li>
+            </template>
+          </ul>
+        </article>
+      </template>
+    </div>
+
+    <p class="mt-10 text-center text-sm text-glow/40">Sem fidelidade no plano mensal · Cancele pelo app a qualquer momento</p>
+  </div>
+</section>
+
+<!-- ══════════ MESTRES ══════════ -->
+<section id="mestres" class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-xs uppercase tracking-[.28em] text-aqua">Os mestres</p>
+        <h2 class="font-display mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-bold tracking-tight">38 profissionais<br>certificados Kaiser</h2>
+      </div>
+      <p class="text-sm text-glow/40">→ arraste para ver mais</p>
+    </div>
+
+    <div class="rail flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
+      <template x-for="m in [
+        ['Vitor Assis','Vila Olímpia','men/11','Fade & platinado','4.98'],
+        ['Karina Lobo','Pinheiros','women/33','Colorimetria','4.97'],
+        ['Ruan Teodoro','Itaim','men/47','Barba clássica','4.96'],
+        ['Sávio Meireles','Moema','men/66','Executivo & social','4.99'],
+        ['Nara Pontes','Alphaville','women/12','Crespos & texturização','4.95']
+      ]">
+        <article class="glass glow-ring w-[74vw] shrink-0 snap-start rounded-3xl p-6 sm:w-[44vw] lg:w-[22rem]">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+              <span class="absolute -inset-1 rounded-full bg-gradient-to-br from-iris to-aqua opacity-70 blur-[6px]"></span>
+              <img :src="'https://randomuser.me/api/portraits/'+m[2]+'.jpg'" :alt="m[0]" class="relative h-16 w-16 rounded-full object-cover">
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-semibold" x-text="m[0]"></h3>
+              <p class="text-sm text-glow/45" x-text="m[1]"></p>
+            </div>
+          </div>
+          <p class="mt-6 text-[15px] text-glow/60" x-text="m[3]"></p>
+          <div class="mt-6 flex items-center justify-between border-t border-white/8 pt-5">
+            <span class="text-sm text-aqua" x-text="'★ '+m[4]"></span>
+            <button @click="modal=true" class="text-sm font-semibold text-glow/70 transition hover:text-glow">Agendar →</button>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display mb-12 text-center text-[clamp(2rem,4.6vw,3.4rem)] font-bold tracking-tight">Quem já é <span class="grad">membro</span></h2>
+    <div class="grid gap-5 md:grid-cols-3">
+      <template x-for="d in [
+        ['Eu gastava R$ 320 por mês entre corte e barba. Com o Prata pago 175 e ainda corto em qualquer unidade perto do escritório.','Rodrigo Pastore','Membro Prata · 2 anos','men/86'],
+        ['O app é absurdamente bom. Marco às 23h de domingo pro dia seguinte e nunca deu problema em dois anos.','Léo Bonfim','Membro Black · 3 anos','men/24'],
+        ['Levei minha filha no convidado mensal e ela adorou. O nível técnico da equipe é o mesmo em todas as unidades.','Alan Kruger','Membro Black · 1 ano','men/59']
+      ]">
+        <figure class="glass rounded-3xl p-7">
+          <div class="text-aqua">★★★★★</div>
+          <blockquote class="mt-5 leading-relaxed text-glow/70" x-text="'“'+d[0]+'”'"></blockquote>
+          <figcaption class="mt-7 flex items-center gap-3 border-t border-white/8 pt-5">
+            <img :src="'https://randomuser.me/api/portraits/'+d[3]+'.jpg'" alt="" class="h-11 w-11 rounded-full object-cover">
+            <div>
+              <p class="font-semibold" x-text="d[1]"></p>
+              <p class="text-[13px] text-glow/40" x-text="d[2]"></p>
+            </div>
+          </figcaption>
+        </figure>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ UNIDADES + CTA ══════════ -->
+<section id="unidades" class="relative z-10 px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="glass overflow-hidden rounded-[2rem]">
+      <div class="grid lg:grid-cols-2">
+        <div class="p-9 lg:p-14">
+          <p class="text-xs uppercase tracking-[.28em] text-aqua">Unidades</p>
+          <h2 class="font-display mt-4 text-[clamp(1.9rem,4vw,3rem)] font-bold leading-tight tracking-tight">Cinco endereços,<br>um único plano</h2>
+
+          <div class="mt-9 space-y-2">
+            <template x-for="u in [
+              ['Vila Olímpia','R. Fiandeiras, 890','10h – 22h'],
+              ['Pinheiros','R. dos Pinheiros, 512','10h – 22h'],
+              ['Itaim Bibi','R. João Cachoeira, 77','09h – 21h'],
+              ['Moema','Al. dos Nhambiquaras, 1204','10h – 21h'],
+              ['Alphaville','Al. Rio Negro, 500','09h – 20h']
+            ]">
+              <div class="glass flex items-center justify-between rounded-2xl px-5 py-4 transition hover:bg-white/8">
+                <div>
+                  <p class="font-semibold" x-text="u[0]"></p>
+                  <p class="text-[13px] text-glow/45" x-text="u[1]"></p>
+                </div>
+                <span class="text-[13px] text-aqua" x-text="u[2]"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <div class="relative min-h-[22rem]">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1200" alt="Unidade Kaiser" class="absolute inset-0 h-full w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-abyss via-abyss/40 to-transparent lg:bg-gradient-to-r"></div>
+          <div class="absolute inset-x-8 bottom-8 lg:inset-x-12">
+            <p class="font-display text-2xl font-semibold">Primeira visita por nossa conta.</p>
+            <p class="mt-2 text-glow/55">Assine hoje e o primeiro corte não é cobrado no plano.</p>
+            <button @click="modal=true" class="btn-glow mt-6 rounded-2xl bg-gradient-to-r from-iris to-aqua px-7 py-3.5 font-semibold text-abyss transition hover:brightness-110">Quero minha vaga</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MODAL ══════════ -->
+<div x-show="modal" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4">
+  <div x-show="modal" x-transition.opacity @click="modal=false" class="absolute inset-0 bg-abyss/85 backdrop-blur-md"></div>
+
+  <div x-show="modal" x-transition:enter="transition duration-400 ease-out" x-transition:enter-start="opacity-0 translate-y-8 scale-95"
+       x-data="{ ok:false, plano:'Prata' }"
+       class="glass relative w-full max-w-lg rounded-3xl p-8 lg:p-10">
+    <button @click="modal=false" class="absolute right-5 top-5 text-glow/45 transition hover:text-glow">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20" stroke-linecap="round"/></svg>
+    </button>
+
+    <div x-show="!ok">
+      <h3 class="font-display text-2xl font-bold">Entrar para o clube</h3>
+      <p class="mt-2 text-glow/55">Leva menos de um minuto. Sem cartão agora.</p>
+
+      <form @submit.prevent="ok=true" class="mt-8 space-y-4">
+        <input required type="text" placeholder="Nome completo" class="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-4 outline-none transition placeholder:text-glow/30 focus:border-aqua">
+        <input required type="email" placeholder="E-mail" class="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-4 outline-none transition placeholder:text-glow/30 focus:border-aqua">
+        <input required type="tel" placeholder="Celular" class="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-4 outline-none transition placeholder:text-glow/30 focus:border-aqua">
+
+        <div>
+          <p class="mb-3 text-sm text-glow/45">Plano desejado</p>
+          <div class="grid grid-cols-3 gap-2">
+            <template x-for="p in ['Bronze','Prata','Black']">
+              <button type="button" @click="plano=p" x-text="p"
+                      :class="plano===p ? 'bg-gradient-to-r from-iris to-aqua text-abyss font-semibold' : 'border border-white/10 text-glow/60 hover:bg-white/5'"
+                      class="rounded-xl py-3 text-sm transition"></button>
+            </template>
+          </div>
+        </div>
+
+        <button class="btn-glow w-full rounded-2xl bg-gradient-to-r from-iris to-aqua py-4 font-semibold text-abyss transition hover:brightness-110">Garantir minha vaga</button>
+        <p class="text-center text-xs text-glow/35">Restam 3 vagas para setembro.</p>
+      </form>
+    </div>
+
+    <div x-show="ok" x-cloak x-transition class="py-6 text-center">
+      <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-iris to-aqua text-abyss">
+        <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 10l5 5 11-13"/></svg>
+      </span>
+      <h3 class="font-display mt-6 text-2xl font-bold">Vaga reservada</h3>
+      <p class="mx-auto mt-3 max-w-xs text-glow/55">Enviamos o link de ativação do plano <span class="text-aqua" x-text="plano"></span> para o seu e-mail.</p>
+      <button @click="modal=false; ok=false" class="mt-8 rounded-2xl border border-white/12 px-7 py-3 font-semibold transition hover:bg-white/6">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ RODAPÉ ══════════ -->
+<footer class="relative z-10 px-6 pb-10 pt-16">
+  <div class="mx-auto max-w-6xl">
+    <div class="glass rounded-[2rem] p-9 lg:p-12">
+      <div class="grid gap-10 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-iris to-aqua font-display font-bold text-abyss">K</span>
+            <span class="font-display text-xl font-semibold">Kaiser<span class="text-aqua">.</span>club</span>
+          </div>
+          <p class="mt-5 max-w-xs leading-relaxed text-glow/50">
+            A primeira barbearia por assinatura de São Paulo. Cinco unidades, 38 mestres,
+            um plano só.
+          </p>
+          <div class="mt-6 flex gap-2">
+            <template x-for="s in ['IG','TT','YT','IN']">
+              <a href="#" class="glass grid h-10 w-10 place-items-center rounded-xl text-xs text-glow/60 transition hover:text-aqua" x-text="s"></a>
+            </template>
+          </div>
+        </div>
+
+        <div>
+          <p class="mb-5 text-sm font-semibold">Clube</p>
+          <ul class="space-y-3 text-sm text-glow/50">
+            <template x-for="l in [['O clube','#clube'],['Serviços','#servicos'],['Planos','#planos'],['Mestres','#mestres'],['Unidades','#unidades']]">
+              <li><a :href="l[1]" x-text="l[0]" class="transition hover:text-aqua"></a></li>
+            </template>
+          </ul>
+        </div>
+
+        <div>
+          <p class="mb-5 text-sm font-semibold">Contato</p>
+          <ul class="space-y-3 text-sm text-glow/50">
+            <li>membros@kaiser.club</li>
+            <li>(11) 4000-2200</li>
+            <li>Suporte no app, 24h</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/8 pt-7 text-sm text-glow/35 sm:flex-row">
+        <p>© 2026 Kaiser Club Franchising Ltda.</p>
+        <div class="flex gap-6">
+          <a href="#" class="transition hover:text-glow">Termos</a>
+          <a href="#" class="transition hover:text-glow">Privacidade</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el.tagName === 'IMG' && !el.dataset.fb) {
+      el.dataset.fb = '1';
+      el.src = 'https://picsum.photos/seed/kaiser' + Math.floor(Math.random()*999) + '/900/1200';
+    }
+  }, true);
+</script>
+</body>
+</html>

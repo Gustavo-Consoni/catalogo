@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa do Barbeiro — Ofício, café e conversa boa</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-paper:  #FBF6EC;
+  --color-linen:  #F1E7D5;
+  --color-clay:   #C0562B;
+  --color-brick:  #96401F;
+  --color-moss:   #24402F;
+  --color-sage:   #6E8A70;
+  --color-honey:  #DDA43C;
+  --color-bark:   #3B2A20;
+
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-sans:    Karla, system-ui, sans-serif;
+}
+
+@layer base {
+  [x-cloak]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:6rem}
+  body{background:#FBF6EC;color:#3B2A20;font-family:var(--font-sans)}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+  ::selection{background:#DDA43C;color:#3B2A20}
+}
+
+@layer components {
+  .paper{
+    background-color:#FBF6EC;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  }
+  .polaroid{
+    background:#fff;padding:.85rem .85rem 3.2rem;
+    box-shadow:0 18px 40px -22px rgba(59,42,32,.5),0 2px 6px rgba(59,42,32,.08);
+    transition:transform .45s cubic-bezier(.16,1,.3,1);
+  }
+  .tape{
+    position:absolute;width:6.5rem;height:1.9rem;background:rgba(221,164,60,.5);
+    box-shadow:0 1px 3px rgba(59,42,32,.15);
+  }
+  .spin{animation:spin 22s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .underline-hand{
+    background-image:linear-gradient(#DDA43C,#DDA43C);
+    background-size:100% .38em;background-position:0 88%;background-repeat:no-repeat;
+  }
+  .rail{scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+}
+</style>
+</head>
+
+<body x-data="{ menu:false }" class="paper antialiased">
+
+<!-- ══════════ AVISO ══════════ -->
+<div class="bg-moss py-2.5 text-center text-[13px] text-paper/85">
+  ☕ Café e água com gás por conta da casa — sempre. <span class="hidden sm:inline">Rua das Palmeiras, 219 · Vila Madalena</span>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="sticky top-4 z-50 px-4">
+  <div class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-bark/10 bg-paper/85 px-3 py-3 pl-6 shadow-[0_10px_30px_-18px_rgba(59,42,32,.55)] backdrop-blur-md">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-clay text-paper">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l12 16M18 4L6 20" stroke-linecap="round"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg>
+      </span>
+      <span class="font-display text-lg font-semibold leading-none">Casa do Barbeiro</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex">
+      <template x-for="l in [['História','#historia'],['Serviços','#servicos'],['O ritual','#ritual'],['Time','#time'],['Horários','#horarios']]">
+        <a :href="l[1]" x-text="l[0]" class="text-sm font-medium text-bark/65 transition hover:text-clay"></a>
+      </template>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#agendar" class="hidden rounded-full bg-moss px-6 py-3 text-sm font-semibold text-paper transition hover:bg-clay sm:block">Agendar visita</a>
+      <button @click="menu=!menu" class="grid h-11 w-11 place-items-center rounded-full border border-bark/12 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path x-show="!menu" d="M2 6h16M2 12h16M2 18h16" stroke-linecap="round"/><path x-show="menu" x-cloak d="M4 4l12 12M16 4L4 16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div x-show="menu" x-cloak x-collapse class="mx-auto mt-2 max-w-6xl rounded-3xl border border-bark/10 bg-paper p-6 shadow-xl md:hidden">
+    <template x-for="l in [['História','#historia'],['Serviços','#servicos'],['O ritual','#ritual'],['Time','#time'],['Horários','#horarios'],['Agendar','#agendar']]">
+      <a :href="l[1]" x-text="l[0]" @click="menu=false" class="font-display block border-b border-bark/8 py-3.5 text-xl last:border-0"></a>
+    </template>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="relative overflow-hidden px-6 pb-24 pt-16 lg:pt-24">
+  <div class="pointer-events-none absolute -left-40 top-10 h-[32rem] w-[32rem] rounded-full bg-honey/15 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-sage/20 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-2">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-clay/25 bg-clay/8 px-4 py-2 text-[13px] font-semibold text-brick">
+        <span class="h-1.5 w-1.5 rounded-full bg-clay"></span> Barbearia de bairro desde 2011
+      </span>
+
+      <h1 class="font-display mt-7 text-[clamp(2.8rem,7vw,4.9rem)] font-semibold leading-[1.02] tracking-tight">
+        Um corte bom<br>e uma <span class="underline-hand italic">conversa</span><br>ainda melhor.
+      </h1>
+
+      <p class="mt-7 max-w-md text-lg leading-relaxed text-bark/65">
+        A gente demora o tempo que precisa. Café passado na hora, cachorro dormindo no canto
+        e ninguém olhando pro relógio.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#agendar" class="rounded-full bg-clay px-8 py-4 font-semibold text-paper shadow-[0_12px_28px_-14px_#C0562B] transition hover:-translate-y-0.5 hover:bg-brick">Marcar meu horário</a>
+        <a href="#servicos" class="rounded-full border border-bark/18 px-8 py-4 font-semibold transition hover:border-clay hover:text-clay">Ver preços</a>
+      </div>
+
+      <div class="mt-12 flex items-center gap-5">
+        <div class="flex -space-x-3">
+          <template x-for="p in ['men/33','women/22','men/58','men/91']">
+            <img :src="'https://randomuser.me/api/portraits/'+p+'.jpg'" alt="" class="h-11 w-11 rounded-full border-[3px] border-paper object-cover">
+          </template>
+        </div>
+        <div>
+          <p class="text-sm font-bold">★★★★★ 4,9 no Google</p>
+          <p class="text-sm text-bark/50">1.240 vizinhos já sentaram aqui</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-lg">
+      <div class="polaroid rotate-[-5deg]">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000" alt="Barbeiro cortando cabelo" class="aspect-4/5 w-full object-cover">
+        <p class="font-display absolute bottom-4 left-0 w-full text-center text-lg italic text-bark/70">terça de manhã, sem pressa</p>
+        <span class="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-3deg]"></span>
+      </div>
+
+      <div class="polaroid absolute -bottom-10 -right-4 w-40 rotate-[8deg] sm:-right-10 sm:w-52">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=600" alt="Ferramentas do barbeiro" class="aspect-square w-full object-cover">
+        <p class="font-display absolute bottom-3 left-0 w-full text-center text-sm italic text-bark/70">as ferramentas</p>
+      </div>
+
+      <div class="spin absolute -left-8 -top-8 h-28 w-28 sm:-left-14">
+        <svg viewBox="0 0 120 120" class="h-full w-full">
+          <defs><path id="c3" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="52" fill="#24402F"/>
+          <text class="fill-paper" style="font-size:11.5px;letter-spacing:3px;font-family:Karla,sans-serif;font-weight:700">
+            <textPath href="#c3" startOffset="0">CAFÉ GRÁTIS · SEM PRESSA · DESDE 2011 · </textPath>
+          </text>
+          <text x="60" y="66" text-anchor="middle" class="fill-honey" style="font-size:26px;font-family:'Zilla Slab',serif;font-weight:700">CB</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- onda -->
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block h-14 w-full text-moss md:h-20"><path fill="currentColor" d="M0,45 C180,90 360,0 540,25 C720,50 900,95 1080,70 C1220,50 1340,20 1440,35 L1440,90 L0,90 Z"/></svg>
+
+<!-- ══════════ HISTÓRIA ══════════ -->
+<section id="historia" class="bg-moss px-6 pb-24 pt-6 text-paper">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-honey">Nossa história</p>
+        <h2 class="font-display mt-5 text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.08]">
+          Começou como<br>uma cadeira só.
+        </h2>
+        <p class="mt-7 leading-relaxed text-paper/65">
+          Em 2011 o Nilton alugou meia sala de um sapateiro na Vila Madalena. Tinha uma cadeira,
+          um espelho torto e uma cafeteira italiana. A conversa era tão boa que a fila dobrava
+          a esquina — e o sapateiro acabou virando sócio.
+        </p>
+        <p class="mt-5 leading-relaxed text-paper/50">
+          Hoje somos cinco barbeiros, seis cadeiras e o mesmo espelho torto, que a gente se recusa
+          a trocar. O café continua sendo passado no coador de pano.
+        </p>
+      </div>
+
+      <div class="relative">
+        <div class="absolute bottom-4 left-[7px] top-4 w-0.5 border-l-2 border-dashed border-honey/40"></div>
+        <div class="space-y-9">
+          <template x-for="t in [
+            ['2011','Meia sala, uma cadeira, um coador de pano.'],
+            ['2014','O sapateiro vira sócio. Nasce a Casa do Barbeiro.'],
+            ['2018','Chega a Rita, primeira barbeira do time, e a fila triplica.'],
+            ['2022','Abrimos a sala dos fundos: barbearia infantil e sala de espera com gibi.'],
+            ['2026','Seis cadeiras, cinco barbeiros e o mesmo espelho torto.']
+          ]">
+            <div class="relative pl-10">
+              <span class="absolute left-0 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-honey"></span>
+              <p class="font-display text-2xl font-semibold text-honey" x-text="t[0]"></p>
+              <p class="mt-1.5 text-paper/60" x-text="t[1]"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block h-14 w-full rotate-180 text-moss md:h-20"><path fill="currentColor" d="M0,45 C180,90 360,0 540,25 C720,50 900,95 1080,70 C1220,50 1340,20 1440,35 L1440,90 L0,90 Z"/></svg>
+
+<!-- ══════════ SERVIÇOS ══════════ -->
+<section id="servicos" class="px-6 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-14 text-center">
+      <p class="text-sm font-bold uppercase tracking-[.2em] text-clay">O cardápio</p>
+      <h2 class="font-display mt-4 text-[clamp(2rem,5vw,3.6rem)] font-semibold leading-tight">Tudo que fazemos aqui dentro</h2>
+      <p class="mx-auto mt-5 max-w-lg text-bark/55">Preço fechado e sem surpresa no fim. Se der menos trabalho que o previsto, a gente cobra menos.</p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <template x-for="(s,i) in [
+        ['Corte na tesoura','R$ 80','A escola clássica: textura no fio, sem máquina nenhuma.','✂'],
+        ['Corte na máquina','R$ 65','Degradê, social ou raspado. Acabamento sempre na navalha.','⚡'],
+        ['Barba com toalha','R$ 60','Vapor, espuma quente, navalha e bálsamo de sândalo.','🪒'],
+        ['Corte + barba','R$ 125','O combo da casa. Reserve uma hora e meia e relaxe.','★'],
+        ['Cabelo de criança','R$ 45','Sala dos fundos com gibi, banquinho e paciência infinita.','🧸'],
+        ['Hidratação','R$ 70','Máscara com argila e finalização. Cabelo crespo é especialidade.','💧']
+      ]">
+        <article class="group relative overflow-hidden rounded-3xl border border-bark/10 bg-linen/50 p-8 transition hover:-translate-y-1 hover:border-clay/35 hover:bg-linen">
+          <span class="absolute -right-6 -top-6 grid h-24 w-24 place-items-center rounded-full bg-clay/8 text-3xl transition group-hover:bg-clay/15" x-text="s[3]"></span>
+          <h3 class="font-display text-2xl font-semibold" x-text="s[0]"></h3>
+          <p class="mt-3 min-h-14 text-[15px] leading-relaxed text-bark/55" x-text="s[2]"></p>
+          <div class="mt-6 flex items-center justify-between border-t border-dashed border-bark/15 pt-5">
+            <span class="font-display text-2xl font-bold text-clay" x-text="s[1]"></span>
+            <a href="#agendar" class="rounded-full border border-bark/15 px-5 py-2 text-sm font-semibold transition group-hover:border-clay group-hover:bg-clay group-hover:text-paper">Agendar</a>
+          </div>
+        </article>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ O RITUAL ══════════ -->
+<section id="ritual" class="px-6 pb-20 lg:pb-28">
+  <div class="mx-auto max-w-6xl rounded-[2.5rem] bg-linen/70 px-6 py-16 lg:px-14">
+    <div class="mb-14 max-w-xl">
+      <p class="text-sm font-bold uppercase tracking-[.2em] text-clay">Como funciona</p>
+      <h2 class="font-display mt-4 text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-tight">Quatro passos de sempre</h2>
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <template x-for="(p,i) in [
+        ['Chega e senta','Café na mão antes de qualquer coisa. Ninguém corta cabelo de gente apressada.'],
+        ['A gente conversa','Cinco minutos entendendo o que você quer — e o que o seu cabelo aceita.'],
+        ['O corte','Sem celular, sem pressa. Você acompanha no espelho a cada etapa.'],
+        ['A conferida','Espelho duplo, ajuste fino e um pente de brinde. Só sai satisfeito.']
+      ]">
+        <div class="relative">
+          <span class="font-display grid h-14 w-14 place-items-center rounded-full bg-clay text-2xl font-bold text-paper" x-text="i+1"></span>
+          <span x-show="i<3" class="absolute left-16 top-7 hidden h-0.5 w-[calc(100%-3rem)] border-t-2 border-dashed border-clay/30 lg:block"></span>
+          <h3 class="font-display mt-6 text-xl font-semibold" x-text="p[0]"></h3>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-bark/55" x-text="p[1]"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TIME ══════════ -->
+<section id="time" class="px-6 pb-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-16 text-center">
+      <p class="text-sm font-bold uppercase tracking-[.2em] text-clay">Quem te atende</p>
+      <h2 class="font-display mt-4 text-[clamp(2rem,5vw,3.6rem)] font-semibold">A turma da casa</h2>
+    </div>
+
+    <div class="flex flex-wrap items-start justify-center gap-x-8 gap-y-16">
+      <template x-for="(b,i) in [
+        ['Nilton','o fundador · tesoura','men/76','-4'],
+        ['Rita Alencar','crespos e cachos','women/45','3'],
+        ['Marquinhos','degradê e barba','men/18','-2'],
+        ['Zé Henrique','clássicos e infantil','men/62','5']
+      ]">
+        <div :style="'transform: rotate('+b[3]+'deg)'" class="transition-transform duration-500 hover:!rotate-0">
+        <figure class="polaroid w-56 hover:scale-[1.03]">
+          <img :src="'https://randomuser.me/api/portraits/'+b[2]+'.jpg'" :alt="b[0]" class="aspect-4/5 w-full object-cover">
+          <figcaption class="absolute bottom-3 left-0 w-full px-3 text-center">
+            <p class="font-display text-xl font-semibold text-bark" x-text="b[0]"></p>
+            <p class="text-[13px] italic text-bark/50" x-text="b[1]"></p>
+          </figcaption>
+        </figure>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section class="px-6 pb-24">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="font-display mb-14 text-center text-[clamp(1.9rem,4vw,3rem)] font-semibold">O que dizem no bairro</h2>
+    <div class="grid gap-7 md:grid-cols-3">
+      <template x-for="(d,i) in [
+        ['Levo meu pai de 82 anos toda quinta. O Nilton lembra o nome dele, do time dele e da cirurgia do joelho. Isso não é barbearia, é vizinhança.','Camila R.','#DDA43C','-2'],
+        ['Cabelo crespo em barbearia costuma ser sorte. Aqui é técnica. A Rita explicou coisas do meu cabelo que eu não sabia aos 34 anos.','Diego M.','#6E8A70','2'],
+        ['Cheguei pra cortar em 20 minutos. Fiquei uma hora e meia, tomei três cafés e conheci meu vizinho de prédio. Voltei semana seguinte.','Fê Toledo','#C0562B','-1']
+      ]">
+        <div :style="'transform: rotate('+d[3]+'deg)'" class="transition-transform duration-500 hover:!rotate-0">
+        <figure class="h-full rounded-2xl p-8 text-bark shadow-[0_16px_36px_-24px_rgba(59,42,32,.6)] transition hover:-translate-y-1.5"
+                :style="'background:'+d[2]+'26; border:1px solid '+d[2]+'55'">
+          <div class="mb-4 text-lg" :style="'color:'+d[2]">★★★★★</div>
+          <blockquote class="text-[15px] leading-relaxed text-bark/75" x-text="'“'+d[0]+'”'"></blockquote>
+          <figcaption class="font-display mt-6 text-lg font-semibold" x-text="d[1]"></figcaption>
+        </figure>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HORÁRIOS + AGENDAR ══════════ -->
+<section id="horarios" class="px-6 pb-24">
+  <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
+
+    <div x-data="{ dia:'Terça' }" class="rounded-[2rem] border border-bark/10 bg-linen/50 p-8 lg:p-10">
+      <p class="text-sm font-bold uppercase tracking-[.2em] text-clay">Horários</p>
+      <h3 class="font-display mt-3 text-3xl font-semibold">Quando estamos abertos</h3>
+
+      <div class="rail mt-7 flex gap-2 overflow-x-auto pb-1">
+        <template x-for="d in ['Terça','Quarta','Quinta','Sexta','Sábado','Domingo']">
+          <button @click="dia=d" x-text="d"
+                  :class="dia===d ? 'bg-moss text-paper border-moss' : 'border-bark/15 hover:border-moss'"
+                  class="shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition"></button>
+        </template>
+      </div>
+
+      <div class="mt-7 space-y-2.5">
+        <template x-for="h in ['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00']">
+          <div class="flex items-center justify-between rounded-xl bg-paper px-5 py-3.5">
+            <span class="font-display text-lg font-semibold" x-text="h"></span>
+            <span x-show="dia!=='Domingo'" class="rounded-full bg-sage/20 px-3 py-1 text-[13px] font-semibold text-moss">livre</span>
+            <span x-show="dia==='Domingo'" x-cloak class="rounded-full bg-bark/8 px-3 py-1 text-[13px] font-semibold text-bark/40">fechado</span>
+          </div>
+        </template>
+      </div>
+      <p class="mt-5 text-sm text-bark/45">Segunda-feira é dia de descanso — e de afiar navalha.</p>
+    </div>
+
+    <div id="agendar" x-data="{ ok:false }" class="flex flex-col justify-between rounded-[2rem] bg-moss p-8 text-paper lg:p-10">
+      <div x-show="!ok">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-honey">Reserve</p>
+        <h3 class="font-display mt-3 text-3xl font-semibold">Guarde a sua cadeira</h3>
+        <p class="mt-4 text-paper/60">Preenche aí que a gente confirma no WhatsApp em poucos minutos.</p>
+
+        <form @submit.prevent="ok=true" class="mt-8 space-y-4">
+          <input required type="text" placeholder="Seu nome" class="w-full rounded-xl border border-paper/15 bg-paper/8 px-5 py-4 text-paper outline-none transition placeholder:text-paper/35 focus:border-honey">
+          <input required type="tel" placeholder="WhatsApp com DDD" class="w-full rounded-xl border border-paper/15 bg-paper/8 px-5 py-4 text-paper outline-none transition placeholder:text-paper/35 focus:border-honey">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <select class="w-full rounded-xl border border-paper/15 bg-paper/8 px-5 py-4 text-paper outline-none focus:border-honey">
+              <template x-for="s in ['Corte na tesoura','Corte na máquina','Barba com toalha','Corte + barba','Infantil','Hidratação']">
+                <option :value="s" x-text="s" class="text-bark"></option>
+              </template>
+            </select>
+            <input required type="date" class="w-full rounded-xl border border-paper/15 bg-paper/8 px-5 py-4 text-paper outline-none [color-scheme:dark] focus:border-honey">
+          </div>
+          <textarea rows="3" placeholder="Alguma preferência? (barbeiro, horário, café sem açúcar…)" class="w-full resize-none rounded-xl border border-paper/15 bg-paper/8 px-5 py-4 text-paper outline-none transition placeholder:text-paper/35 focus:border-honey"></textarea>
+          <button class="w-full rounded-xl bg-honey py-4 font-bold text-bark transition hover:bg-paper">Quero minha cadeira</button>
+        </form>
+      </div>
+
+      <div x-show="ok" x-cloak x-transition class="py-10 text-center">
+        <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-honey text-4xl">☕</span>
+        <h3 class="font-display mt-6 text-3xl font-semibold">Anotado!</h3>
+        <p class="mx-auto mt-3 max-w-xs text-paper/60">Já colocamos seu nome na agenda. Te chamamos no WhatsApp pra confirmar o horário.</p>
+        <button @click="ok=false" class="mt-8 rounded-full border border-honey px-7 py-3 font-semibold text-honey transition hover:bg-honey hover:text-bark">Agendar outro</button>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-paper/12 pt-6 text-sm text-paper/55">
+        <span>📍 Rua das Palmeiras, 219</span>
+        <span>📞 (11) 3031-4477</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RODAPÉ ══════════ -->
+<footer class="border-t border-bark/10 px-6 py-14">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-clay text-paper">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l12 16M18 4L6 20" stroke-linecap="round"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg>
+          </span>
+          <span class="font-display text-lg font-semibold">Casa do Barbeiro</span>
+        </div>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-bark/50">
+          Barbearia de bairro na Vila Madalena. Café passado no coador de pano e o mesmo espelho torto desde 2011.
+        </p>
+      </div>
+      <div>
+        <p class="font-display mb-4 text-lg font-semibold">Por aqui</p>
+        <ul class="space-y-2.5 text-sm text-bark/55">
+          <template x-for="l in [['Nossa história','#historia'],['Serviços','#servicos'],['O ritual','#ritual'],['A turma','#time'],['Horários','#horarios']]">
+            <li><a :href="l[1]" x-text="l[0]" class="transition hover:text-clay"></a></li>
+          </template>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display mb-4 text-lg font-semibold">Fale com a gente</p>
+        <ul class="space-y-2.5 text-sm text-bark/55">
+          <li>Rua das Palmeiras, 219 — Vila Madalena</li>
+          <li>(11) 3031-4477</li>
+          <li>oi@casadobarbeiro.com.br</li>
+          <li class="pt-2"><a href="#" class="font-semibold text-clay">@casadobarbeiro no Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-12 border-t border-bark/8 pt-7 text-center text-sm text-bark/35">
+      © 2026 Casa do Barbeiro · Feito com café demais
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('error', function (e) {
+    var el = e.target;
+    if (el.tagName === 'IMG' && !el.dataset.fb) {
+      el.dataset.fb = '1';
+      el.src = 'https://picsum.photos/seed/casa' + Math.floor(Math.random()*999) + '/800/1000';
+    }
+  }, true);
+</script>
+</body>
+</html>

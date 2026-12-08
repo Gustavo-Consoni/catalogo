@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bem-Me-Quero — Nutrição Materna | Laura Bittencourt</title>
+<meta name="description" content="Nutrição para gestação, pós-parto e amamentação. Acompanhamento humanizado do pré-natal ao desmame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..600&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+    --color-paper: #fdfaf6;
+    --color-linen: #f3ece2;
+    --color-taupe: #d9cbb8;
+    --color-terra-300: #e0a58a;
+    --color-terra-400: #cf8a68;
+    --color-terra-500: #b96f4c;
+    --color-terra-600: #9a5738;
+    --color-cocoa-700: #6b4a3a;
+    --color-cocoa-900: #3d2a21;
+    --color-sage: #9aa88c;
+  }
+</style>
+<style>
+  [x-cloak]{display:none!important}
+  .rule{background:linear-gradient(90deg,transparent,var(--color-taupe),transparent)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+  .dropcap::first-letter{float:left;font-family:"Cormorant Garamond",serif;font-size:4.6rem;line-height:.82;padding-right:.6rem;padding-top:.35rem;color:var(--color-terra-500);font-weight:500}
+  .arch{border-radius:50% 50% 8px 8px / 32% 32% 3% 3%}
+</style>
+</head>
+<body class="bg-paper font-sans text-cocoa-900 antialiased selection:bg-terra-300/40">
+
+<!-- ============ TOPO ============ -->
+<div class="bg-cocoa-900 py-2.5 text-center text-[0.7rem] uppercase tracking-[0.28em] text-linen">
+  Agenda de outubro aberta · Vagas limitadas para pré-natal
+</div>
+
+<header x-data="{open:false}" class="sticky top-0 z-50 border-b border-taupe/60 bg-paper/90 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-12">
+    <button @click="open=true" class="flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] lg:hidden" aria-label="Menu">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menu
+    </button>
+
+    <ul class="hidden flex-1 items-center gap-8 text-[0.72rem] uppercase tracking-[0.2em] text-cocoa-700 lg:flex">
+      <li><a class="transition hover:text-terra-500" href="#historia">A história</a></li>
+      <li><a class="transition hover:text-terra-500" href="#fases">As fases</a></li>
+      <li><a class="transition hover:text-terra-500" href="#cuidado">O cuidado</a></li>
+    </ul>
+
+    <a href="#" class="text-center">
+      <p class="font-display text-3xl font-medium leading-none tracking-wide lg:text-4xl">Bem-Me-Quero</p>
+      <p class="mt-1 text-[0.6rem] uppercase tracking-[0.4em] text-terra-500">Nutrição Materna</p>
+    </a>
+
+    <ul class="hidden flex-1 items-center justify-end gap-8 text-[0.72rem] uppercase tracking-[0.2em] text-cocoa-700 lg:flex">
+      <li><a class="transition hover:text-terra-500" href="#cartas">Cartas</a></li>
+      <li><a class="transition hover:text-terra-500" href="#duvidas">Dúvidas</a></li>
+      <li><a href="#agendar" class="border border-cocoa-900 px-5 py-2.5 transition hover:bg-cocoa-900 hover:text-paper">Agendar</a></li>
+    </ul>
+
+    <a href="#agendar" class="text-[0.7rem] uppercase tracking-[0.2em] text-terra-500 lg:hidden">Agendar</a>
+  </nav>
+
+  <div x-cloak x-show="open" x-transition.opacity class="fixed inset-0 z-50 bg-paper px-8 py-10 lg:hidden">
+    <button @click="open=false" class="mb-14 text-xs uppercase tracking-[0.24em]">Fechar ✕</button>
+    <ul class="space-y-6 font-display text-4xl">
+      <li><a @click="open=false" href="#historia">A história</a></li>
+      <li><a @click="open=false" href="#fases">As fases</a></li>
+      <li><a @click="open=false" href="#cuidado">O cuidado</a></li>
+      <li><a @click="open=false" href="#cartas">Cartas</a></li>
+      <li><a @click="open=false" href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <a @click="open=false" href="#agendar" class="mt-12 block border border-cocoa-900 py-4 text-center text-xs uppercase tracking-[0.24em]">Agendar consulta</a>
+  </div>
+</header>
+
+<!-- ============ HERO EDITORIAL ============ -->
+<section class="relative overflow-hidden px-6 pt-16 pb-20 lg:px-12 lg:pt-24 lg:pb-28">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-5 lg:pt-12">
+        <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">Edição nº 01 — Maternidade</p>
+        <h1 class="mt-8 font-display text-[3.6rem] font-light leading-[0.94] tracking-tight lg:text-[5.2rem]">
+          Cuidar de<br>quem está<br><em class="italic text-terra-500">gerando vida.</em>
+        </h1>
+        <div class="rule my-9 h-px w-full"></div>
+        <p class="max-w-md leading-[1.85] text-cocoa-700">
+          Da primeira semana de gestação ao desmame. Nutrição materna feita com escuta, ciência e a paciência que esse período pede — porque nenhuma mulher deveria atravessar essa fase se sentindo culpada pelo que come.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-8">
+          <a href="#agendar" class="group inline-flex items-center gap-3 bg-cocoa-900 px-9 py-4 text-[0.72rem] uppercase tracking-[0.22em] text-paper transition hover:bg-terra-500">
+            Marcar primeira conversa
+            <span class="transition group-hover:translate-x-1">→</span>
+          </a>
+          <a href="#fases" class="text-[0.72rem] uppercase tracking-[0.22em] underline decoration-taupe underline-offset-8 transition hover:text-terra-500">Ver as fases</a>
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-7">
+        <div class="grid grid-cols-12 gap-4">
+          <div class="col-span-8">
+            <img src="https://images.unsplash.com/photo-1568043625493-2b0633c7c491?auto=format&fit=crop&w=900&q=80" alt="Gestante" class="h-[30rem] w-full object-cover arch lg:h-[38rem]">
+          </div>
+          <div class="col-span-4 flex flex-col gap-4 pt-14">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80" alt="Prato saudável" class="h-44 w-full rounded-t-full object-cover lg:h-56">
+            <div class="flex flex-1 flex-col justify-center border border-taupe p-5 text-center">
+              <p class="font-display text-5xl font-light text-terra-500">600<span class="text-2xl">+</span></p>
+              <p class="mt-2 text-[0.62rem] uppercase leading-relaxed tracking-[0.18em] text-cocoa-700">gestações<br>acompanhadas</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-8 left-4 max-w-[15rem] bg-linen p-5 shadow-sm lg:-left-12">
+          <p class="font-display text-xl italic leading-snug text-cocoa-900">“Você não precisa comer por dois. Precisa comer bem por você.”</p>
+          <p class="mt-3 text-[0.6rem] uppercase tracking-[0.2em] text-terra-500">— Laura Bittencourt</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAIXA ============ -->
+<section class="border-y border-taupe/60 bg-linen">
+  <div class="mx-auto grid max-w-7xl divide-y divide-taupe/60 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+    <div class="px-8 py-9 text-center">
+      <p class="font-display text-4xl font-light">14</p>
+      <p class="mt-2 text-[0.62rem] uppercase tracking-[0.2em] text-cocoa-700">anos de prática</p>
+    </div>
+    <div class="px-8 py-9 text-center">
+      <p class="font-display text-4xl font-light">600+</p>
+      <p class="mt-2 text-[0.62rem] uppercase tracking-[0.2em] text-cocoa-700">mães atendidas</p>
+    </div>
+    <div class="px-8 py-9 text-center">
+      <p class="font-display text-4xl font-light">4,9</p>
+      <p class="mt-2 text-[0.62rem] uppercase tracking-[0.2em] text-cocoa-700">avaliação média</p>
+    </div>
+    <div class="px-8 py-9 text-center">
+      <p class="font-display text-4xl font-light">100%</p>
+      <p class="mt-2 text-[0.62rem] uppercase tracking-[0.2em] text-cocoa-700">online ou presencial</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTÓRIA ============ -->
+<section id="historia" class="px-6 py-24 lg:px-12 lg:py-36">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">A história</p>
+        <h2 class="mt-6 font-display text-5xl font-light leading-[1.02] lg:text-6xl">Prazer,<br>sou a <em class="italic text-terra-500">Laura</em>.</h2>
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Laura Bittencourt" class="mt-9 h-[26rem] w-full object-cover arch">
+      </div>
+
+      <div class="lg:col-span-7 lg:col-start-6 lg:pt-20">
+        <p class="dropcap text-lg leading-[1.95] text-cocoa-700">
+          Quando engravidei da minha primeira filha, em 2014, eu já era nutricionista há seis anos. Ainda assim, atravessei os nove meses perdida — recebendo conselho de todo mundo, lendo listas infinitas de proibições e me sentindo em falta com algo o tempo todo.
+        </p>
+        <p class="mt-7 text-lg leading-[1.95] text-cocoa-700">
+          Foi ali que entendi o tamanho do buraco: existe muita informação sobre gestação, e quase nenhum cuidado de verdade. Ninguém sentava comigo para perguntar como eu estava, o que eu conseguia comer com enjoo, se eu estava dormindo.
+        </p>
+        <p class="mt-7 text-lg leading-[1.95] text-cocoa-700">
+          O Bem-Me-Quero nasceu desse incômodo. Um consultório onde a mulher vem antes do exame, onde a conversa vem antes do cardápio, e onde nenhuma pergunta é boba demais para ser feita.
+        </p>
+
+        <div class="mt-12 grid gap-8 sm:grid-cols-2">
+          <div>
+            <p class="text-[0.62rem] uppercase tracking-[0.24em] text-terra-500">Formação</p>
+            <div class="rule my-4 h-px"></div>
+            <p class="leading-relaxed text-cocoa-700">Nutrição — UFRJ<br>Pós em Nutrição Materno-Infantil<br>Especialização em Aleitamento (IBCLC)</p>
+          </div>
+          <div>
+            <p class="text-[0.62rem] uppercase tracking-[0.24em] text-terra-500">Abordagem</p>
+            <div class="rule my-4 h-px"></div>
+            <p class="leading-relaxed text-cocoa-700">Nutrição comportamental<br>Cuidado humanizado<br>Prática baseada em evidência</p>
+          </div>
+        </div>
+
+        <p class="mt-12 font-display text-4xl italic text-terra-500">Laura Bittencourt</p>
+        <p class="mt-1 text-[0.62rem] uppercase tracking-[0.24em] text-cocoa-700">CRN-4 08.921 · Rio de Janeiro</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AS FASES ============ -->
+<section id="fases" class="bg-linen px-6 py-24 lg:px-12 lg:py-36" x-data="{f:0}">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">As fases</p>
+      <h2 class="mt-6 font-display text-5xl font-light leading-tight lg:text-6xl">Um cuidado para<br>cada <em class="italic text-terra-500">capítulo</em></h2>
+      <p class="mt-6 leading-[1.85] text-cocoa-700">Cada etapa pede uma nutrição diferente. Escolha a sua para ver como o acompanhamento funciona.</p>
+    </div>
+
+    <div class="reveal mt-14 flex flex-wrap justify-center gap-x-10 gap-y-4 border-y border-taupe/60 py-5">
+      <template x-for="(t, i) in ['Tentantes','Gestação','Pós-parto','Amamentação','Introdução alimentar']" :key="i">
+        <button @click="f = i" :class="f === i ? 'text-terra-500' : 'text-cocoa-700 hover:text-terra-400'"
+                class="relative text-[0.72rem] uppercase tracking-[0.22em] transition">
+          <span x-text="t"></span>
+          <span x-show="f === i" class="absolute -bottom-5 left-0 h-px w-full bg-terra-500"></span>
+        </button>
+      </template>
+    </div>
+
+    <div class="mt-14">
+      <template x-for="(d, i) in [
+        {t:'Tentantes', s:'Preparando o terreno', img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80',
+         p:'Os três meses antes da concepção moldam a saúde da gestação inteira. Trabalhamos reservas de ferro, vitamina D, ácido fólico e B12, além do peso e da sensibilidade à insulina — fatores que influenciam diretamente a fertilidade e a implantação.',
+         l:['Correção de deficiências nutricionais','Suplementação pré-concepcional','Apoio em casos de SOP e endometriose','Preparo para tratamentos de reprodução assistida']},
+        {t:'Gestação', s:'Nove meses, três tempos', img:'https://images.unsplash.com/photo-1538678867871-8a43e7487746?auto=format&fit=crop&w=1000&q=80',
+         p:'Cada trimestre tem sua própria demanda. No primeiro, enjoo e aversões — o objetivo é comer o que for possível. No segundo, ganho ponderal adequado. No terceiro, prevenção de anemia, pré-eclâmpsia e diabetes gestacional.',
+         l:['Manejo de náusea, refluxo e constipação','Controle de ganho de peso saudável','Prevenção de diabetes gestacional','Cardápio adaptado a cada trimestre']},
+        {t:'Pós-parto', s:'O quarto trimestre', img:'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1000&q=80',
+         p:'A fase mais esquecida e a mais exigente. Recuperação de estoques, cicatrização, energia com pouco sono e — quando você estiver pronta, no seu tempo — retorno gradual ao corpo que você se sente bem. Sem pressa e sem cobrança.',
+         l:['Recuperação de ferro e nutrientes','Refeições práticas para rotina com bebê','Apoio no risco de baby blues','Retorno respeitoso ao peso pré-gestacional']},
+        {t:'Amamentação', s:'Leite, energia e sanidade', img:'https://images.unsplash.com/photo-1567201719502-255e0b3c683a?auto=format&fit=crop&w=1000&q=80',
+         p:'Amamentar consome cerca de 500 kcal por dia. Ajustamos energia, hidratação e nutrientes-chave para sustentar a produção sem esgotar a mãe, e investigamos possíveis alergias alimentares do bebê via dieta materna.',
+         l:['Ajuste calórico para lactação','Investigação de APLV via dieta materna','Estratégias para baixa produção','Desmame gradual e respeitoso']},
+        {t:'Introdução alimentar', s:'Os primeiros sabores', img:'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=1000&q=80',
+         p:'Dos seis meses ao primeiro ano. Conduzimos a introdução alimentar com segurança — BLW, papinha ou método misto, conforme o que faz sentido para a sua família — construindo repertório e uma relação tranquila com a comida.',
+         l:['BLW, papa ou método participativo','Prevenção de engasgo e segurança','Prevenção de alergias alimentares','Cardápios semanais por faixa etária']}
+      ]" :key="i">
+        <div x-show="f === i" x-transition:enter="transition duration-700 ease-out" x-transition:enter-start="opacity-0 translate-y-6" x-transition:enter-end="opacity-100"
+             class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <img :src="d.img" alt="" class="h-[26rem] w-full object-cover arch lg:h-[32rem]">
+          <div>
+            <p class="text-[0.66rem] uppercase tracking-[0.28em] text-terra-500" x-text="d.s"></p>
+            <h3 class="mt-4 font-display text-5xl font-light" x-text="d.t"></h3>
+            <div class="rule my-7 h-px"></div>
+            <p class="leading-[1.9] text-cocoa-700" x-text="d.p"></p>
+            <ul class="mt-8 space-y-4">
+              <template x-for="(li, j) in d.l" :key="j">
+                <li class="flex items-start gap-4 border-b border-taupe/50 pb-4">
+                  <span class="mt-1.5 font-display text-sm text-terra-400" x-text="'0' + (j+1)"></span>
+                  <span class="text-cocoa-700" x-text="li"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O CUIDADO ============ -->
+<section id="cuidado" class="px-6 py-24 lg:px-12 lg:py-36">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal grid gap-12 lg:grid-cols-3">
+      <div class="lg:col-span-1">
+        <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">O cuidado</p>
+        <h2 class="mt-6 font-display text-5xl font-light leading-[1.02]">O que está<br><em class="italic text-terra-500">incluído</em></h2>
+        <p class="mt-6 leading-[1.85] text-cocoa-700">Todo acompanhamento, em qualquer fase, inclui estes cinco pilares. Sem pacote extra, sem letra miúda.</p>
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="" class="mt-10 h-64 w-full object-cover">
+      </div>
+
+      <div class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:col-span-2">
+        <div class="reveal">
+          <span class="font-display text-5xl font-light text-taupe">01</span>
+          <h3 class="mt-3 font-display text-2xl">Consulta de 70 minutos</h3>
+          <div class="rule my-4 h-px"></div>
+          <p class="leading-[1.8] text-cocoa-700">Tempo de sobra para contar sua história, tirar dúvidas e sair com um plano claro. Nada de consulta cronometrada em 20 minutos.</p>
+        </div>
+        <div class="reveal">
+          <span class="font-display text-5xl font-light text-taupe">02</span>
+          <h3 class="mt-3 font-display text-2xl">Plano alimentar ilustrado</h3>
+          <div class="rule my-4 h-px"></div>
+          <p class="leading-[1.8] text-cocoa-700">Material impresso e digital com fotos das porções, receitas testadas e lista de compras pronta para o mercado.</p>
+        </div>
+        <div class="reveal">
+          <span class="font-display text-5xl font-light text-taupe">03</span>
+          <h3 class="mt-3 font-display text-2xl">Canal direto comigo</h3>
+          <div class="rule my-4 h-px"></div>
+          <p class="leading-[1.8] text-cocoa-700">WhatsApp para dúvidas entre as consultas. Enjoo que apareceu, exame que chegou, rótulo que gerou dúvida — pode mandar.</p>
+        </div>
+        <div class="reveal">
+          <span class="font-display text-5xl font-light text-taupe">04</span>
+          <h3 class="mt-3 font-display text-2xl">Diálogo com sua equipe</h3>
+          <div class="rule my-4 h-px"></div>
+          <p class="leading-[1.8] text-cocoa-700">Converso com seu obstetra, pediatra, doula ou consultora de amamentação. Cuidado fragmentado atrasa resultado.</p>
+        </div>
+        <div class="reveal sm:col-span-2">
+          <span class="font-display text-5xl font-light text-taupe">05</span>
+          <h3 class="mt-3 font-display text-2xl">Biblioteca Bem-Me-Quero</h3>
+          <div class="rule my-4 h-px"></div>
+          <p class="max-w-2xl leading-[1.8] text-cocoa-700">Acesso vitalício a um acervo de e-books, aulas gravadas e receitas organizadas por fase — de cardápios para enjoo matinal a um guia completo de introdução alimentar com mais de 60 receitas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTAS ============ -->
+<section id="cartas" class="bg-cocoa-900 px-6 py-24 text-linen lg:px-12 lg:py-36">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal text-center">
+      <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-300">Cartas recebidas</p>
+      <h2 class="mt-6 font-display text-5xl font-light lg:text-6xl">Palavras de quem<br><em class="italic text-terra-300">passou por aqui</em></h2>
+    </div>
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-3">
+      <figure class="reveal border border-cocoa-700 p-9">
+        <p class="font-display text-5xl leading-none text-terra-400">“</p>
+        <blockquote class="mt-4 leading-[1.9] text-linen/85">Cheguei na Laura no segundo trimestre com diabetes gestacional e muito medo. Terminei a gestação com a glicemia controlada só com alimentação, sem precisar de insulina. Minha filha nasceu com 3,4kg e perfeita.</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4 border-t border-cocoa-700 pt-6">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="text-sm">Beatriz Camargo</p>
+            <p class="text-[0.62rem] uppercase tracking-[0.18em] text-terra-300">Gestação · 2025</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal border border-cocoa-700 bg-cocoa-700/30 p-9 lg:-mt-6">
+        <p class="font-display text-5xl leading-none text-terra-400">“</p>
+        <blockquote class="mt-4 leading-[1.9] text-linen/85">Eu estava exausta no pós-parto e achando que era só falta de sono. Ela pediu exames, encontrou anemia severa e me tratou. Três semanas depois eu era outra pessoa. Ninguém tinha olhado para isso.</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4 border-t border-cocoa-700 pt-6">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="text-sm">Marina Duarte</p>
+            <p class="text-[0.62rem] uppercase tracking-[0.18em] text-terra-300">Pós-parto · 2024</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal border border-cocoa-700 p-9">
+        <p class="font-display text-5xl leading-none text-terra-400">“</p>
+        <blockquote class="mt-4 leading-[1.9] text-linen/85">A introdução alimentar do meu filho era meu maior pavor. Com o acompanhamento dela virou a parte mais divertida. Ele come de tudo, e eu parei de entrar em pânico a cada engasgo.</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4 border-t border-cocoa-700 pt-6">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80" alt="" class="h-12 w-12 rounded-full object-cover">
+          <div>
+            <p class="text-sm">Helena Ribas</p>
+            <p class="text-[0.62rem] uppercase tracking-[0.18em] text-terra-300">Introdução alimentar · 2025</p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section id="duvidas" class="px-6 py-24 lg:px-12 lg:py-36" x-data="{q:1}">
+  <div class="mx-auto max-w-4xl">
+    <div class="reveal text-center">
+      <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">Dúvidas</p>
+      <h2 class="mt-6 font-display text-5xl font-light lg:text-6xl">O que costumam<br><em class="italic text-terra-500">me perguntar</em></h2>
+    </div>
+
+    <div class="reveal mt-14">
+      <template x-for="(d, i) in [
+        {p:'Em que momento da gestação devo procurar uma nutricionista?', r:'O ideal é ainda no primeiro trimestre, ou antes mesmo de engravidar. Mas nunca é tarde: recebo mulheres em todas as fases, inclusive na 35ª semana, e sempre há ajustes valiosos a fazer.'},
+        {p:'Vou precisar cortar café, doce e queijo?', r:'Café não precisa ser cortado — apenas moderado, até cerca de 200mg de cafeína por dia. Doce entra com equilíbrio. Queijos são avaliados individualmente: os pasteurizados estão liberados, os frescos artesanais é que pedem cuidado.'},
+        {p:'O atendimento é online?', r:'Sim, atendo o Brasil inteiro por videochamada, com o mesmo material e o mesmo suporte. Presencialmente, atendo em Botafogo, no Rio de Janeiro, às segundas e quartas.'},
+        {p:'Você acompanha o bebê depois do nascimento?', r:'Sim. Muitas famílias seguem comigo do pré-natal até os dois anos da criança, passando por amamentação e introdução alimentar. É o caminho mais comum aqui.'},
+        {p:'E se eu tiver ganhado peso além do recomendado?', r:'Nós ajustamos, sem julgamento. Meu papel não é te fazer sentir culpa: é garantir que você e o bebê cheguem bem ao parto. Ganho acima do previsto tem manejo, e ele começa por parar de olhar só para a balança.'},
+        {p:'Qual é o valor da consulta?', r:'A avaliação inicial custa R$ 390 e os retornos R$ 240. Também há pacotes trimestrais e o pacote de gestação completa, com condição especial. Emito recibo com CRN para reembolso de convênio.'}
+      ]" :key="i">
+        <div class="border-b border-taupe/60">
+          <button @click="q = q === i+1 ? null : i+1" class="flex w-full items-start justify-between gap-8 py-7 text-left">
+            <span class="font-display text-2xl font-light transition" :class="q === i+1 ? 'text-terra-500' : ''" x-text="d.p"></span>
+            <span class="mt-1.5 shrink-0 text-lg transition duration-300" :class="q === i+1 ? 'rotate-45 text-terra-500' : 'text-taupe'">+</span>
+          </button>
+          <div x-show="q === i+1" x-collapse><p class="max-w-2xl pb-7 leading-[1.9] text-cocoa-700" x-text="d.r"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENDAR ============ -->
+<section id="agendar" class="bg-linen px-6 py-24 lg:px-12 lg:py-32">
+  <div class="reveal mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p class="text-[0.68rem] uppercase tracking-[0.32em] text-terra-500">Primeiro passo</p>
+      <h2 class="mt-6 font-display text-5xl font-light leading-[1.05] lg:text-6xl">Vamos conversar<br>sobre <em class="italic text-terra-500">você</em>?</h2>
+      <p class="mt-7 max-w-md leading-[1.9] text-cocoa-700">
+        Deixe seus dados e eu mesma retorno em até dois dias úteis. Sem robô, sem funil de vendas — só uma conversa para entender seu momento e ver se faço sentido para você agora.
+      </p>
+      <div class="rule my-9 h-px"></div>
+      <div class="space-y-2 text-sm text-cocoa-700">
+        <p>Rua Voluntários da Pátria, 190 — sala 704</p>
+        <p>Botafogo, Rio de Janeiro — RJ</p>
+        <p class="pt-3 text-terra-500">(21) 99712-4408 · ola@bemmequero.com.br</p>
+      </div>
+      <div class="mt-9 flex gap-4">
+        <a href="#" aria-label="Instagram" class="grid h-11 w-11 place-items-center border border-taupe transition hover:border-terra-500 hover:text-terra-500"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="#" aria-label="Pinterest" class="grid h-11 w-11 place-items-center border border-taupe transition hover:border-terra-500 hover:text-terra-500"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7c-2 0-3.5 1.4-3.5 3.2 0 .9.4 1.8 1.1 2.1.2.1.3 0 .3-.2v-.7c-.5-.6-.6-1.3-.4-2 .3-1 1.4-1.7 2.6-1.7 1.5 0 2.5.9 2.5 2.3 0 1.7-.8 3.1-2 3.1-.6 0-1.1-.5-1-1.2l.5-2c.1-.5-.1-.9-.6-.9-.6 0-1.1.6-1.1 1.5 0 .5.2.9.2.9l-.8 3.3c-.2.9 0 2 .1 2.1 0 .1.1.1.2 0 .1-.1.9-1.1 1.2-2.1l.4-1.5c.3.5 1 .9 1.7.9 2.2 0 3.7-2 3.7-4.5C16.4 8.7 14.5 7 12 7Z"/></svg></a>
+        <a href="#" aria-label="WhatsApp" class="grid h-11 w-11 place-items-center border border-taupe transition hover:border-terra-500 hover:text-terra-500"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+      </div>
+    </div>
+
+    <form x-data="{sent:false}" @submit.prevent="sent=true" class="border border-taupe bg-paper p-9 lg:p-11">
+      <template x-if="!sent">
+        <div class="space-y-6">
+          <div>
+            <label for="b-nome" class="text-[0.62rem] uppercase tracking-[0.24em] text-cocoa-700">Seu nome</label>
+            <input id="b-nome" required type="text" class="mt-2 w-full border-b border-taupe bg-transparent py-3 text-lg outline-none transition focus:border-terra-500">
+          </div>
+          <div>
+            <label for="b-tel" class="text-[0.62rem] uppercase tracking-[0.24em] text-cocoa-700">WhatsApp</label>
+            <input id="b-tel" required type="tel" class="mt-2 w-full border-b border-taupe bg-transparent py-3 text-lg outline-none transition focus:border-terra-500">
+          </div>
+          <div>
+            <label for="b-fase" class="text-[0.62rem] uppercase tracking-[0.24em] text-cocoa-700">Em que fase você está</label>
+            <select id="b-fase" class="mt-2 w-full border-b border-taupe bg-transparent py-3 text-lg outline-none transition focus:border-terra-500">
+              <option>Tentando engravidar</option>
+              <option>Gestante — 1º trimestre</option>
+              <option>Gestante — 2º trimestre</option>
+              <option>Gestante — 3º trimestre</option>
+              <option>Pós-parto / amamentação</option>
+              <option>Introdução alimentar</option>
+            </select>
+          </div>
+          <div>
+            <label for="b-msg" class="text-[0.62rem] uppercase tracking-[0.24em] text-cocoa-700">Quer me contar algo antes?</label>
+            <textarea id="b-msg" rows="3" class="mt-2 w-full resize-none border-b border-taupe bg-transparent py-3 text-lg outline-none transition focus:border-terra-500"></textarea>
+          </div>
+          <button class="w-full bg-cocoa-900 py-4 text-[0.72rem] uppercase tracking-[0.24em] text-paper transition hover:bg-terra-500">Enviar mensagem</button>
+        </div>
+      </template>
+      <template x-if="sent">
+        <div class="py-16 text-center">
+          <p class="font-display text-6xl font-light text-terra-500">♥</p>
+          <h3 class="mt-6 font-display text-3xl font-light">Mensagem enviada</h3>
+          <p class="mt-3 leading-relaxed text-cocoa-700">Retorno em até dois dias úteis.<br>Obrigada pela confiança.</p>
+        </div>
+      </template>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-6 py-14 lg:px-12">
+  <div class="mx-auto max-w-7xl">
+    <div class="rule h-px"></div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:text-left">
+      <div>
+        <p class="font-display text-2xl">Bem-Me-Quero</p>
+        <p class="mt-1 text-[0.6rem] uppercase tracking-[0.32em] text-terra-500">Nutrição Materna</p>
+      </div>
+      <p class="text-xs text-cocoa-700">Laura Bittencourt · CRN-4 08.921 · Rio de Janeiro</p>
+      <p class="text-xs text-cocoa-700">© 2026 · Todos os direitos reservados</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

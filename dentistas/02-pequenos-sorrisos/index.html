@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pequenos Sorrisos — Odontopediatria</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Nunito:wght@400..800&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+<style type="text/tailwindcss">
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8EC;
+  --color-sun:   #FFC94D;
+  --color-sky:   #7CC6FE;
+  --color-lsky:  #DDF0FF;
+  --color-coral: #FF7B6B;
+  --color-grass: #6DD3A8;
+  --color-lgrass:#D9F6EA;
+  --color-navy:  #23395B;
+  --color-lilac: #B9A6FF;
+
+  --font-fun:  "Baloo 2", system-ui, sans-serif;
+  --font-sans: Nunito, system-ui, sans-serif;
+}
+
+@layer base {
+  html{scroll-behavior:smooth;scroll-padding-top:5rem}
+  body{background:#FFF8EC}
+  button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer}
+}
+
+@layer components {
+  .pop{opacity:0;transform:translateY(30px) scale(.94);transition:all .8s cubic-bezier(.34,1.56,.64,1)}
+  .pop.in{opacity:1;transform:none}
+  .bounce-soft{animation:bs 3.2s ease-in-out infinite}
+  @keyframes bs{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+  .blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  .twinkle{animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
+  .wiggle:hover{animation:wg .5s ease}
+  @keyframes wg{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+  .chunky{box-shadow:0 6px 0 rgb(35 57 91 / .9)}
+  .chunky:active{transform:translateY(4px);box-shadow:0 2px 0 rgb(35 57 91 / .9)}
+  .confetti{position:fixed;top:-20px;font-size:26px;pointer-events:none;z-index:90;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .inp{width:100%;border-radius:18px;border:3px solid #23395B1a;background:#fff;padding:.9rem 1.1rem;font-size:16px;font-weight:700;outline:none;transition:border-color .2s}
+  .inp:focus{border-color:#7CC6FE}
+}
+@media (prefers-reduced-motion: reduce){ .bounce-soft,.blink,.twinkle{animation:none} }
+[x-cloak]{display:none!important}
+</style>
+</head>
+<body class="font-sans font-semibold text-navy antialiased selection:bg-sun">
+
+<!-- ========= HEADER ========= -->
+<header x-data="{ open:false }" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="#" class="wiggle flex items-center gap-2">
+      <svg class="h-11 w-11" viewBox="0 0 64 64"><path fill="#fff" stroke="#23395B" stroke-width="3.5" d="M20 8c-7 0-11 6-11 13 0 6 2 9 3.4 14 1.6 6 2 13 4 18.5 1.1 3.2 2.8 4.5 4.6 4.5 3.2 0 4-4.4 4.8-9.2.8-4.2 1.6-8 6.2-8s5.4 3.8 6.2 8c.8 4.8 1.6 9.2 4.8 9.2 1.8 0 3.5-1.3 4.6-4.5 2-5.5 2.4-12.5 4-18.5C52.9 30 55 27 55 21c0-7-4-13-11-13-5 0-7.6 2.6-12 2.6S25 8 20 8z"/><circle cx="25" cy="26" r="3" fill="#23395B"/><circle cx="39" cy="26" r="3" fill="#23395B"/><path d="M26 34c3 3 9 3 12 0" fill="none" stroke="#FF7B6B" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="font-fun text-2xl font-extrabold leading-none">Pequenos<br><span class="text-coral">Sorrisos</span></span>
+    </a>
+    <nav class="hidden items-center gap-7 font-fun text-[18px] font-bold md:flex">
+      <a href="#escovar" class="transition hover:text-coral">Hora de escovar</a>
+      <a href="#idades" class="transition hover:text-coral">Por idade</a>
+      <a href="#cuidados" class="transition hover:text-coral">Cuidados</a>
+      <a href="#agendar" class="chunky rounded-full bg-sun px-6 py-2.5 transition">Marcar consulta</a>
+    </nav>
+    <button @click="open=!open" class="chunky grid h-12 w-12 place-items-center rounded-2xl bg-sky text-white md:hidden" aria-label="Menu">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" viewBox="0 0 24 24"><path x-show="!open" d="M4 7h16M4 12h16M4 17h16"/><path x-cloak x-show="open" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav x-cloak x-show="open" x-collapse class="md:hidden">
+    <div class="grid gap-2 px-5 pb-5 font-fun text-xl font-bold">
+      <a @click="open=false" href="#escovar" class="rounded-2xl bg-lsky px-5 py-3">🪥 Hora de escovar</a>
+      <a @click="open=false" href="#idades" class="rounded-2xl bg-lgrass px-5 py-3">👶 Por idade</a>
+      <a @click="open=false" href="#cuidados" class="rounded-2xl bg-white px-5 py-3">✨ Cuidados</a>
+      <a @click="open=false" href="#agendar" class="rounded-2xl bg-sun px-5 py-3">📅 Marcar consulta</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="relative overflow-hidden">
+  <span class="twinkle absolute left-[8%] top-16 text-3xl">⭐</span>
+  <span class="twinkle absolute right-[10%] top-10 text-2xl" style="animation-delay:.8s">✨</span>
+  <span class="twinkle absolute bottom-24 left-[45%] text-2xl" style="animation-delay:1.4s">⭐</span>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-10 lg:grid-cols-2 lg:pt-16">
+    <div class="relative z-10">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-extrabold shadow-sm">🎈 Odontopediatria de 0 a 14 anos</span>
+      <h1 class="mt-6 font-fun text-[3.3rem] font-extrabold leading-[.98] sm:text-7xl">
+        Ir ao dentista pode ser <span class="relative inline-block -rotate-2 rounded-2xl bg-coral px-3 text-white">divertido</span>!
+      </h1>
+      <p class="mt-6 max-w-md text-[18px] leading-relaxed text-navy/75">
+        Uma clínica feita para crianças, com dentistas especialistas em odontopediatria, salas temáticas
+        e muita paciência. Aqui, cuidar dos dentes vira brincadeira.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4">
+        <a href="#agendar" class="chunky rounded-full bg-sun px-8 py-4 font-fun text-xl font-extrabold transition">Marcar consulta 🦷</a>
+        <a href="#escovar" class="chunky rounded-full bg-white px-8 py-4 font-fun text-xl font-extrabold transition">Timer de escovação</a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-md">
+      <svg class="absolute -inset-8 h-[calc(100%+4rem)] w-[calc(100%+4rem)] text-sky" viewBox="0 0 200 200"><path fill="currentColor" d="M41.3,-63.6C54.6,-56.4,66.9,-46.3,73.4,-33C79.9,-19.7,80.6,-3.2,76.9,11.8C73.2,26.8,65.1,40.3,54,50.9C42.9,61.5,28.8,69.2,13.3,73.9C-2.2,78.6,-19.1,80.3,-33.4,74.6C-47.7,68.9,-59.4,55.8,-67.6,41C-75.8,26.2,-80.5,9.7,-78.7,-5.9C-76.9,-21.5,-68.6,-36.2,-56.8,-44C-45,-51.8,-29.7,-52.7,-16.4,-59.6C-3.1,-66.5,8.2,-79.4,20.6,-79.6C33,-79.8,28,-70.8,41.3,-63.6Z" transform="translate(100 100)"/></svg>
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Criança sorrindo" class="relative aspect-square w-full rounded-[45%_55%_50%_50%/55%_45%_55%_45%] border-8 border-white object-cover shadow-2xl">
+      <!-- mascote -->
+      <div class="bounce-soft absolute -bottom-8 -left-6 w-32 sm:-left-14 sm:w-40">
+        <svg viewBox="0 0 120 130">
+          <ellipse cx="60" cy="124" rx="30" ry="5" fill="#23395B" opacity=".12"/>
+          <path fill="#fff" stroke="#23395B" stroke-width="5" stroke-linejoin="round" d="M36 12c-14 0-22 11-22 24 0 11 4 17 6.5 26 3 11 3.6 23 7.4 33.5 2 5.6 5 8.5 8.5 8.5 6 0 7.4-8 9-17 1.4-7.6 3-14.6 14.6-14.6s13.2 7 14.6 14.6c1.6 9 3 17 9 17 3.5 0 6.5-2.9 8.5-8.5 3.8-10.5 4.4-22.5 7.4-33.5C101 53 105 47 105 36c0-13-8-24-22-24-9 0-13.5 4.7-23.5 4.7S45 12 36 12z"/>
+          <ellipse class="blink" cx="45" cy="46" rx="5" ry="7" fill="#23395B"/>
+          <ellipse class="blink" cx="75" cy="46" rx="5" ry="7" fill="#23395B"/>
+          <circle cx="47" cy="43" r="1.8" fill="#fff"/><circle cx="77" cy="43" r="1.8" fill="#fff"/>
+          <ellipse cx="34" cy="60" rx="7" ry="4" fill="#FF7B6B" opacity=".45"/><ellipse cx="86" cy="60" rx="7" ry="4" fill="#FF7B6B" opacity=".45"/>
+          <path d="M48 62c6 7 18 7 24 0" fill="none" stroke="#23395B" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M96 20l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#FFC94D" stroke="#23395B" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="absolute -right-3 top-6 rotate-6 rounded-3xl bg-grass px-5 py-3 font-fun text-lg font-extrabold text-white shadow-lg sm:-right-8">Sem choro,<br>com carinho 💚</div>
+    </div>
+  </div>
+  <svg class="block w-full text-white" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="currentColor" d="M0 40c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v40H0z"/></svg>
+</section>
+
+<!-- ========= DIFERENCIAIS ========= -->
+<section class="bg-white pb-20 pt-6">
+  <div class="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-4">
+    <div class="pop wiggle rounded-[2rem] bg-lsky p-7"><span class="text-4xl">🎮</span><h3 class="mt-4 font-fun text-2xl font-extrabold">Salas temáticas</h3><p class="mt-2 text-[15px] text-navy/70">Fundo do mar, espaço e floresta, com desenho no teto.</p></div>
+    <div class="pop wiggle rounded-[2rem] bg-lgrass p-7"><span class="text-4xl">🧸</span><h3 class="mt-4 font-fun text-2xl font-extrabold">Adaptação</h3><p class="mt-2 text-[15px] text-navy/70">Primeira visita só para conhecer, sem nenhum procedimento.</p></div>
+    <div class="pop wiggle rounded-[2rem] bg-[#FFEFC7] p-7"><span class="text-4xl">🏅</span><h3 class="mt-4 font-fun text-2xl font-extrabold">Diploma de coragem</h3><p class="mt-2 text-[15px] text-navy/70">Toda criança sai com seu certificado e um adesivo.</p></div>
+    <div class="pop wiggle rounded-[2rem] bg-[#FFE1DC] p-7"><span class="text-4xl">👨‍👩‍👧</span><h3 class="mt-4 font-fun text-2xl font-extrabold">Pais por perto</h3><p class="mt-2 text-[15px] text-navy/70">Acompanhantes sempre bem-vindos dentro do consultório.</p></div>
+  </div>
+</section>
+
+<!-- ========= TIMER DE ESCOVAÇÃO ========= -->
+<section id="escovar" class="relative overflow-hidden bg-navy py-24 text-white"
+  x-data="{
+    total:120, left:120, run:false, id:null,
+    zonas:[
+      {t:'Em cima, lado direito', e:'↗️', c:'#7CC6FE'},
+      {t:'Em cima, lado esquerdo', e:'↖️', c:'#6DD3A8'},
+      {t:'Embaixo, lado esquerdo', e:'↙️', c:'#FFC94D'},
+      {t:'Embaixo, lado direito', e:'↘️', c:'#FF7B6B'}
+    ],
+    get z(){ return Math.min(Math.floor((this.total-this.left)/30),3) },
+    get pct(){ return (this.total-this.left)/this.total*100 },
+    get mmss(){ return Math.floor(this.left/60)+':'+String(this.left%60).padStart(2,'0') },
+    start(){ if(this.run) return; if(this.left===0) this.left=this.total; this.run=true; this.id=setInterval(()=>{ this.left--; if(this.left<=0){ this.stop(); this.party() } },1000) },
+    stop(){ this.run=false; clearInterval(this.id) },
+    reset(){ this.stop(); this.left=this.total },
+    party(){ const em=['🎉','⭐','🦷','✨','🎈','🪥']; for(let i=0;i<40;i++){ const s=document.createElement('span'); s.className='confetti'; s.textContent=em[i%em.length]; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(2+Math.random()*2)+'s'; s.style.animationDelay=Math.random()*.6+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),5000) } }
+  }">
+  <span class="twinkle absolute left-10 top-12 text-2xl">⭐</span>
+  <span class="twinkle absolute bottom-16 right-14 text-3xl" style="animation-delay:1s">⭐</span>
+  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2">
+    <div class="pop">
+      <span class="rounded-full bg-white/10 px-4 py-2 text-[14px] font-extrabold text-sun">🪥 Brincadeira de verdade</span>
+      <h2 class="mt-6 font-fun text-5xl font-extrabold leading-none lg:text-6xl">Desafio dos <span class="text-sun">2 minutos</span></h2>
+      <p class="mt-6 max-w-md text-[17px] leading-relaxed text-white/75">Escovar bem leva dois minutos: trinta segundos em cada cantinho da boca. Aperte o play e siga o dentinho até o fim!</p>
+      <ul class="mt-8 grid max-w-md grid-cols-2 gap-3">
+        <template x-for="(zz,k) in zonas" :key="k">
+          <li :class="z===k && run ? 'scale-105 bg-white text-navy' : left===0 || z>k ? 'bg-white/15' : 'bg-white/5'" class="flex items-center gap-3 rounded-2xl px-4 py-3 text-[14px] font-extrabold transition duration-300">
+            <span class="text-xl" x-text="(left===0 || z>k) && !(z===k && run) ? '✅' : zz.e"></span><span x-text="zz.t"></span>
+          </li>
+        </template>
+      </ul>
+    </div>
+
+    <div class="pop flex flex-col items-center">
+      <div class="relative h-72 w-72 sm:h-80 sm:w-80">
+        <svg class="h-full w-full -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="8"/>
+          <circle cx="50" cy="50" r="44" fill="none" :stroke="zonas[z].c" stroke-width="8" stroke-linecap="round" pathLength="100" :stroke-dasharray="pct+' 100'" style="transition:stroke-dasharray 1s linear, stroke .4s"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span class="text-5xl" :class="run && 'bounce-soft'" x-text="left===0 ? '🏆' : '🦷'"></span>
+          <span class="mt-2 font-fun text-6xl font-extrabold tabular-nums" x-text="mmss"></span>
+          <span class="mt-1 max-w-[12rem] text-[14px] font-bold text-white/70" x-text="left===0 ? 'Parabéns! Dentes brilhando!' : run ? zonas[z].t : 'Pronto para começar?'"></span>
+        </div>
+      </div>
+      <div class="mt-8 flex gap-3">
+        <button x-show="!run" @click="start()" class="chunky rounded-full bg-sun px-8 py-4 font-fun text-xl font-extrabold text-navy" x-text="left===total ? '▶ Começar' : left===0 ? '↻ De novo' : '▶ Continuar'"></button>
+        <button x-cloak x-show="run" @click="stop()" class="chunky rounded-full bg-white px-8 py-4 font-fun text-xl font-extrabold text-navy">⏸ Pausar</button>
+        <button @click="reset()" class="chunky rounded-full bg-coral px-6 py-4 font-fun text-xl font-extrabold text-white" aria-label="Recomeçar">↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= POR IDADE ========= -->
+<section id="idades" class="py-24"
+  x-data="{ a:0, fx:[
+    {t:'0 a 2 anos', e:'👶', c:'bg-lsky', d:'A primeira consulta deve acontecer quando nasce o primeiro dentinho, ou até o primeiro aniversário.', k:['Limpe a gengiva com gaze úmida após as mamadas','Use escova de cerdas macias e creme dental com flúor em quantidade de um grão de arroz','Evite oferecer açúcar antes dos 2 anos']},
+    {t:'3 a 5 anos', e:'🧒', c:'bg-lgrass', d:'Fase de formar hábitos. A criança quer escovar sozinha, mas os pais ainda precisam finalizar.', k:['Quantidade de creme dental do tamanho de um grão de ervilha','Comece a usar o fio dental quando os dentes se encostarem','Fique de olho em chupeta e dedo na boca']},
+    {t:'6 a 12 anos', e:'🧑‍🎓', c:'bg-[#FFEFC7]', d:'Chegam os dentes permanentes. É o momento ideal para selantes e avaliação ortodôntica.', k:['Selantes nos molares permanentes','Primeira avaliação ortodôntica por volta dos 7 anos','Protetor bucal para esportes de contato']},
+    {t:'Adolescentes', e:'🛹', c:'bg-[#FFE1DC]', d:'Aparelhos, sisos e autonomia. Acompanhamos de perto para manter a saúde em dia.', k:['Higiene caprichada com aparelho ortodôntico','Acompanhamento dos dentes do siso','Orientação sobre alimentação e bebidas ácidas']}
+  ] }">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="pop text-center">
+      <h2 class="font-fun text-5xl font-extrabold">Guia de cada idade</h2>
+      <p class="mx-auto mt-4 max-w-lg text-[17px] text-navy/70">Dicas rápidas para os pais cuidarem do sorriso dos pequenos em cada fase.</p>
+    </div>
+    <div class="pop mt-12 flex flex-wrap justify-center gap-3">
+      <template x-for="(x,k) in fx" :key="k">
+        <button @click="a=k" :class="a===k ? 'chunky bg-navy text-white -translate-y-1' : 'bg-white hover:bg-sun/40'" class="rounded-full px-6 py-3 font-fun text-lg font-extrabold transition">
+          <span x-text="x.e+' '+x.t"></span>
+        </button>
+      </template>
+    </div>
+    <div class="pop mt-8">
+      <template x-for="(x,k) in fx" :key="k">
+        <div x-show="a===k" x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="opacity-0 scale-95" :class="x.c" class="grid gap-8 rounded-[2.5rem] p-8 sm:p-12 md:grid-cols-5">
+          <div class="md:col-span-2">
+            <span class="text-7xl" x-text="x.e"></span>
+            <h3 class="mt-4 font-fun text-4xl font-extrabold" x-text="x.t"></h3>
+            <p class="mt-4 text-[16px] leading-relaxed text-navy/75" x-text="x.d"></p>
+          </div>
+          <ul class="space-y-3 md:col-span-3">
+            <template x-for="(t,i) in x.k" :key="i">
+              <li class="flex items-start gap-4 rounded-3xl bg-white p-5 text-[16px]"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sun font-fun text-lg font-extrabold" x-text="i+1"></span><span x-text="t" class="pt-1"></span></li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CUIDADOS ========= -->
+<section id="cuidados" class="bg-white py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="pop flex flex-wrap items-end justify-between gap-6">
+      <h2 class="font-fun text-5xl font-extrabold leading-none">O que fazemos<br><span class="text-sky">por aqui</span></h2>
+      <img src="https://images.unsplash.com/photo-1633613286991-611fe299c4be?auto=format&fit=crop&w=600&q=80" alt="" class="hidden h-24 w-56 rounded-full object-cover md:block">
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="pop rounded-[2rem] border-4 border-lsky p-7 transition hover:-rotate-1 hover:bg-lsky"><p class="text-4xl">🛡️</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Prevenção e flúor</h3><p class="mt-2 text-[15px] text-navy/70">Limpeza, aplicação de flúor e orientação de escovação a cada consulta.</p></div>
+      <div class="pop rounded-[2rem] border-4 border-lgrass p-7 transition hover:rotate-1 hover:bg-lgrass"><p class="text-4xl">🦷</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Selantes</h3><p class="mt-2 text-[15px] text-navy/70">Uma película protetora nos dentes de trás, onde a cárie mais aparece.</p></div>
+      <div class="pop rounded-[2rem] border-4 border-[#FFEFC7] p-7 transition hover:-rotate-1 hover:bg-[#FFEFC7]"><p class="text-4xl">🍼</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Bebê clínica</h3><p class="mt-2 text-[15px] text-navy/70">Acompanhamento desde os primeiros dentinhos e orientação para os pais.</p></div>
+      <div class="pop rounded-[2rem] border-4 border-[#FFE1DC] p-7 transition hover:rotate-1 hover:bg-[#FFE1DC]"><p class="text-4xl">😁</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Ortodontia preventiva</h3><p class="mt-2 text-[15px] text-navy/70">Corrige a mordida cedo e evita tratamentos maiores no futuro.</p></div>
+      <div class="pop rounded-[2rem] border-4 border-lsky p-7 transition hover:-rotate-1 hover:bg-lsky"><p class="text-4xl">🩹</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Restaurações</h3><p class="mt-2 text-[15px] text-navy/70">Tratamento de cáries com técnicas suaves e materiais da cor do dente.</p></div>
+      <div class="pop rounded-[2rem] border-4 border-[#E6DEFF] p-7 transition hover:rotate-1 hover:bg-[#E6DEFF]"><p class="text-4xl">💜</p><h3 class="mt-3 font-fun text-2xl font-extrabold">Pacientes especiais</h3><p class="mt-2 text-[15px] text-navy/70">Atendimento adaptado para crianças com TEA e outras necessidades.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= TIA DENTISTA ========= -->
+<section class="py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
+    <div class="pop relative mx-auto max-w-sm">
+      <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[3rem] bg-sun"></div>
+      <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=800&q=80" alt="Dra. Carolina Mendes" class="relative aspect-[4/5] w-full rounded-[3rem] border-4 border-navy object-cover">
+    </div>
+    <div class="pop">
+      <span class="rounded-full bg-white px-4 py-2 text-[14px] font-extrabold">👩‍⚕️ Quem cuida</span>
+      <h2 class="mt-6 font-fun text-5xl font-extrabold leading-none">Oi, eu sou a <span class="text-coral">Dra. Carol</span>!</h2>
+      <p class="mt-6 text-[17px] leading-relaxed text-navy/75">Sou especialista em odontopediatria e mãe de dois. Meu trabalho é fazer a criança confiar no dentista e voltar para casa com vontade de cuidar dos próprios dentes.</p>
+      <div class="mt-8 flex flex-wrap gap-3 text-[14px] font-extrabold">
+        <span class="rounded-full bg-lsky px-4 py-2">Especialista em Odontopediatria</span>
+        <span class="rounded-full bg-lgrass px-4 py-2">Atendimento a pacientes com TEA</span>
+        <span class="rounded-full bg-white px-4 py-2">CRO-RJ 00000</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= AGENDAR ========= -->
+<section id="agendar" class="bg-sky py-24" x-data="{ ok:false, idade:4, nome:'', primeira:true }">
+  <div class="mx-auto max-w-3xl px-5">
+    <div class="pop text-center text-white">
+      <h2 class="font-fun text-5xl font-extrabold leading-none drop-shadow-[0_3px_0_rgba(35,57,91,.35)]">Vamos marcar?</h2>
+      <p class="mt-4 text-[18px] text-white/90">Preencha e a nossa equipe chama você no WhatsApp.</p>
+    </div>
+    <form @submit.prevent="ok=true" class="pop mt-10 rounded-[2.5rem] border-4 border-navy bg-white p-7 shadow-[0_10px_0_#23395B] sm:p-10">
+      <div x-show="!ok" class="space-y-5">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div><label class="mb-2 block text-[14px] font-extrabold">Nome do responsável</label><input required class="inp"></div>
+          <div><label class="mb-2 block text-[14px] font-extrabold">WhatsApp</label><input required type="tel" class="inp"></div>
+        </div>
+        <div><label class="mb-2 block text-[14px] font-extrabold">Nome da criança</label><input required x-model="nome" class="inp"></div>
+        <div>
+          <label class="mb-2 flex justify-between text-[14px] font-extrabold"><span>Idade da criança</span><span class="font-fun text-xl text-coral" x-text="idade===0 ? 'menos de 1 ano' : idade+(idade===1?' ano':' anos')"></span></label>
+          <input type="range" min="0" max="14" x-model.number="idade" class="w-full accent-[#FF7B6B]">
+        </div>
+        <div>
+          <p class="mb-2 text-[14px] font-extrabold">É a primeira consulta com a gente?</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" @click="primeira=true" :class="primeira ? 'bg-sun border-navy' : 'border-navy/10'" class="rounded-2xl border-3 py-3 font-fun text-lg font-extrabold transition">Sim! 🎈</button>
+            <button type="button" @click="primeira=false" :class="!primeira ? 'bg-sun border-navy' : 'border-navy/10'" class="rounded-2xl border-3 py-3 font-fun text-lg font-extrabold transition">Já viemos 😊</button>
+          </div>
+        </div>
+        <button class="chunky w-full rounded-full bg-coral py-4 font-fun text-2xl font-extrabold text-white">Quero agendar</button>
+      </div>
+      <div x-cloak x-show="ok" x-transition class="py-10 text-center">
+        <p class="text-6xl">🎉</p>
+        <h3 class="mt-4 font-fun text-4xl font-extrabold">Oba! Até logo, <span class="text-coral" x-text="nome || 'campeão'"></span>!</h3>
+        <p class="mt-3 text-[16px] text-navy/70" x-text="primeira ? 'Na primeira visita é só para conhecer a clínica e brincar com a gente.' : 'Vamos confirmar o horário pelo WhatsApp rapidinho.'"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section class="py-24" x-data="{ q:0 }">
+  <div class="mx-auto max-w-3xl px-5">
+    <h2 class="pop text-center font-fun text-5xl font-extrabold">Pais perguntam</h2>
+    <div class="pop mt-10 space-y-3">
+      <template x-for="(f,k) in [
+        {p:'Quando levar meu filho ao dentista pela primeira vez?', r:'Quando nascer o primeiro dentinho, ou no máximo até 1 ano de idade. Quanto antes, mais tranquila é a adaptação.'},
+        {p:'E se ele chorar ou não quiser abrir a boca?', r:'É normal! Temos técnicas de adaptação e nunca forçamos. Às vezes leva algumas visitas, e tudo bem.'},
+        {p:'Posso entrar no consultório junto?', r:'Claro. Os pais são sempre bem-vindos e ajudam a criança a se sentir segura.'},
+        {p:'Dente de leite precisa ser tratado?', r:'Sim. Eles guardam espaço para os permanentes e cáries não tratadas podem causar dor e infecções.'}
+      ]" :key="k">
+        <div :class="q===k ? 'bg-white border-navy' : 'bg-white/60 border-transparent'" class="rounded-3xl border-4 transition">
+          <button @click="q = q===k ? null : k" class="flex w-full items-center justify-between gap-5 px-6 py-5 text-left">
+            <span class="font-fun text-xl font-bold" x-text="f.p"></span>
+            <span :class="q===k ? 'rotate-180 bg-sun' : 'bg-lsky'" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-lg transition">▾</span>
+          </button>
+          <div x-show="q===k" x-collapse><p class="px-6 pb-6 text-[16px] leading-relaxed text-navy/75" x-text="f.r"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="relative bg-navy text-white/70">
+  <svg class="block w-full -translate-y-px text-cream" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="currentColor" d="M0 0h1440v20c-120 30-240 30-360 0s-240-30-360 0-240 30-360 0S120-10 0 20z"/></svg>
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-3">
+    <div>
+      <p class="font-fun text-3xl font-extrabold text-white">Pequenos <span class="text-sun">Sorrisos</span></p>
+      <p class="mt-3 text-[15px]">Odontopediatria com carinho, no Rio de Janeiro.</p>
+    </div>
+    <div class="text-[15px]"><p class="font-fun text-xl font-bold text-white">Onde estamos</p><p class="mt-3">Rua Visconde de Pirajá, 0000 — Ipanema</p><p class="mt-1">(21) 3000-0000</p></div>
+    <div class="text-[15px]"><p class="font-fun text-xl font-bold text-white">Horários</p><p class="mt-3">Seg–Sex · 8h às 19h</p><p class="mt-1">Sábado · 8h às 12h</p></div>
+  </div>
+  <p class="border-t border-white/10 py-6 text-center text-[13px]">© 2026 Pequenos Sorrisos · Responsável técnica: Dra. Carolina Mendes — CRO-RJ 00000</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }),{threshold:.1});
+  document.querySelectorAll('.pop').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
